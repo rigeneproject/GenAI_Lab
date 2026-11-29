@@ -1,0 +1,302 @@
+N09 PASS  a changed rule text stops every action
+N09+ PASS  the unchanged rule text is accepted
+N04 PASS  a draft is not taken before its seat reports completion
+INVALID c1/G-S.generator.a1: proposal 1: 'falsifier' must be non-empty text
+N01 PASS  a draft without a falsifier is not valid
+N10 PASS  the same draft is not taken twice
+INVALID c1/G-S.generator.a2: draft: exactly 2 proposal(s) are required
+N02 PASS  a number of proposals other than the regulated one is not valid
+INVALID c1/G-S.generator.a3: draft: the proposals of one seat must serve different planned tasks
+N02b PASS  two proposals of one seat on the same planned task are not valid
+VALID c1/G-S.generator.a4
+N03+ PASS  a well-formed draft is valid
+N03 PASS  a quotation that is not in the rule text is marked as not found
+VALID c1/G-H.generator.a1
+VALID c1/C-S.critic.a1
+VALID c1/C-H.critic.a1
+N03c PASS  of two rule conflicts, only the one with a true quotation is verified
+INVALID c1/G-S.reviser.a1: revision of P2: the rule conflict P2-A-RC1 cannot be 'disclosed_only'
+N13a PASS  a rule conflict answered by 'disclosed_only' is not valid
+VALID c1/G-S.reviser.a2
+N13 PASS  a 'changed_spec' that cites words absent from the revision is marked unverified
+VALID c1/G-H.reviser.a1
+N07 PASS  the tester seat cannot be asked for the module
+N05 PASS  a module is refused while no specification is recorded
+VALID c1/D-1.director.a1
+VALID c1/D-2.director.a1
+{
+ "table": {
+  "P1": {
+   "task": "T1.2",
+   "ranks": [
+    3,
+    2
+   ],
+   "sum": 5,
+   "best": 2,
+   "objections": [
+    [],
+    []
+   ],
+   "excluded_by_directors": false,
+   "repeats_built_task": false
+  },
+  "P2": {
+   "task": "T1.6",
+   "ranks": [
+    1,
+    1
+   ],
+   "sum": 2,
+   "best": 1,
+   "objections": [
+    [
+     "conflict stands: P2-A-RC1"
+    ],
+    [
+     "conflict stands: P2-A-RC1"
+    ]
+   ],
+   "excluded_by_directors": true,
+   "repeats_built_task": false
+  },
+  "P3": {
+   "task": "T1.6",
+   "ranks": [
+    2,
+    3
+   ],
+   "sum": 5,
+   "best": 2,
+   "objections": [
+    [],
+    []
+   ],
+   "excluded_by_directors": false,
+   "repeats_built_task": false
+  }
+ },
+ "selected": "P1"
+}
+N16 PASS  a proposal ranked first is excluded when every director holds a verified rule conflict against it
+N16+ PASS  another proposal is selected by the rule
+N03d PASS  an open decision is settled only by a verified quotation; the others go to the maintainer
+INVALID c1/K.coder.a1: module gate (RUN-4): imports 'os', which is not in the list of RUN-4
+N06.1 PASS  the module gate refuses an import outside the list
+INVALID c1/K.coder.a2: module gate (RUN-4): 154 lines, above the limit of 150
+N06.2 PASS  the module gate refuses more than 150 lines
+INVALID c1/K.coder.a3: module gate (RUN-4): uses 'open', which RUN-4 forbids
+N06.3 PASS  the module gate refuses a forbidden call
+INVALID c1/K.coder.a4: module gate (RUN-4): does not compile: invalid syntax at line 2
+N06.4 PASS  the module gate refuses a syntax error
+VALID c1/K.coder.a5 delta.py 4 lines sha256 dd5d47191e2f
+N06+ PASS  a module inside the limits is accepted
+INVALID c1/T.tester.a1: test_member.py does not compile: invalid syntax at line 1
+N17 PASS  a test file that does not compile is not valid
+VALID c1/T.tester.a2 test_member.py 15 lines sha256 248f92e9dcb9
+member-r0: {'passed': 2, 'failed': 1, 'error': 0} of 3; returncode 1
+N18 PASS  the tester's tests fail on the defective module (1 of 3)
+VALID c1/X.debugger.a1 delta.py 4 lines sha256 a13c8cfe74e0
+member-r1: {'passed': 3, 'failed': 0, 'error': 0} of 3; returncode 0
+N18+ PASS  after the debugging round the tests pass
+frozen delta.py sha256 a13c8cfe74e013f0a1a80f0b325e0eb6b10bdb3bfa994f5df2a76d24d62b67fa
+INVALID c1/V.verifier.a1: test_hidden.py has 1 test functions; 15 to 30 are required
+N19 PASS  hidden tests with fewer than 15 test functions are not valid
+VALID c1/V.verifier.a2 test_hidden.py 65 lines sha256 3dcee5bd250c
+hidden: {'passed': 15, 'failed': 0, 'error': 0} of 15; returncode 0
+N19+ PASS  15 hidden tests pass on the frozen module
+4 mutants (of 4 points); killed: {'member': 4, 'hidden': 4}
+N20 PASS  mechanical mutants are produced and some are rejected by each test file
+VALID c1/R.retro.a1
+N12 PASS  a value outside the bounds is not eligible; a change to a fixed rule goes to the maintainer and changes nothing
+N08a PASS  with no trigger, the first eligible proposal of the retrospective seat is applied
+N08b PASS  two triggers fire, one parameter changes, the other waits (cooling-off)
+N08c PASS  low diversity switches the partition of the search on
+N08d PASS  redundant directors: one is switched off
+N08e PASS  a gap between the two test files switches traceability on
+N08f PASS  a change below a floor or to an unknown parameter is not applied
+{
+ "cycle": 1,
+ "triggers_fired": [],
+ "expectation_of_last_change": null,
+ "applied": {
+  "parameter": "debug_rounds_max",
+  "from": 2,
+  "to": 3,
+  "trigger": "P1/c1/retrospective-01",
+  "reason": "retrospective proposal P1/c1/retrospective-01",
+  "expects": ""
+ },
+ "pending_by_cooling_off": [],
+ "retrospective_regulation_proposals": [
+  {
+   "id": "P1/c1/retrospective-01",
+   "parameter": "debug_rounds_max",
+   "value": "3",
+   "eligible": true
+  },
+  {
+   "id": "P1/c1/retrospective-02",
+   "parameter": "directors",
+   "value": "5",
+   "eligible": false
+  }
+ ],
+ "for_the_maintainer": [
+  "P1/c1/retrospective-03"
+ ]
+}
+N08g PASS  regulated parameters edited outside the change step are refused
+INVALID c2/G-S.generator.a1: draft: ['T1.2'] is outside the part assigned to this seat, ['T1.1', 'T1.3', 'T1.5', 'T1.7', 'T1.9']
+N14 PASS  with the partition on, a task outside the seat's part is not valid
+VALID c2/G-S.generator.a2
+VALID c2/G-H.generator.a1
+N14+ PASS  proposals inside each seat's part are valid
+N21 PASS  the instruction of the second cycle carries the record of the first
+VALID c2/C-S.critic.a1
+VALID c2/C-H.critic.a1
+VALID c2/G-S.reviser.a1
+VALID c2/G-H.reviser.a1
+VALID c2/D-1.director.a1
+VALID c2/D-2.director.a1
+{
+ "table": {
+  "P1": {
+   "task": "T1.1",
+   "ranks": [
+    3,
+    3
+   ],
+   "sum": 6,
+   "best": 3,
+   "objections": [
+    [],
+    []
+   ],
+   "excluded_by_directors": false,
+   "repeats_built_task": false
+  },
+  "P2": {
+   "task": "T1.3",
+   "ranks": [
+    4,
+    4
+   ],
+   "sum": 8,
+   "best": 4,
+   "objections": [
+    [],
+    []
+   ],
+   "excluded_by_directors": false,
+   "repeats_built_task": false
+  },
+  "P3": {
+   "task": "T1.2",
+   "ranks": [
+    1,
+    1
+   ],
+   "sum": 2,
+   "best": 1,
+   "objections": [
+    [],
+    []
+   ],
+   "excluded_by_directors": false,
+   "repeats_built_task": true
+  },
+  "P4": {
+   "task": "T1.8",
+   "ranks": [
+    2,
+    2
+   ],
+   "sum": 4,
+   "best": 2,
+   "objections": [
+    [],
+    []
+   ],
+   "excluded_by_directors": false,
+   "repeats_built_task": false
+  }
+ },
+ "selected": "P4"
+}
+N15 PASS  a proposal ranked first is excluded when it serves a task already built in the run
+{
+ "table": {
+  "P1": {
+   "task": "T1.1",
+   "ranks": [
+    3,
+    3
+   ],
+   "sum": 6,
+   "best": 3,
+   "objections": [
+    [],
+    []
+   ],
+   "excluded_by_directors": false,
+   "repeats_built_task": false
+  },
+  "P2": {
+   "task": "T1.3",
+   "ranks": [
+    4,
+    4
+   ],
+   "sum": 8,
+   "best": 4,
+   "objections": [
+    [],
+    []
+   ],
+   "excluded_by_directors": false,
+   "repeats_built_task": false
+  },
+  "P3": {
+   "task": "T1.2",
+   "ranks": [
+    1,
+    1
+   ],
+   "sum": 2,
+   "best": 1,
+   "objections": [
+    [],
+    []
+   ],
+   "excluded_by_directors": false,
+   "repeats_built_task": true
+  },
+  "P4": {
+   "task": "T1.8",
+   "ranks": [
+    2,
+    2
+   ],
+   "sum": 4,
+   "best": 2,
+   "objections": [
+    [],
+    []
+   ],
+   "excluded_by_directors": false,
+   "repeats_built_task": true
+  }
+ },
+ "selected": "P1"
+}
+N15b PASS  the repeat rule excludes the task of any module already built
+N22 PASS  a change whose expectation is not met is reverted in the next step
+N22+ PASS  a change whose expectation is met is kept
+N11a PASS  the optional seat is skipped at 80 % of the cycle budget
+N11a+ PASS  a required seat is still started below the cap
+N11b PASS  no seat is started when less than the reserve remains
+OK: 169 events, 52 records, last 47112d0fbecc11cb
+N23 PASS  the hash chain of events and records verifies
+
+47 of 47 checks passed

@@ -1,0 +1,76 @@
+{
+  "assumptions": "I checked every quotation of every proposal against the section 'Fixed rules', ignoring only line wraps. All are found word for word: P1 10/10, P2 8/8, P3 9/9, P4 5/5. Several quotations in P2 and P4 are cut off at a line break (for example 'and cannot', 'are', 'or'). They still count under RUN-6, but they drop the operative part of the rule; I record this as a minor defect and not as a failed quotation. P2 and P3 both serve T1.6, so under RUN-10 at most one of them can be built in this run; I review each on its own merits. I read 'bound' in PREREG-E0 V8 as an amount in the budget unit, because V8(b) compares a bound with the task budget and the caps. I read 'all arms' in CHARTER 6 as all arms of the experiment, not only the two arms in one comparison. PREREG-E0 is proposed and not yet approved, but I treat its text as binding for this run, as the instruction says the fixed rules bind every seat.",
+  "body": {
+    "defects": [
+      {
+        "counterexample": "Building capability_term_scan.py during phase 1 adds a module outside the list 'sandbox runner and stub sandbox, verifier and task loader, budget meter with member interface and stub member, statistics, runner and artifact writer'.",
+        "description": "A report scanner is not one of the components that PREREG-E0 §2 assigns to E0, and that section closes with 'Nothing else is built.' Its value for the task it names is also asserted, not shown. T1.9 is done when there are 'two independent executions; report with every attempt'. REPORT-E0 involves no model call and no interaction effect, so a capability claim in it is very unlikely. The earliest report where the scan could matter is REPORT-E1 or REPORT-E2, outside phase 1.",
+        "id": "P4-B-1",
+        "severity": "blocking",
+        "strongest": true
+      },
+      {
+        "counterexample": "find_capability_terms('protoproto-AGI'): 'proto-AGI' fails the whole-word test, but 'AGI' is preceded by a hyphen, which is a boundary. Is the result [('AGI', 1, 12)] or []?",
+        "description": "The boundary rule and the proto-AGI rule conflict when 'proto' is itself preceded by a letter. The specification does not say whether AGI is then reported (H2).",
+        "id": "P4-B-2",
+        "severity": "major",
+        "strongest": false
+      },
+      {
+        "counterexample": "find_capability_terms('éAGI'): [] under Unicode letters, [('AGI', 1, 2)] under ASCII letters.",
+        "description": "'Letter, digit or underscore' is not defined as ASCII or as Unicode. The two readings give different results.",
+        "id": "P4-B-3",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "find_capability_terms('Agi-level performance') returns [].",
+        "description": "Upper-case-only matching for AGI and ASI misses ordinary title-case and mixed-case spellings that carry the same claim. The open decision lists the case rule but not this consequence (H5).",
+        "id": "P4-B-4",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "'Task success is decided only by a verifier fixed before'.",
+        "description": "Two quotations are cut off mid-sentence. The R9 fragment drops the part of the rule ('No model judgement ... is evidence of correctness') that the proposal actually relies on.",
+        "id": "P4-B-5",
+        "severity": "minor",
+        "strongest": false
+      }
+    ],
+    "open_decisions": [
+      "Whether the six terms are matched as a closed list taken from CHARTER 1.3, which quotes 'emergence' as a scare-quoted word: the proposal treats the list as closed and exhaustive, which settles how R18 is operationalised."
+    ],
+    "recommendation": "drop",
+    "reviewer": "B",
+    "rule_conflicts": [
+      {
+        "id": "P4-B-RC1",
+        "quote": "Nothing else is built.",
+        "quote_found": false,
+        "rule": "PREREG-E0 2",
+        "why": "The proposal builds, under T1.9 in phase 1, a component that is not in the E0 list of components."
+      }
+    ],
+    "target": "P4"
+  },
+  "call": {
+    "draft": "outputs/c1/C-H.critic.a1.json",
+    "model": "opus"
+  },
+  "claim": "A report scanner is not one of the components that PREREG-E0 §2 assigns to E0, and that section closes with 'Nothing else is built.' Its value for the task it names is also asserted, not shown. T1.9 is done when there are 'two independent executions; report with every attempt'. REPORT-E0 involves no model call and no interaction effect, so a capability claim in it is very unlikely. The earliest report where the scan could matter is REPORT-E1 or REPORT-E2, outside phase 1.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "This review is wrong if the maintainer counts the scan as part of 'runner and artifact writer' or of the T1.10 review aid in E0's scope, or if REPORT-E0 is expected to contain capability terms that reading alone would miss.",
+  "hash": "430ace0248de1cf012dc013a627159dd2bbbdeee3762fcd30fc23d9fca0663e9",
+  "id": "P1/c1/review-04",
+  "parents": [
+    "P1/c1/proposal-02"
+  ],
+  "schema_version": 1,
+  "seat": "C-H",
+  "seq": 26,
+  "status": "proposed",
+  "task_id": "P1",
+  "type": "review"
+}

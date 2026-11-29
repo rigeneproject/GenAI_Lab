@@ -1,0 +1,273 @@
+{
+  "assumptions": "I read the three proposals as revised, against the Fixed rules only. P2 and P3 both serve T1.6, so under RUN-10 at most one of them can be built after the other is selected; I ranked them anyway as asked. For P1-OD-3 I split the question: whether a usage overrun stops the task or the run is settled by the V8(d) text, but the author's further choice that the stopped flag carries over into the next run is not in the text, so I mark P1-OD-3 open and the shorter duplicate P1-OD-7 settled. Where several listed decisions repeat the same question I gave the same status to each. I did not run or check any code; all checks of examples were done by hand from the specifications.",
+  "conflicts": [
+    {
+      "id": "P2-B-RC1",
+      "status": "resolved",
+      "note": "The revised decide_comparison no longer emits an uninformative label and experiment_range_flag takes the means of all arms of the experiment, which is what 'in all arms' requires."
+    }
+  ],
+  "new_findings": [
+    {
+      "proposal": "P3",
+      "rule": "CHARTER 6",
+      "quote": "Results at floor (< 5 % solved in all arms) or ceiling (> 95 %) are",
+      "why": "The revised compare() still sets 'scope' floor and 'informative' False from the means of the two compared arms only, and superadditive() trusts that flag; in a three-arm experiment (D, B, C) a pair can both be below 5 % while the third arm is not, so a comparison is marked uninformative although the experiment is not at floor. This is the same defect that was raised against P2 as P2-B-RC1, and the P3 risk list only leaves the experiment-level check to the caller without removing the pairwise flag."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "P1-OD-1",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P1-OD-2",
+      "status": "settled",
+      "rule": "METHOD 2",
+      "quote": "budget and are approved by the maintainer in the prereg."
+    },
+    {
+      "id": "P1-OD-3",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P1-OD-4",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P1-OD-5",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P1-OD-6",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P1-OD-7",
+      "status": "settled",
+      "rule": "PREREG-E0 4",
+      "quote": "a response whose reported usage exceeds its bound stops the run"
+    },
+    {
+      "id": "P1-OD-8",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P1-OD-9",
+      "status": "settled",
+      "rule": "R25",
+      "quote": "Continuous operation means a sequence of bounded runs, each closed by a report."
+    },
+    {
+      "id": "P1-OD-10",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P2-OD-1",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P2-OD-2",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P2-OD-3",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P2-OD-4",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P2-OD-5",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P2-OD-6",
+      "status": "settled",
+      "rule": "CHARTER 6",
+      "quote": "paired bootstrap over tasks (runs averaged within task), 2,000 resamples, 95 %"
+    },
+    {
+      "id": "P2-OD-7",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P2-OD-8",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P2-OD-9",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P2-OD-10",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P2-OD-11",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P2-OD-12",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P2-OD-13",
+      "status": "settled",
+      "rule": "CHARTER 6",
+      "quote": "Results at floor (< 5 % solved in all arms) or ceiling (> 95 %) are"
+    },
+    {
+      "id": "P2-OD-14",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P2-OD-15",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P2-OD-16",
+      "status": "settled",
+      "rule": "CHARTER 6",
+      "quote": "Results at floor (< 5 % solved in all arms) or ceiling (> 95 %) are"
+    },
+    {
+      "id": "P2-OD-17",
+      "status": "settled",
+      "rule": "CHARTER 6",
+      "quote": "paired bootstrap over tasks (runs averaged within task), 2,000 resamples, 95 %"
+    },
+    {
+      "id": "P3-OD-1",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P3-OD-2",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P3-OD-3",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P3-OD-4",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P3-OD-5",
+      "status": "settled",
+      "rule": "METHOD 6",
+      "quote": "The random generator of the bootstrap is seeded with a value fixed in the prereg, and the"
+    },
+    {
+      "id": "P3-OD-6",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P3-OD-7",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P3-OD-8",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P3-OD-9",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P3-OD-10",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P3-OD-11",
+      "status": "open",
+      "rule": "",
+      "quote": ""
+    },
+    {
+      "id": "P3-OD-12",
+      "status": "settled",
+      "rule": "CHARTER 6",
+      "quote": "Results at floor (< 5 % solved in all arms) or ceiling (> 95 %) are"
+    }
+  ],
+  "ranking": [
+    {
+      "proposal": "P1",
+      "rank": 1,
+      "reason": "It implements R24 and V8(a)-(d) as pure exact arithmetic, so its 40 or so examples have known answers that I could check by hand with no randomness involved; the remaining open points (cap unit, refusal order) are properly listed. The risk is the 150-line limit, but the estimate of 140 is credible if one shared amount-checking helper is used."
+    },
+    {
+      "proposal": "P2",
+      "rank": 2,
+      "reason": "After revision it follows CHARTER 6 and METHOD 6.1 closely (exact 1/20 threshold, fixed 2,000 resamples, floor and ceiling over all arms) and fixes the draw order and index formula so a reference implementation can verify it, but several statistical choices (percentile rule, precedence of deterministic over harm) stay open and the V9 workload is heavy."
+    },
+    {
+      "proposal": "P3",
+      "rank": 3,
+      "reason": "It is a useful T1.6 core with exact integer sums, but its floor and ceiling flag is still decided on two arms against 'in all arms', its ceiling rule is left to the caller, and it keeps more unresolved choices than P2; it also serves the same task as P2 (RUN-10)."
+    }
+  ],
+  "vetoes": [],
+  "falsifier": "My first choice P1 was wrong if the build shows that the specification cannot be written in 150 lines with every listed error branch and check order, or if hidden tests written from the specification disagree on the cases it leaves ambiguous (for example which error call_charge raises when the unit is 'tokens' and a float price is given, or whether a pending approved call raises ValueError before a stop flag refusal), or if the T1.5 member interface turns out to need state that a pure transition on MeterState cannot hold."
+}

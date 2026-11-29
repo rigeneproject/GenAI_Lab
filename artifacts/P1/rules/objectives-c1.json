@@ -1,0 +1,28 @@
+{
+  "cycle": 1,
+  "triggers_fired": [
+    "EV-BUDGET"
+  ],
+  "expectation_of_last_change": null,
+  "applied": {
+    "parameter": "retrospective",
+    "from": "on",
+    "to": "off",
+    "trigger": "EV-BUDGET",
+    "reason": "EV-BUDGET: cycle_tokens > cycle_budget",
+    "expects": "cycle_tokens of the next cycle <= cycle_budget"
+  },
+  "pending_by_cooling_off": [],
+  "retrospective_regulation_proposals": [
+    {
+      "id": "P1/c1/retrospective-01",
+      "parameter": "directors",
+      "value": "1",
+      "eligible": true
+    }
+  ],
+  "for_the_maintainer": [
+    "P1/c1/retrospective-02",
+    "P1/c1/retrospective-03"
+  ]
+}

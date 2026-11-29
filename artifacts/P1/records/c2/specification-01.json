@@ -1,0 +1,27 @@
+{
+  "assumptions": "",
+  "body": {
+    "label": "P1",
+    "module_name": "paired_bootstrap.py",
+    "sha256": "8413b696a688de4a9095e2cdff986e380e1f00f8f3c48963ae1d304025d51c07"
+  },
+  "call": {
+    "draft": "",
+    "model": "none"
+  },
+  "claim": "spec.md is the specification of P1, unchanged",
+  "cycle": 2,
+  "evidence": [],
+  "falsifier": "spec.md contains a statement that the selected record does not contain",
+  "hash": "9071a0799383e739f1cc4f69dd9bd5efc080265551c78e91b253449a9aa40878",
+  "id": "P1/c2/specification-01",
+  "parents": [
+    "P1/c2/revision-03"
+  ],
+  "schema_version": 1,
+  "seat": "orchestrator",
+  "seq": 162,
+  "status": "selected",
+  "task_id": "P1",
+  "type": "specification"
+}

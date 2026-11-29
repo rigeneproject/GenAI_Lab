@@ -1,0 +1,80 @@
+{
+  "assumptions": "I read the 'checked' counts as a count of quotations of at least five words (RUN-6 minimum): P3 shows 3 of 4 and P4 shows 1 of 4, and the quotations that are not counted are the ones shorter than five words ('External verification only.', 'separate processes, fresh temporary', 'Nothing else is built.', 'All outcomes are recorded.'). I treat those as having no effect. I judged 'serves' only against T1.1 to T1.10 and the quoted tables; I did not assume that the planned artifact format of T1.8 exists. Runtime figures are my own estimates for CPython 3.12 (about 0.3 to 0.5 microseconds per randrange call plus generator overhead), not measurements. The cycle-1 record shows that a project outside the component list of PREREG-E0 2 was withdrawn on that ground, so I applied the same test to P3 and P4 and mark the result as arguable.",
+  "body": {
+    "defects": [
+      {
+        "counterexample": "a statistics module that is wrong on the five hand-computed cases of V9(a) but whose simulated coverage and rule rates land inside the bounds: v9_simulation_verdict returns all_pass True.",
+        "description": "The module compares five integer counts with six constants. Inline, this is the ten lines the falsifier mentions. The stated gain, that it prevents a reader from rounding a percentage in a favourable direction, applies to any integer comparison and is not shown to need a separate module with its own specification, tests and hidden tests (RUN-3 requires three seats for it). It checks nothing about the bootstrap and nothing about V9(a); its 'all_pass' can be read as V9 passing while the statistics code is wrong. The value is asserted, not shown, and the proposal itself says the bootstrap is 'still tested by' other code.",
+        "id": "P3-B-1",
+        "severity": "major",
+        "strongest": true
+      },
+      {
+        "counterexample": "a harness that simulates only the conditions with a bound (0 and 10) for coverage and power gets ValueError, because the key 5 is missing from rule_met, though the module would not use it.",
+        "description": "The proposal requires rule_met[5] and covered[5] but does not judge rule_met[5]. Input that lacks the key is rejected with ValueError, although no bound exists for it. The input contract is a property of the simulation harness that does not exist yet, so the module fixes it first. A true difference of 5 points has no pass criterion in V9(c) text, which says 'at most 4 %' at 0 and '74-86 %' at 10.",
+        "id": "P3-B-2",
+        "severity": "major",
+        "strongest": false
+      },
+      {
+        "counterexample": "v9_simulation_verdict(2000, {0.0: 1900, 5.0: 1900, 10.0: 1900}, {0.0: 40, 5.0: 600, 10.0: 1600}) is accepted and returns all True, contradicting 'TypeError if any count is not an int' in spirit and leaving key types untested.",
+        "description": "Key validation uses set equality with {0, 5, 10}. In Python a dict with float keys 0.0, 5.0, 10.0 has a key set equal to {0, 5, 10}, so it is accepted although the specification says the keys are integers; a bool or float key is not rejected, while counts are.",
+        "id": "P3-B-3",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "a run with 4,000 simulations to tighten the Monte Carlo error raises ValueError and yields no verdict at all.",
+        "description": "n_sims must be exactly 2000. The module will have to be changed by hand if the prereg amends the number of simulations, and a different number is reported as ValueError and not as a deviation under R8. A hard constant in a function argument is both required input and checked constant.",
+        "id": "P3-B-4",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "checked shows rule_refs_found 3 of 4.",
+        "description": "One of the proposal's four quotations (R9 'External verification only.', fewer than five words) is not found word for word and so has no effect (RUN-6); the case that the module supports R9 therefore rests on nothing quoted.",
+        "id": "P3-B-5",
+        "severity": "minor",
+        "strongest": false
+      }
+    ],
+    "open_decisions": [
+      "Whether the bounds are inclusive (already listed).",
+      "Whether coverage at 5 points uses the same range (already listed).",
+      "What to do with a number of simulations other than 2,000 (already listed).",
+      "Whether the 74 to 86 % range is a two-sided requirement at 10 points (the proposal reads it so; the prereg sentence is also compatible with a one-sided reading of 'in 74-86 % of cases').",
+      "Where the pass or fail of V9(b) and V9(c) is computed: in this module, in the simulation code, or in the report."
+    ],
+    "recommendation": "drop",
+    "reviewer": "B",
+    "rule_conflicts": [
+      {
+        "id": "P3-B-RC1",
+        "quote": "statistics, runner and artifact writer",
+        "quote_found": true,
+        "rule": "PREREG-E0 2",
+        "why": "The section lists the components of E0 and ends 'Nothing else is built.' The V9 acceptance verdict is a comparison of counts with bounds that belongs to the acceptance run or to the tests of the statistics component, not to the statistics computation (interval and rule). The cycle-1 record shows a project withdrawn on the same ground. This is arguable, since V9 is the check of the statistics component."
+      }
+    ],
+    "target": "P3"
+  },
+  "call": {
+    "draft": "outputs/c2/C-S.critic.a1.json",
+    "model": "sonnet"
+  },
+  "claim": "The module compares five integer counts with six constants. Inline, this is the ten lines the falsifier mentions. The stated gain, that it prevents a reader from rounding a percentage in a favourable direction, applies to any integer comparison and is not shown to need a separate module with its own specification, tests and hidden tests (RUN-3 requires three seats for it). It checks nothing about the bootstrap and nothing about V9(a); its 'all_pass' can be read as V9 passing while the statistics code is wrong. The value is asserted, not shown, and the proposal itself says the bootstrap is 'still tested by' other code.",
+  "cycle": 2,
+  "evidence": [],
+  "falsifier": "This review is wrong if the maintainer wants the V9 verdict as a separate function so that it is reviewed apart from the simulation (R6), or if the statistics code of T1.6 would otherwise state the bounds in floating-point percentages, where a boundary count such as 1850 of 2000 could be misjudged.",
+  "hash": "7eb4528f3956b0d3100522178979ed3bac400ea3e8ea0db49f62251ec3b07dbc",
+  "id": "P1/c2/review-07",
+  "parents": [
+    "P1/c2/proposal-03"
+  ],
+  "schema_version": 1,
+  "seat": "C-S",
+  "seq": 132,
+  "status": "proposed",
+  "task_id": "P1",
+  "type": "review"
+}

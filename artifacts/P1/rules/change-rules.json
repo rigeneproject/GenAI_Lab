@@ -1,0 +1,28 @@
+{
+  "note": "Rules by which the regulated parameters change between cycles. Fixed before the run. Computed by the tooling from recorded outcomes only; no model takes part.",
+  "bounds": {
+    "proposals_per_generator": {"type": "integer", "min": 1, "max": 3},
+    "search_partition": {"type": "choice", "values": ["off", "on"]},
+    "directors": {"type": "integer", "min": 1, "max": 2},
+    "retrospective": {"type": "choice", "values": ["off", "on"]},
+    "tester_traceability": {"type": "choice", "values": ["off", "on"]},
+    "debug_rounds_max": {"type": "integer", "min": 1, "max": 3},
+    "hidden_tests_max": {"type": "integer", "min": 15, "max": 40}
+  },
+  "floors": "No function is ever left without a seat: at least one generator pair, two critics, one director, one coder, one tester and one author of hidden tests act in every cycle. Only the second director and the retrospective seat can be switched off.",
+  "cooling_off": "At most one parameter changes between two cycles.",
+  "order": [
+    "1. Revert: if a parameter was changed before the cycle just closed and the expectation recorded with that change was not met, it returns to its previous value. This is the one change of the step.",
+    "2. Otherwise the first trigger that fires, in the order of the list below, is applied.",
+    "3. Otherwise the first eligible proposal of kind 'regulation' written by the retrospective seat in the cycle just closed is applied.",
+    "4. Otherwise nothing changes."
+  ],
+  "triggers": [
+    {"id": "EV-BUDGET", "fires_if": "cycle_tokens > cycle_budget", "change": {"parameter": "retrospective", "to": "off"}, "then": {"parameter": "proposals_per_generator", "by": -1}, "expects": "cycle_tokens of the next cycle <= cycle_budget"},
+    {"id": "EV-DIVERSITY", "fires_if": "distinct_targets_share < 0.75", "change": {"parameter": "search_partition", "to": "on"}, "expects": "distinct_targets_share of the next cycle >= 0.75"},
+    {"id": "EV-DIRECTION", "fires_if": "directors == 2 and directors_agree and director_new_findings == 0", "change": {"parameter": "directors", "by": -1}, "expects": "a project is selected in the next cycle"},
+    {"id": "EV-VERIFY", "fires_if": "mutation_score_hidden - mutation_score_member >= 0.10", "change": {"parameter": "tester_traceability", "to": "on"}, "expects": "mutation_score_hidden - mutation_score_member of the next cycle < 0.10"}
+  ],
+  "retrospective_proposals": "A proposal of kind 'regulation' is eligible if it names one parameter of 'bounds' and a value inside its bounds that differs from the value in force. A proposal of kind 'fixed-rule' or 'protocol' is never applied in the run: it is recorded for the maintainer (RUN-9, R27).",
+  "fixed_rule_changes": "Two keys: a recorded proposal and the maintainer's recorded approval. The run holds only the first key."
+}

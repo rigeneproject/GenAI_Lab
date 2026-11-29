@@ -1,0 +1,194 @@
+{
+  "assumptions": "1. T1.5 was built in cycle 1, so neither proposal serves T1.5 (RUN-10). T1.6 was proposed in cycle 1 but not built, so it may be selected. 2. 'Ceiling (> 95 %)' in CHARTER 6 is read, like floor, as 'in all arms'. 3. When an interval has zero width it is labelled 'deterministic' even if it lies below 0, because CHARTER 6 says a zero-width interval 'is reported as deterministic'. The caller can still see the sign in 'observed'. 4. CHARTER 6 and METHOD 6 do not say how to compute a percentile from 2,000 resampled means. The statistics proposal uses linear interpolation between closest ranks and lists the choice as an open decision. 5. Scores are fractions in [0, 1], where a solved run is 1 and an unsolved run is 0. A threshold of 5 percentage points is written as 0.05. To absorb float rounding, the threshold test uses an absolute tolerance of 1e-9. 6. The second proposal keeps to the 'runner and artifact writer' component named in PREREG-E0 2. It does not choose which R23 fields apply without a model or which verdict categories exist: the caller passes both in.",
+  "body": {
+    "checked": {
+      "rule_refs": 8,
+      "rule_refs_found": 8,
+      "target_quote_found": true
+    },
+    "claim": "A pure, seeded module that turns per-task, per-run scores of two arms into the paired difference, the 95 % percentile bootstrap interval with 2,000 resamples, and one of the five decision labels of CHARTER 6. It is the statistics component that PREREG-E0 2 lists, and V9 can check it before it ever sees real results.",
+    "estimated_lines": 110,
+    "falsifier": "V9 (b) or (c) fails with this module at seed 20261129 (coverage outside 92.5-97.5 %, a rule rate above 4 % at a true difference of 0, or outside 74-86 % at 10 points), or V9 (a) gives a wrong label on a hand-computed case. Either shows that the module does not implement METHOD 6. The project is not worth building if the maintainer rejects the fixed resampling algorithm and needs a different one.",
+    "open_decisions": [
+      "Percentile definition for the 2.5th and 97.5th percentiles of 2,000 resampled means. The texts do not fix one. Default proposed: linear interpolation between closest ranks, position h = (B - 1) * p on the sorted means.",
+      "Whether a zero-width interval lying below 0 should also be reported as harm. CHARTER 6 labels it 'deterministic'. The module returns 'deterministic' and leaves the sign visible in 'observed'.",
+      "Whether the module should reject tasks with fewer than 2 runs (CHARTER 6 requires at least 2 independent runs per task and arm in an experiment). Default proposed: it does not reject them, because V9 simulates one outcome per task. The prereg check belongs to the caller."
+    ],
+    "risks": [
+      "Exact interval values depend on the resampling order and the percentile definition. Hidden tests written from a different reading (for example random.choices instead of randrange, or nearest-rank percentiles) would disagree on values while every label test still passes. Mitigation: the specification fixes the draw sequence and the interpolation formula.",
+      "Float rounding at the 5-point threshold: an observed difference such as 0.15 - 0.10 = 0.04999999999999999 would be classed 'below_threshold' without the 1e-9 tolerance. A test that does not probe this boundary would not notice.",
+      "Label precedence errors (for example 'harm' tested before 'deterministic', or 'x_greater' applied when upper < 0) can pass tests that use only clearly separated cases.",
+      "The module cannot detect a caller who mixes calibration and held-out tasks or uses fewer tasks than the prereg requires. Those are prereg checks outside the module.",
+      "V9 (b) and (c) coverage depends on the bootstrap as a whole. A subtle bias, such as drawing n - 1 indices, could still give plausible intervals on the small acceptance examples."
+    ],
+    "rule_refs": [
+      {
+        "quote": "For each task t, compute the score in each arm (mean over runs) and the paired difference d_t between the two arms compared.",
+        "rule": "METHOD 6"
+      },
+      {
+        "quote": "Apply the rule: \"X > Y\" when the interval excludes 0 **and** the observed difference is at least 5 percentage points.",
+        "rule": "METHOD 6"
+      },
+      {
+        "quote": "Superadditivity requires the rule against B and against C.",
+        "rule": "METHOD 6"
+      },
+      {
+        "quote": "The random generator of the bootstrap is seeded with a value fixed in the prereg",
+        "rule": "METHOD 6"
+      },
+      {
+        "quote": "a zero-width interval is reported as \"deterministic\" and cannot admit an element.",
+        "rule": "CHARTER 6"
+      },
+      {
+        "quote": "the interval of the difference lies entirely below 0, overall or on any preregistered family.",
+        "rule": "CHARTER 6"
+      },
+      {
+        "quote": "Results at floor (< 5 % solved in all arms) or ceiling (> 95 %) are uninformative.",
+        "rule": "CHARTER 6"
+      },
+      {
+        "quote": "Randomness is allowed only through `random.Random(seed)` with a seed passed as an argument.",
+        "rule": "RUN"
+      }
+    ],
+    "serves": "T1.6: V9 (a) runs the five hand-computed cases through compare() and checks the labels; V9 (b) and (c) call bootstrap_interval() and compare() on 2,000 simulated experiments per condition with seed 20261129. Later experiments call compare() for D against B and against C, and superadditive() for the joint rule.",
+    "specification": {
+      "acceptance_examples": [
+        {
+          "call": "task_differences({'b': [1, 1], 'a': [1, 0]}, {'a': [0, 0], 'b': [1, 0]})",
+          "expected": "[0.5, 0.5] (task 'a' first, then 'b')"
+        },
+        {
+          "call": "task_differences({'a': [1]}, {'b': [1]})",
+          "expected": "ValueError (key sets differ)"
+        },
+        {
+          "call": "task_differences({}, {})",
+          "expected": "ValueError (no tasks)"
+        },
+        {
+          "call": "task_differences({'a': [1.5]}, {'a': [0]})",
+          "expected": "ValueError (score outside [0, 1])"
+        },
+        {
+          "call": "task_differences({'a': []}, {'a': [0]})",
+          "expected": "ValueError (empty run list)"
+        },
+        {
+          "call": "bootstrap_interval([0.25] * 10, 1)",
+          "expected": "(0.25, 0.25)"
+        },
+        {
+          "call": "bootstrap_interval([], 1)",
+          "expected": "ValueError"
+        },
+        {
+          "call": "bootstrap_interval([0.0, 1.0], True)",
+          "expected": "TypeError (seed is a bool)"
+        },
+        {
+          "call": "bootstrap_interval([0.0, 1.0, 0.0, 1.0], 7) called twice",
+          "expected": "the same tuple both times; 0.0 <= lower <= upper <= 1.0"
+        },
+        {
+          "call": "compare({'a': [1], 'b': [1], 'c': [1]}, {'a': [0], 'b': [0], 'c': [0]}, 5)['label']",
+          "expected": "'deterministic' (all diffs equal 1, so the interval has zero width)"
+        },
+        {
+          "call": "compare(X, Y, 20261129)['label'] with 200 tasks 't000'..'t199', one run each; X solves tasks 0-59, Y solves tasks 0-39",
+          "expected": "'x_greater'; observed == 0.1 within 1e-12; lower > 0"
+        },
+        {
+          "call": "compare(Y, X, 20261129)['label'] with X and Y as in the previous example",
+          "expected": "'harm'; observed == -0.1 within 1e-12; upper < 0"
+        },
+        {
+          "call": "compare(X, Y, 20261129)['label'] with 1000 tasks, one run each; X solves tasks 0-39, Y solves none",
+          "expected": "'below_threshold' (observed 0.04, lower > 0)"
+        },
+        {
+          "call": "compare(X, Y, 20261129)['label'] with 200 tasks, one run each; X solves only tasks 0-9, Y solves only tasks 10-17",
+          "expected": "'includes_zero' (observed 0.01)"
+        },
+        {
+          "call": "superadditive(D, B, C, 20261129) where D solves tasks 0-59 of 200, B solves tasks 0-39 and C solves tasks 0-29, one run each",
+          "expected": "True"
+        },
+        {
+          "call": "superadditive(D, B, C, 20261129) where D solves tasks 0-59 of 200, B solves tasks 0-39 and C solves tasks 0-59",
+          "expected": "False (against C the label is 'deterministic')"
+        },
+        {
+          "call": "degenerate_level([0.04, 0.03])",
+          "expected": "'floor'"
+        },
+        {
+          "call": "degenerate_level([0.96, 0.99])",
+          "expected": "'ceiling'"
+        },
+        {
+          "call": "degenerate_level([0.05, 0.01])",
+          "expected": "'informative'"
+        },
+        {
+          "call": "degenerate_level([])",
+          "expected": "ValueError"
+        },
+        {
+          "call": "degenerate_level([1.2])",
+          "expected": "ValueError"
+        }
+      ],
+      "functions": [
+        {
+          "behaviour": "Each dict maps a task id to that arm's run scores on the task. For every task id, in ascending sorted order of the ids, the function returns mean(scores_x[t]) - mean(scores_y[t]), with each mean computed as math.fsum(runs) / len(runs). Raises ValueError in these cases: the two key sets differ; there are no tasks; a task has an empty run list in either arm; a score is not an int or float, or is a bool; a score is NaN or lies outside [0, 1]. A task may have different numbers of runs in the two arms.",
+          "signature": "def task_differences(scores_x: dict[str, list[float]], scores_y: dict[str, list[float]]) -> list[float]"
+        },
+        {
+          "behaviour": "Paired percentile bootstrap with B = 2000 resamples (module constant RESAMPLES = 2000). Let n = len(diffs) and rng = random.Random(seed). For b = 0..B-1 in order, a resample draws n indices by calling rng.randrange(n) n times, and its mean is math.fsum(diffs[i] for the drawn i) / n. The B means are sorted ascending as m[0..B-1]. For p in (0.025, 0.975), let h = (B - 1) * p, k = floor(h); the quantile is m[k] + (h - k) * (m[k+1] - m[k]), and m[k] when k = B - 1. Returns (lower, upper) with lower <= upper. If all diffs are equal, returns (d, d) for that value d. Raises ValueError when diffs is empty or holds a NaN, and TypeError when seed is not an int or is a bool. The same diffs and seed always give the same result.",
+          "signature": "def bootstrap_interval(diffs: list[float], seed: int) -> tuple[float, float]"
+        },
+        {
+          "behaviour": "Computes diffs = task_differences(scores_x, scores_y), observed = math.fsum(diffs) / len(diffs), and (lower, upper) = bootstrap_interval(diffs, seed). Returns {'observed': observed, 'lower': lower, 'upper': upper, 'label': label}. The label is the first rule that matches, checked in this order: 'deterministic' if lower == upper; 'harm' if upper < 0; 'x_greater' if lower > 0 and observed >= 0.05 - 1e-9; 'below_threshold' if lower > 0; 'includes_zero' otherwise (lower <= 0 <= upper). Errors propagate from task_differences and bootstrap_interval.",
+          "signature": "def compare(scores_x: dict[str, list[float]], scores_y: dict[str, list[float]], seed: int) -> dict"
+        },
+        {
+          "behaviour": "Returns True if and only if compare(scores_d, scores_b, seed)['label'] == 'x_greater' and compare(scores_d, scores_c, seed)['label'] == 'x_greater'. The same seed is used for both comparisons. Errors propagate.",
+          "signature": "def superadditive(scores_d: dict[str, list[float]], scores_b: dict[str, list[float]], scores_c: dict[str, list[float]], seed: int) -> bool"
+        },
+        {
+          "behaviour": "solve_rates holds the fraction of held-out tasks solved by each arm of the experiment. Returns 'floor' if every rate is < 0.05, 'ceiling' if every rate is > 0.95, and 'informative' otherwise. The boundaries themselves (0.05 and 0.95) are informative. Raises ValueError for an empty list, a rate outside [0, 1], a NaN, or a bool or non-numeric rate.",
+          "signature": "def degenerate_level(solve_rates: list[float]) -> str"
+        }
+      ],
+      "module_name": "paired_bootstrap.py"
+    },
+    "target": {
+      "quote": "Resample tasks with replacement 2,000 times, keeping each task's paired scores together; the 2.5th and 97.5th percentiles of the resampled means give the 95 % interval.",
+      "rule": "METHOD 6"
+    },
+    "task": "T1.6",
+    "title": "Paired bootstrap interval and comparison label (METHOD 6.1)"
+  },
+  "call": {
+    "draft": "outputs/c2/G-S.generator.a1.json",
+    "model": "opus"
+  },
+  "claim": "A pure, seeded module that turns per-task, per-run scores of two arms into the paired difference, the 95 % percentile bootstrap interval with 2,000 resamples, and one of the five decision labels of CHARTER 6. It is the statistics component that PREREG-E0 2 lists, and V9 can check it before it ever sees real results.",
+  "cycle": 2,
+  "evidence": [],
+  "falsifier": "V9 (b) or (c) fails with this module at seed 20261129 (coverage outside 92.5-97.5 %, a rule rate above 4 % at a true difference of 0, or outside 74-86 % at 10 points), or V9 (a) gives a wrong label on a hand-computed case. Either shows that the module does not implement METHOD 6. The project is not worth building if the maintainer rejects the fixed resampling algorithm and needs a different one.",
+  "hash": "dddda775ae9b8185156424d79136d9ef26f933d38179a9df090baeb89b522391",
+  "id": "P1/c2/proposal-01",
+  "parents": [],
+  "schema_version": 1,
+  "seat": "G-S",
+  "seq": 112,
+  "status": "proposed",
+  "task_id": "P1",
+  "type": "proposal"
+}

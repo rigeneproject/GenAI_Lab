@@ -1,0 +1,615 @@
+{
+ "module_sha256": "aa5195e4959b9002db747d28a5532bbeb920a8f6d78423cd6cb2646b0dcf56bf",
+ "points": 65,
+ "mutants": 40,
+ "killed": {
+  "member": 38,
+  "hidden": 35
+ },
+ "tests_sha256": {
+  "member": "11f02699870634d6b5889e89a60c8e376c993c97e8f61b4035a242705edcc902",
+  "hidden": "e6e3897e1eb2576d2471a7a75edc26c2fc99998b26918a08645d6966a3dad054"
+ },
+ "rows": [
+  {
+   "mutant": "M01",
+   "line": 26,
+   "change": "raise removed",
+   "member": {
+    "failed": 2,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 2,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M02",
+   "line": 28,
+   "change": "raise removed",
+   "member": {
+    "failed": 0,
+    "total": 121,
+    "killed": false
+   },
+   "hidden": {
+    "failed": 0,
+    "total": 30,
+    "killed": false
+   }
+  },
+  {
+   "mutant": "M03",
+   "line": 47,
+   "change": "raise removed",
+   "member": {
+    "failed": 5,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 3,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M04",
+   "line": 55,
+   "change": "raise removed",
+   "member": {
+    "failed": 4,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 2,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M05",
+   "line": 62,
+   "change": "raise removed",
+   "member": {
+    "failed": 7,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 2,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M06",
+   "line": 68,
+   "change": "raise removed",
+   "member": {
+    "failed": 0,
+    "total": 121,
+    "killed": false
+   },
+   "hidden": {
+    "failed": 0,
+    "total": 30,
+    "killed": false
+   }
+  },
+  {
+   "mutant": "M07",
+   "line": 70,
+   "change": "raise removed",
+   "member": {
+    "failed": 2,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 2,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M08",
+   "line": 103,
+   "change": "raise removed",
+   "member": {
+    "failed": 1,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 1,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M09",
+   "line": 122,
+   "change": "raise removed",
+   "member": {
+    "failed": 1,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 1,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M10",
+   "line": 135,
+   "change": "raise removed",
+   "member": {
+    "failed": 1,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 1,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M11",
+   "line": 20,
+   "change": "False -> True",
+   "member": {
+    "failed": 23,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 11,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M12",
+   "line": 26,
+   "change": "Or -> And",
+   "member": {
+    "failed": 2,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 2,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M13",
+   "line": 28,
+   "change": "'not' removed",
+   "member": {
+    "failed": 71,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 25,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M14",
+   "line": 47,
+   "change": "Lt -> LtE",
+   "member": {
+    "failed": 4,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 0,
+    "total": 30,
+    "killed": false
+   }
+  },
+  {
+   "mutant": "M15",
+   "line": 53,
+   "change": "Or -> And",
+   "member": {
+    "failed": 4,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 2,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M16",
+   "line": 55,
+   "change": "Lt -> LtE",
+   "member": {
+    "failed": 12,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 3,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M17",
+   "line": 62,
+   "change": "Or -> And",
+   "member": {
+    "failed": 7,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 2,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M18",
+   "line": 82,
+   "change": "raise removed",
+   "member": {
+    "failed": 3,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 1,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M19",
+   "line": 85,
+   "change": "Eq -> NotEq",
+   "member": {
+    "failed": 11,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 3,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M20",
+   "line": 87,
+   "change": "Add -> Sub",
+   "member": {
+    "failed": 6,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 2,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M21",
+   "line": 99,
+   "change": "'not' removed",
+   "member": {
+    "failed": 42,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 14,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M22",
+   "line": 111,
+   "change": "Gt -> GtE",
+   "member": {
+    "failed": 2,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 0,
+    "total": 30,
+    "killed": false
+   }
+  },
+  {
+   "mutant": "M23",
+   "line": 122,
+   "change": "Lt -> LtE",
+   "member": {
+    "failed": 1,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 0,
+    "total": 30,
+    "killed": false
+   }
+  },
+  {
+   "mutant": "M24",
+   "line": 40,
+   "change": "raise removed",
+   "member": {
+    "failed": 3,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 2,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M25",
+   "line": 55,
+   "change": "0 -> 1",
+   "member": {
+    "failed": 12,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 3,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M26",
+   "line": 62,
+   "change": "'not' removed",
+   "member": {
+    "failed": 46,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 14,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M27",
+   "line": 77,
+   "change": "raise removed",
+   "member": {
+    "failed": 4,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 1,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M28",
+   "line": 82,
+   "change": "Eq -> NotEq",
+   "member": {
+    "failed": 15,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 6,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M29",
+   "line": 87,
+   "change": "Mult -> Div",
+   "member": {
+    "failed": 7,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 3,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M30",
+   "line": 101,
+   "change": "0 -> 1",
+   "member": {
+    "failed": 17,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 7,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M31",
+   "line": 109,
+   "change": "Add -> Sub",
+   "member": {
+    "failed": 5,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 2,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M32",
+   "line": 40,
+   "change": "Eq -> NotEq",
+   "member": {
+    "failed": 7,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 4,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M33",
+   "line": 77,
+   "change": "Eq -> NotEq",
+   "member": {
+    "failed": 6,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 2,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M34",
+   "line": 86,
+   "change": "Add -> Sub",
+   "member": {
+    "failed": 1,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 1,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M35",
+   "line": 127,
+   "change": "Add -> Sub",
+   "member": {
+    "failed": 6,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 4,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M36",
+   "line": 128,
+   "change": "Add -> Sub",
+   "member": {
+    "failed": 5,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 3,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M37",
+   "line": 87,
+   "change": "0 -> 1",
+   "member": {
+    "failed": 8,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 3,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M38",
+   "line": 87,
+   "change": "1 -> 2",
+   "member": {
+    "failed": 11,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 4,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M39",
+   "line": 129,
+   "change": "True -> False",
+   "member": {
+    "failed": 2,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 1,
+    "total": 30,
+    "killed": true
+   }
+  },
+  {
+   "mutant": "M40",
+   "line": 137,
+   "change": "0 -> 1",
+   "member": {
+    "failed": 2,
+    "total": 121,
+    "killed": true
+   },
+   "hidden": {
+    "failed": 1,
+    "total": 30,
+    "killed": true
+   }
+  }
+ ]
+}

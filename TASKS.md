@@ -35,6 +35,20 @@ R2, R27). Plan, report and artifacts: [`reports/PILOT-P0-PLAN.md`](reports/PILOT
 | T0.9 | The maintainer decides on the corrections C1–C9 of `REPORT-P0` | T0.8 | a ledger line accepts, changes or rejects each correction | waiting |
 | T0.10 | Apply the accepted corrections to the documents | T0.9 | the documents named in `REPORT-P0` §6 carry the accepted changes and the checks pass | todo |
 
+## Pilot P1 — two exploratory cycles under a rule module, outside the sequence of gates
+
+Requested by the maintainer on 2026-11-29, with a rule module (fixed rules, regulated
+parameters, change rules) and an evaluation of the state of four systems after every
+development. It admits nothing and replaces no gate (charter R2, R27). Plan, report and
+artifacts: [`reports/PILOT-P1-PLAN.md`](reports/PILOT-P1-PLAN.md),
+[`reports/REPORT-P1.md`](reports/REPORT-P1.md), [`artifacts/P1/`](artifacts/P1/README.md).
+
+| ID | Task | Depends on | Done when | Status |
+|---|---|---|---|---|
+| T0.11 | Run pilot P1 and report | T0.8 | the plan is fixed before the run; the report lists every agent run, every deviation, the state of the four systems after each cycle and the corrections proposed; the artifacts are stored and their event chain verifies | done |
+| T0.12 | The maintainer decides on the corrections C10–C21 of `REPORT-P1` and answers the questions of its §10 | T0.11 | a ledger line accepts, changes or rejects each correction and records each answer | waiting |
+| T0.13 | Apply the accepted corrections and the answers to the documents | T0.12 | the charter, the method, `PREREG-E0` and the cycle protocol carry the accepted changes and the checks pass | todo |
+
 ## Phase 1 — E0, harness soundness
 
 No model is called and nothing is spent in this phase. Check and probe numbers refer to

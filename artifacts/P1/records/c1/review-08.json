@@ -1,0 +1,79 @@
+{
+  "assumptions": "The fixed rules are read as stated; the charter is proposed and not adopted, which applies to every proposal equally and is not recorded as a conflict. Whitespace differences across line breaks are assumed not to affect quotation matching, but to be safe each quotation below is taken from a single line. I judge V9 workloads as 2,000 simulated experiments per condition and three conditions, each calling the bootstrap once. Time estimates are rough CPython 3.12 figures. Under the 'all arms' reading of floor and ceiling, two arms that are both below 5 % or both above 95 % differ by less than 5 points, so such a pair can never meet the admit rule.",
+  "body": {
+    "defects": [
+      {
+        "counterexample": "A REPORT-E0 that quotes charter section 1.3 in its scope statement produces five or six flags, all denials; a report that says 'the collective shows emergent coordination' produces none.",
+        "description": "Value to the laboratory is asserted and not shown. The target is REPORT-E0 and REPORT-E1. E0 calls no model and produces only harness verdicts (V1 to V11), so a capability claim in it is implausible. The only expected occurrences of the six words are quotations of the non-goals themselves, which the scan flags by design ('it does not classify context'). The proposal's own falsifier admits the scan may find nothing that reading did not.",
+        "id": "P4-A-1",
+        "severity": "major",
+        "strongest": true
+      },
+      {
+        "counterexample": "find_capability_terms('emergent behaviour, conscious-like, proto‑AGI') returns [('AGI', 1, 23)] only if U+2011 is treated as a boundary; 'emergent' and 'conscious' are not reported.",
+        "description": "The scan is lexical and easy to evade by the most common forms. Only the six exact words are matched, with whole-word boundaries. 'emergent', 'conscious', 'sentient', 'general intelligence', 'superintelligence', 'AGI-like' variants with non-ASCII hyphens and lower-case 'agi' are not flagged. A reader seeing an empty list may take it as clearance, which R9 forbids for anything that certifies.",
+        "id": "P4-A-2",
+        "severity": "major",
+        "strongest": false
+      },
+      {
+        "counterexample": "find_capability_terms('ſentience') matches under re.IGNORECASE and not under text.lower(); find_capability_terms('AGIé') depends on whether 'é' counts as a letter.",
+        "description": "'Any case' for three words is ambiguous for Unicode. A regex ignore-case match and a lower() comparison differ on some characters, and 'letter' in the boundary rule is not defined as ASCII or Unicode.",
+        "id": "P4-A-3",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "A report in Italian or with a bio-inspired module name passes the scan with an empty list.",
+        "description": "Several rule_refs (R9, R17, R19) are cited as support but the module implements nothing of them: it does not check engineering names, language or verifier use. The target quote of R18 is 'Reports state benchmark, baselines, delta and interval', which the module also does not check. The tie to the cited rules is wider than the behaviour.",
+        "id": "P4-A-4",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "",
+        "description": "The task named, T1.9, has a 'Done when' of two independent executions and a report with every attempt, and depends on T1.2 to T1.8. The scan is not among its deliverables, and nothing in the quoted tasks calls for it.",
+        "id": "P4-A-5",
+        "severity": "minor",
+        "strongest": false
+      }
+    ],
+    "open_decisions": [
+      "Whether inflected forms and related terms are in scope (listed by the proposal).",
+      "Whether the scan belongs to the review checklist; Appendix C is not quoted, so the maintainer decides (listed by the proposal).",
+      "Case rule for AGI and ASI (listed by the proposal).",
+      "Whether ASCII or Unicode letters and case folding define the word boundary and 'any case'; not listed."
+    ],
+    "recommendation": "drop",
+    "reviewer": "A",
+    "rule_conflicts": [
+      {
+        "id": "P4-A-RC1",
+        "quote": "interface and stub member, statistics, runner and artifact writer. Nothing else is built.",
+        "quote_found": true,
+        "rule": "PREREG-E0 2",
+        "why": "The components of E0 are listed (sandbox, verifier and task loader, budget meter, statistics, runner and artifact writer), and 'Nothing else is built'. A scanner of report text for capability words is not on that list, and it adds infrastructure to the 3,000-line budget of R20 with no check of PREREG-E0 §4 depending on it."
+      }
+    ],
+    "target": "P4"
+  },
+  "call": {
+    "draft": "outputs/c1/C-S.critic.a1.json",
+    "model": "sonnet"
+  },
+  "claim": "Value to the laboratory is asserted and not shown. The target is REPORT-E0 and REPORT-E1. E0 calls no model and produces only harness verdicts (V1 to V11), so a capability claim in it is implausible. The only expected occurrences of the six words are quotations of the non-goals themselves, which the scan flags by design ('it does not classify context'). The proposal's own falsifier admits the scan may find nothing that reading did not.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "This review is wrong if the maintainer treats the scan as part of E0 (for example as part of the artifact writer or the reviewer's checklist) and a report of E0 or E1 contains a capability claim in the six exact words that reading alone did not find.",
+  "hash": "9b44fe84bb0a3ba8cd8f186f9d2145a335ad96c4a118546571c66ec58ed35b79",
+  "id": "P1/c1/review-08",
+  "parents": [
+    "P1/c1/proposal-02"
+  ],
+  "schema_version": 1,
+  "seat": "C-S",
+  "seq": 32,
+  "status": "proposed",
+  "task_id": "P1",
+  "type": "review"
+}

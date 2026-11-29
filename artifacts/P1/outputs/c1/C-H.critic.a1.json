@@ -1,0 +1,166 @@
+{
+  "assumptions": "I checked every quotation of every proposal against the section 'Fixed rules', ignoring only line wraps. All are found word for word: P1 10/10, P2 8/8, P3 9/9, P4 5/5. Several quotations in P2 and P4 are cut off at a line break (for example 'and cannot', 'are', 'or'). They still count under RUN-6, but they drop the operative part of the rule; I record this as a minor defect and not as a failed quotation. P2 and P3 both serve T1.6, so under RUN-10 at most one of them can be built in this run; I review each on its own merits. I read 'bound' in PREREG-E0 V8 as an amount in the budget unit, because V8(b) compares a bound with the task budget and the caps. I read 'all arms' in CHARTER 6 as all arms of the experiment, not only the two arms in one comparison. PREREG-E0 is proposed and not yet approved, but I treat its text as binding for this run, as the instruction says the fixed rules bind every seat.",
+  "reviews": [
+    {
+      "target": "P1",
+      "defects": [
+        {
+          "severity": "major",
+          "description": "There is no transition that starts a new run. new_task resets only task_spent. Nothing resets run_spent while keeping experiment_spent, so the run cap of R24 can be applied to only one run per state. CHARTER 6 requires at least 2 independent runs per task and arm. A caller has to build MeterState directly, which skips the validation that make_state does, and the specification says nothing about whether 'stopped' carries over into the next run.",
+          "counterexample": "E1 with two runs: after run 1, s has run_spent = Fraction(9) and experiment_spent = Fraction(9), with run_cap 10. The specification gives no way to get run_spent = 0 and experiment_spent = 9, so preflight(s, Fraction(2), False) returns 'run_cap' in run 2, although run 2 has spent nothing."
+        },
+        {
+          "severity": "major",
+          "description": "V8(d) says 'reported usage exceeds its bound'. The module compares only the aggregate charge with the bound. In token or cost units, a response can report more input tokens than the bound assumed and fewer output tokens, so its charge stays within the bound while its reported usage does not. The specification does not say which reading it implements, so two testers can write opposite tests (H2).",
+          "counterexample": "bound = call_charge('tokens', 100, 50) = 150. The provider reports 120 input and 20 output tokens, so the charge is 140. record(s, 150, 140) leaves stopped False, but input usage (120) exceeds what the bound assumed (100)."
+        },
+        {
+          "severity": "minor",
+          "description": "'Refused' is used in two senses. METHOD 2 counts calls refused by the provider at reported usage; preflight also 'refuses' calls that are never sent. The specification does not say whether a call refused by preflight is recorded, for example with charge 0, or not recorded at all. This affects the totals that V8(a) compares.",
+          "counterexample": "In a scripted sequence where preflight returns 'task_budget' for call 3, one tester expects three entries in the call count, another expects two."
+        },
+        {
+          "severity": "minor",
+          "description": "MeterState records no unit. Limits in currency and charges in tokens can be mixed without any error, which turns the open decision on caps in a token-unit experiment into a silent failure mode.",
+          "counterexample": "make_state('1/10', 50, 500) followed by preflight(s, call_charge('tokens', 10, 5), False) returns 'task_budget', and nothing shows that a currency limit was compared with a token count."
+        },
+        {
+          "severity": "minor",
+          "description": "R11 is quoted ('An arm that exhausts the budget fails the task.'), but no function returns a task failure. The module serves this rule only in name, and a reader may think the meter enforces it.",
+          "counterexample": "After preflight returns 'task_budget', no output of the module marks the task as failed."
+        },
+        {
+          "severity": "minor",
+          "description": "Price types are not closed. Decimal appears in neither the accepted types nor the error cases, although decimal is an allowed import and a natural type for prices.",
+          "counterexample": "call_charge('cost', 1, 0, Decimal('0.1'), '1'): Fraction(1, 10), TypeError or ValueError?"
+        }
+      ],
+      "strongest": 1,
+      "rule_conflicts": [],
+      "open_decisions": [
+        "The module compares reported usage with the bound as an aggregate charge in the budget unit, not per token component. V8(d) leaves this reading open, and the proposal does not list it as a decision."
+      ],
+      "recommendation": "revise",
+      "falsifier": "This review is wrong if the member interface of T1.5 never needs more than one run per MeterState (for example, if each run builds a fresh state and experiment_spent is accumulated outside the module by a specified rule), and if V8(d) is shown to mean the aggregate charge in the budget unit."
+    },
+    {
+      "target": "P2",
+      "defects": [
+        {
+          "severity": "major",
+          "description": "The 'uninformative' label is decided from the two arms of one comparison. CHARTER 6 defines floor as '< 5 % solved in all arms', meaning all arms of the experiment. A two-arm function cannot know the other arms, so it can label a comparison uninformative when the experiment is not at floor. It can also hide a harm result behind 'uninformative', because uninformative comes first in the precedence order.",
+          "counterexample": "An experiment with D = 0.03, B = 0.04 and C = 0.50 solved. decide_comparison(D_scores, B_scores, seed) returns 'uninformative', although C is far from floor and the charter's floor condition does not hold. Separately: x = [0.0]*1000 and y = [1.0]*40 + [0.0]*960 give an interval entirely below 0 (harm), but the label is 'uninformative'."
+        },
+        {
+          "severity": "minor",
+          "description": "The number of resamples is a parameter, although CHARTER 6 fixes '2,000 resamples'. Together with a free seed, this gives a caller two levers to shop for a label (H4). The default is right, but nothing records or flags a non-default value as a deviation.",
+          "counterexample": "decide_comparison(x, y, seed, resamples=40) is accepted and returns a label that looks the same as one computed with 2,000 resamples."
+        },
+        {
+          "severity": "minor",
+          "description": "The label 'admit' names a decision that this function cannot take. Admission also requires a prereg (R2), review (R6), no post-hoc deviation (R8) and external tasks (R13). A report that quotes the code's 'admit' for a post-hoc or E1 comparison overclaims (H1). The claim that a delta 'cannot be described more favourably than the rule allows' is asserted, not shown: authors still write the prose around the label.",
+          "counterexample": "In a post-hoc comparison, decide_comparison(...)['label'] == 'admit', while R8 states that a post-hoc result cannot admit an element."
+        },
+        {
+          "severity": "minor",
+          "description": "below_minimum_sample checks only n < 200. A reader can take False to mean that the sample meets CHARTER 6, which also requires at least 4 families and at least 2 runs per task and arm (H5).",
+          "counterexample": "250 tasks from one family with one run each give below_minimum_sample False."
+        },
+        {
+          "severity": "minor",
+          "description": "Three quotations are cut off at a line break and stop before their operative words, so they do not state the rule they cite.",
+          "counterexample": "'a zero-width interval is reported as \"deterministic\" and cannot' (the words 'admit an element' are missing)."
+        }
+      ],
+      "strongest": 1,
+      "rule_conflicts": [
+        {
+          "rule": "CHARTER 6",
+          "quote": "Results at floor (< 5 % solved in all arms) or ceiling (> 95 %) are uninformative.",
+          "why": "The module applies the floor and ceiling test to the two arms of a single comparison, not to all arms of the experiment. It labels comparisons 'uninformative' that the charter does not class as uninformative, and the other way round."
+        }
+      ],
+      "open_decisions": [
+        "That the floor and ceiling test uses only the means of the two compared arms. This is not listed; the listed decision covers only 'all arms' against 'any arm' for the ceiling.",
+        "That the number of resamples can be changed from the fixed 2,000 through a parameter."
+      ],
+      "recommendation": "revise",
+      "falsifier": "This review is wrong if the prereg defines floor and ceiling per comparison rather than per experiment, or if the orchestrator only ever calls the function with resamples=2000 and records the floor and ceiling judgement elsewhere, so that the label returned here is never used as the charter's uninformative decision."
+    },
+    {
+      "target": "P3",
+      "defects": [
+        {
+          "severity": "major",
+          "description": "Floor and ceiling are not handled, and the arm means are not returned. compare() is presented as producing 'the decision' that later reports state, but a comparison at ceiling or at floor gets 'harm' or 'includes_zero' instead of being marked uninformative as CHARTER 6 requires. Because compare() returns no arm means, the caller cannot even detect the case from its output.",
+          "counterexample": "1000 tasks with 2 runs each. In X, 960 tasks are solved in both runs and 40 in neither (0.96); every task is solved in Y (1.0). compare(X, Y, seed) returns decision 'harm' (observed -0.04, upper bound below 0), although both arms are above 95 % and the result is uninformative by the charter."
+        },
+        {
+          "severity": "minor",
+          "description": "decide() accepts an observed difference that lies outside [lower, upper], or has the opposite sign to the interval, and still returns a label. This hides a mistake in the calling code.",
+          "counterexample": "decide(Fraction(-1, 10), Fraction(1, 100), Fraction(1, 50)) returns 'below_threshold'; decide(Fraction(1, 2), Fraction(1, 100), Fraction(1, 50)) returns 'admit'."
+        },
+        {
+          "severity": "minor",
+          "description": "superadditive() takes only two labels, with no record of which arm was X and which was Y. A comparison run in the wrong direction still yields True. As in P2, the label 'admit' names an admission that the statistical rule alone cannot grant (R2, R8), which invites overclaiming in reports (H1, H4).",
+          "counterexample": "superadditive(compare(B, D, s)['decision'], compare(C, D, s)['decision']) returns True when B and C beat D."
+        },
+        {
+          "severity": "minor",
+          "description": "The exact Fraction mean over 2,000 resamples × 230 tasks × 2,000 simulated experiments × 3 conditions (about 2.8e9 element additions) makes V9(b)-(c) very slow in pure Python. The risk is noted but not bounded. The specification requires an 'exact mean' and does not allow integer-numerator summation, which would be the obvious fix.",
+          "counterexample": "V9(b) with seed 20261129, 230 tasks, 2,000 experiments per condition: Fraction sums alone take on the order of hours."
+        }
+      ],
+      "strongest": 1,
+      "rule_conflicts": [],
+      "open_decisions": [
+        "That compare() reports a decision for floor and ceiling comparisons without marking them uninformative. The proposal defers the ceiling definition but silently settles that floor and ceiling do not affect the returned decision."
+      ],
+      "recommendation": "revise",
+      "falsifier": "This review is wrong if the prereg's outcomes table makes the floor and ceiling judgement a separate, mandatory step that always runs before compare()'s decision is reported, so that a 'harm' at ceiling can never reach a report unmarked."
+    },
+    {
+      "target": "P4",
+      "defects": [
+        {
+          "severity": "blocking",
+          "description": "A report scanner is not one of the components that PREREG-E0 §2 assigns to E0, and that section closes with 'Nothing else is built.' Its value for the task it names is also asserted, not shown. T1.9 is done when there are 'two independent executions; report with every attempt'. REPORT-E0 involves no model call and no interaction effect, so a capability claim in it is very unlikely. The earliest report where the scan could matter is REPORT-E1 or REPORT-E2, outside phase 1.",
+          "counterexample": "Building capability_term_scan.py during phase 1 adds a module outside the list 'sandbox runner and stub sandbox, verifier and task loader, budget meter with member interface and stub member, statistics, runner and artifact writer'."
+        },
+        {
+          "severity": "major",
+          "description": "The boundary rule and the proto-AGI rule conflict when 'proto' is itself preceded by a letter. The specification does not say whether AGI is then reported (H2).",
+          "counterexample": "find_capability_terms('protoproto-AGI'): 'proto-AGI' fails the whole-word test, but 'AGI' is preceded by a hyphen, which is a boundary. Is the result [('AGI', 1, 12)] or []?"
+        },
+        {
+          "severity": "minor",
+          "description": "'Letter, digit or underscore' is not defined as ASCII or as Unicode. The two readings give different results.",
+          "counterexample": "find_capability_terms('éAGI'): [] under Unicode letters, [('AGI', 1, 2)] under ASCII letters."
+        },
+        {
+          "severity": "minor",
+          "description": "Upper-case-only matching for AGI and ASI misses ordinary title-case and mixed-case spellings that carry the same claim. The open decision lists the case rule but not this consequence (H5).",
+          "counterexample": "find_capability_terms('Agi-level performance') returns []."
+        },
+        {
+          "severity": "minor",
+          "description": "Two quotations are cut off mid-sentence. The R9 fragment drops the part of the rule ('No model judgement ... is evidence of correctness') that the proposal actually relies on.",
+          "counterexample": "'Task success is decided only by a verifier fixed before'."
+        }
+      ],
+      "strongest": 1,
+      "rule_conflicts": [
+        {
+          "rule": "PREREG-E0 2",
+          "quote": "Nothing else is built.",
+          "why": "The proposal builds, under T1.9 in phase 1, a component that is not in the E0 list of components."
+        }
+      ],
+      "open_decisions": [
+        "Whether the six terms are matched as a closed list taken from CHARTER 1.3, which quotes 'emergence' as a scare-quoted word: the proposal treats the list as closed and exhaustive, which settles how R18 is operationalised."
+      ],
+      "recommendation": "drop",
+      "falsifier": "This review is wrong if the maintainer counts the scan as part of 'runner and artifact writer' or of the T1.10 review aid in E0's scope, or if REPORT-E0 is expected to contain capability terms that reading alone would miss."
+    }
+  ]
+}

@@ -1,0 +1,486 @@
+{
+  "rule": "For each cell: positive if at least one directed indicator improved and none worsened; negative if at least one worsened and none improved; mixed if both; unchanged if none moved; not measurable if no directed indicator has a value at both points.",
+  "indicators": {
+    "L-s1": {
+      "cell": "laboratory/structure",
+      "direction": 1,
+      "text": "gates enforced by code whose negative control passed before the run"
+    },
+    "L-s2": {
+      "cell": "laboratory/structure",
+      "direction": 1,
+      "text": "verification layers independent of the members and planned before the run"
+    },
+    "L-f1": {
+      "cell": "laboratory/functioning",
+      "direction": 1,
+      "text": "drafts valid at the first attempt, %"
+    },
+    "L-f2": {
+      "cell": "laboratory/functioning",
+      "direction": -1,
+      "text": "interventions of the orchestrator that the plan does not foresee"
+    },
+    "L-f3": {
+      "cell": "laboratory/functioning",
+      "direction": -1,
+      "text": "deliverables taken before their seat reported completion"
+    },
+    "L-f4": {
+      "cell": "laboratory/functioning",
+      "direction": 1,
+      "text": "faulty versions of the module rejected by the tester's tests, %"
+    },
+    "L-f5": {
+      "cell": "laboratory/functioning",
+      "direction": -1,
+      "text": "tokens used by the cycle"
+    },
+    "L-f6": {
+      "cell": "laboratory/functioning",
+      "direction": 1,
+      "text": "a project was selected and built, and every hidden test that stands passes (1 or 0)"
+    },
+    "B-s1": {
+      "cell": "seat network/structure",
+      "direction": 0,
+      "text": "nodes: agent runs of the cycle"
+    },
+    "B-s2": {
+      "cell": "seat network/structure",
+      "direction": 0,
+      "text": "sectors: functions active in the cycle"
+    },
+    "B-s3": {
+      "cell": "seat network/structure",
+      "direction": 1,
+      "text": "deliberating seats that received the governing text of their function, %"
+    },
+    "B-s4": {
+      "cell": "seat network/structure",
+      "direction": 1,
+      "text": "nodes or connections changed for this cycle by a recorded change rule"
+    },
+    "B-f1": {
+      "cell": "seat network/functioning",
+      "direction": 1,
+      "text": "proposals on distinct subjects, %"
+    },
+    "B-f2": {
+      "cell": "seat network/functioning",
+      "direction": 1,
+      "text": "responses to defects that are a verified change of the specification, %"
+    },
+    "B-f3": {
+      "cell": "seat network/functioning",
+      "direction": 0,
+      "text": "responses to defects that are not agreement (rejected or disclosed only), %"
+    },
+    "B-f4": {
+      "cell": "seat network/functioning",
+      "direction": -1,
+      "text": "defects of the selected project that no seat raised: failed hidden tests counted as defects, and contradictions with the fixed rules found afterwards"
+    },
+    "B-f5": {
+      "cell": "seat network/functioning",
+      "direction": 0,
+      "text": "findings and settlements added by the directors with a verified quotation"
+    },
+    "G-s1": {
+      "cell": "rule module/structure",
+      "direction": 1,
+      "text": "fixed rules delivered as hash-locked text"
+    },
+    "G-s2": {
+      "cell": "rule module/structure",
+      "direction": 1,
+      "text": "fixed rules given effect by code, %"
+    },
+    "G-s3": {
+      "cell": "rule module/structure",
+      "direction": 1,
+      "text": "regulated parameters with bounds"
+    },
+    "G-f1": {
+      "cell": "rule module/functioning",
+      "direction": 1,
+      "text": "instructions that carried the rule text of their function, %"
+    },
+    "G-f2": {
+      "cell": "rule module/functioning",
+      "direction": 1,
+      "text": "quotations of the fixed rules found word for word, %"
+    },
+    "G-f3": {
+      "cell": "rule module/functioning",
+      "direction": 0,
+      "text": "drafts and actions refused by a gate during the cycle"
+    },
+    "G-f4": {
+      "cell": "rule module/functioning",
+      "direction": -1,
+      "text": "contradictions between the selected project and the fixed rules that reached the build"
+    },
+    "G-f5": {
+      "cell": "rule module/functioning",
+      "direction": 1,
+      "text": "the regulated parameters in force differ from the previous cycle by a recorded change (1 or 0)"
+    },
+    "G-f6": {
+      "cell": "rule module/functioning",
+      "direction": 1,
+      "text": "the fixed rules at the end of the cycle are the text locked at the start (1 or 0)"
+    },
+    "E-s1": {
+      "cell": "change model/structure",
+      "direction": 1,
+      "text": "change rules written as data: triggers"
+    },
+    "E-s2": {
+      "cell": "change model/structure",
+      "direction": 1,
+      "text": "safeguards in force, of 6: bounds, floors, one change per cycle, revert rule, maintainer's key for fixed rules, budget"
+    },
+    "E-f1": {
+      "cell": "change model/functioning",
+      "direction": 1,
+      "text": "changes computed from recorded outcomes and applied at the end of the cycle"
+    },
+    "E-f2": {
+      "cell": "change model/functioning",
+      "direction": 1,
+      "text": "the expectation recorded with the last change was met in this cycle (1 or 0)"
+    },
+    "E-f3": {
+      "cell": "change model/functioning",
+      "direction": -1,
+      "text": "alterations of fixed rules or regulated parameters outside the change step"
+    },
+    "E-f4": {
+      "cell": "change model/functioning",
+      "direction": 0,
+      "text": "proposals recorded for the maintainer"
+    },
+    "E-f5": {
+      "cell": "change model/functioning",
+      "direction": 0,
+      "text": "eligible proposals of the retrospective seat to change a regulated parameter"
+    }
+  },
+  "values": {
+    "P0": {
+      "L-s1": 0,
+      "L-s2": 1,
+      "L-f1": 100,
+      "L-f2": 1,
+      "L-f3": 1,
+      "L-f4": 81,
+      "L-f5": 1412922,
+      "L-f6": 1,
+      "B-s1": 14,
+      "B-s2": 8,
+      "B-s3": 0,
+      "B-s4": null,
+      "B-f1": 50,
+      "B-f2": null,
+      "B-f3": 0,
+      "B-f4": 1,
+      "B-f5": 0,
+      "G-s1": 0,
+      "G-s2": null,
+      "G-s3": 0,
+      "G-f1": 0,
+      "G-f2": null,
+      "G-f3": 0,
+      "G-f4": 1,
+      "G-f5": null,
+      "G-f6": null,
+      "E-s1": 0,
+      "E-s2": 1,
+      "E-f1": 0,
+      "E-f2": null,
+      "E-f3": 0,
+      "E-f4": 6,
+      "E-f5": null
+    },
+    "P1 cycle 1": {
+      "L-s1": 47,
+      "L-s2": 2,
+      "L-f1": 100,
+      "L-f2": 1,
+      "L-f3": 0,
+      "L-f4": 95,
+      "L-f5": 1230026,
+      "L-f6": 1,
+      "B-s1": 12,
+      "B-s2": 8,
+      "B-s3": 100,
+      "B-s4": null,
+      "B-f1": 75,
+      "B-f2": 75,
+      "B-f3": 21,
+      "B-f4": 0,
+      "B-f5": 24,
+      "G-s1": 40,
+      "G-s2": 55,
+      "G-s3": 7,
+      "G-f1": 100,
+      "G-f2": 96,
+      "G-f3": 2,
+      "G-f4": 0,
+      "G-f5": null,
+      "G-f6": 1,
+      "E-s1": 4,
+      "E-s2": 6,
+      "E-f1": 1,
+      "E-f2": null,
+      "E-f3": 0,
+      "E-f4": 2,
+      "E-f5": 1
+    },
+    "P1 cycle 2": {
+      "L-s1": 47,
+      "L-s2": 2,
+      "L-f1": 90,
+      "L-f2": 3,
+      "L-f3": 0,
+      "L-f4": 90,
+      "L-f5": 1140484,
+      "L-f6": 1,
+      "B-s1": 12,
+      "B-s2": 7,
+      "B-s3": 100,
+      "B-s4": 1,
+      "B-f1": 50,
+      "B-f2": 88,
+      "B-f3": 12,
+      "B-f4": 0,
+      "B-f5": 8,
+      "G-s1": 40,
+      "G-s2": 55,
+      "G-s3": 7,
+      "G-f1": 100,
+      "G-f2": 100,
+      "G-f3": 4,
+      "G-f4": 0,
+      "G-f5": 1,
+      "G-f6": 1,
+      "E-s1": 4,
+      "E-s2": 6,
+      "E-f1": 1,
+      "E-f2": 1,
+      "E-f3": 0,
+      "E-f4": 0,
+      "E-f5": 0
+    }
+  },
+  "steps": [
+    {
+      "development": "P1 cycle 1",
+      "compared_with": "P0",
+      "cells": {
+        "laboratory/structure": {
+          "better": [
+            "L-s1",
+            "L-s2"
+          ],
+          "worse": [],
+          "same": [],
+          "not_comparable": [],
+          "state": "positive"
+        },
+        "laboratory/functioning": {
+          "better": [
+            "L-f3",
+            "L-f4",
+            "L-f5"
+          ],
+          "worse": [],
+          "same": [
+            "L-f1",
+            "L-f2",
+            "L-f6"
+          ],
+          "not_comparable": [],
+          "state": "positive"
+        },
+        "seat network/structure": {
+          "better": [
+            "B-s3"
+          ],
+          "worse": [],
+          "same": [],
+          "not_comparable": [
+            "B-s4"
+          ],
+          "state": "positive"
+        },
+        "seat network/functioning": {
+          "better": [
+            "B-f1",
+            "B-f4"
+          ],
+          "worse": [],
+          "same": [],
+          "not_comparable": [
+            "B-f2"
+          ],
+          "state": "positive"
+        },
+        "rule module/structure": {
+          "better": [
+            "G-s1",
+            "G-s3"
+          ],
+          "worse": [],
+          "same": [],
+          "not_comparable": [
+            "G-s2"
+          ],
+          "state": "positive"
+        },
+        "rule module/functioning": {
+          "better": [
+            "G-f1",
+            "G-f4"
+          ],
+          "worse": [],
+          "same": [],
+          "not_comparable": [
+            "G-f2",
+            "G-f5",
+            "G-f6"
+          ],
+          "state": "positive"
+        },
+        "change model/structure": {
+          "better": [
+            "E-s1",
+            "E-s2"
+          ],
+          "worse": [],
+          "same": [],
+          "not_comparable": [],
+          "state": "positive"
+        },
+        "change model/functioning": {
+          "better": [
+            "E-f1"
+          ],
+          "worse": [],
+          "same": [
+            "E-f3"
+          ],
+          "not_comparable": [
+            "E-f2"
+          ],
+          "state": "positive"
+        }
+      }
+    },
+    {
+      "development": "P1 cycle 2",
+      "compared_with": "P1 cycle 1",
+      "cells": {
+        "laboratory/structure": {
+          "better": [],
+          "worse": [],
+          "same": [
+            "L-s1",
+            "L-s2"
+          ],
+          "not_comparable": [],
+          "state": "unchanged"
+        },
+        "laboratory/functioning": {
+          "better": [
+            "L-f5"
+          ],
+          "worse": [
+            "L-f1",
+            "L-f2",
+            "L-f4"
+          ],
+          "same": [
+            "L-f3",
+            "L-f6"
+          ],
+          "not_comparable": [],
+          "state": "mixed"
+        },
+        "seat network/structure": {
+          "better": [],
+          "worse": [],
+          "same": [
+            "B-s3"
+          ],
+          "not_comparable": [
+            "B-s4"
+          ],
+          "state": "unchanged"
+        },
+        "seat network/functioning": {
+          "better": [
+            "B-f2"
+          ],
+          "worse": [
+            "B-f1"
+          ],
+          "same": [
+            "B-f4"
+          ],
+          "not_comparable": [],
+          "state": "mixed"
+        },
+        "rule module/structure": {
+          "better": [],
+          "worse": [],
+          "same": [
+            "G-s1",
+            "G-s2",
+            "G-s3"
+          ],
+          "not_comparable": [],
+          "state": "unchanged"
+        },
+        "rule module/functioning": {
+          "better": [
+            "G-f2"
+          ],
+          "worse": [],
+          "same": [
+            "G-f1",
+            "G-f4",
+            "G-f6"
+          ],
+          "not_comparable": [
+            "G-f5"
+          ],
+          "state": "positive"
+        },
+        "change model/structure": {
+          "better": [],
+          "worse": [],
+          "same": [
+            "E-s1",
+            "E-s2"
+          ],
+          "not_comparable": [],
+          "state": "unchanged"
+        },
+        "change model/functioning": {
+          "better": [],
+          "worse": [],
+          "same": [
+            "E-f1",
+            "E-f3"
+          ],
+          "not_comparable": [
+            "E-f2"
+          ],
+          "state": "unchanged"
+        }
+      }
+    }
+  ]
+}

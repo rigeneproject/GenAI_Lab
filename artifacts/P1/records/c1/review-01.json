@@ -1,0 +1,75 @@
+{
+  "assumptions": "I checked every quotation of every proposal against the section 'Fixed rules', ignoring only line wraps. All are found word for word: P1 10/10, P2 8/8, P3 9/9, P4 5/5. Several quotations in P2 and P4 are cut off at a line break (for example 'and cannot', 'are', 'or'). They still count under RUN-6, but they drop the operative part of the rule; I record this as a minor defect and not as a failed quotation. P2 and P3 both serve T1.6, so under RUN-10 at most one of them can be built in this run; I review each on its own merits. I read 'bound' in PREREG-E0 V8 as an amount in the budget unit, because V8(b) compares a bound with the task budget and the caps. I read 'all arms' in CHARTER 6 as all arms of the experiment, not only the two arms in one comparison. PREREG-E0 is proposed and not yet approved, but I treat its text as binding for this run, as the instruction says the fixed rules bind every seat.",
+  "body": {
+    "defects": [
+      {
+        "counterexample": "E1 with two runs: after run 1, s has run_spent = Fraction(9) and experiment_spent = Fraction(9), with run_cap 10. The specification gives no way to get run_spent = 0 and experiment_spent = 9, so preflight(s, Fraction(2), False) returns 'run_cap' in run 2, although run 2 has spent nothing.",
+        "description": "There is no transition that starts a new run. new_task resets only task_spent. Nothing resets run_spent while keeping experiment_spent, so the run cap of R24 can be applied to only one run per state. CHARTER 6 requires at least 2 independent runs per task and arm. A caller has to build MeterState directly, which skips the validation that make_state does, and the specification says nothing about whether 'stopped' carries over into the next run.",
+        "id": "P1-B-1",
+        "severity": "major",
+        "strongest": true
+      },
+      {
+        "counterexample": "bound = call_charge('tokens', 100, 50) = 150. The provider reports 120 input and 20 output tokens, so the charge is 140. record(s, 150, 140) leaves stopped False, but input usage (120) exceeds what the bound assumed (100).",
+        "description": "V8(d) says 'reported usage exceeds its bound'. The module compares only the aggregate charge with the bound. In token or cost units, a response can report more input tokens than the bound assumed and fewer output tokens, so its charge stays within the bound while its reported usage does not. The specification does not say which reading it implements, so two testers can write opposite tests (H2).",
+        "id": "P1-B-2",
+        "severity": "major",
+        "strongest": false
+      },
+      {
+        "counterexample": "In a scripted sequence where preflight returns 'task_budget' for call 3, one tester expects three entries in the call count, another expects two.",
+        "description": "'Refused' is used in two senses. METHOD 2 counts calls refused by the provider at reported usage; preflight also 'refuses' calls that are never sent. The specification does not say whether a call refused by preflight is recorded, for example with charge 0, or not recorded at all. This affects the totals that V8(a) compares.",
+        "id": "P1-B-3",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "make_state('1/10', 50, 500) followed by preflight(s, call_charge('tokens', 10, 5), False) returns 'task_budget', and nothing shows that a currency limit was compared with a token count.",
+        "description": "MeterState records no unit. Limits in currency and charges in tokens can be mixed without any error, which turns the open decision on caps in a token-unit experiment into a silent failure mode.",
+        "id": "P1-B-4",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "After preflight returns 'task_budget', no output of the module marks the task as failed.",
+        "description": "R11 is quoted ('An arm that exhausts the budget fails the task.'), but no function returns a task failure. The module serves this rule only in name, and a reader may think the meter enforces it.",
+        "id": "P1-B-5",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "call_charge('cost', 1, 0, Decimal('0.1'), '1'): Fraction(1, 10), TypeError or ValueError?",
+        "description": "Price types are not closed. Decimal appears in neither the accepted types nor the error cases, although decimal is an allowed import and a natural type for prices.",
+        "id": "P1-B-6",
+        "severity": "minor",
+        "strongest": false
+      }
+    ],
+    "open_decisions": [
+      "The module compares reported usage with the bound as an aggregate charge in the budget unit, not per token component. V8(d) leaves this reading open, and the proposal does not list it as a decision."
+    ],
+    "recommendation": "revise",
+    "reviewer": "B",
+    "rule_conflicts": [],
+    "target": "P1"
+  },
+  "call": {
+    "draft": "outputs/c1/C-H.critic.a1.json",
+    "model": "opus"
+  },
+  "claim": "There is no transition that starts a new run. new_task resets only task_spent. Nothing resets run_spent while keeping experiment_spent, so the run cap of R24 can be applied to only one run per state. CHARTER 6 requires at least 2 independent runs per task and arm. A caller has to build MeterState directly, which skips the validation that make_state does, and the specification says nothing about whether 'stopped' carries over into the next run.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "This review is wrong if the member interface of T1.5 never needs more than one run per MeterState (for example, if each run builds a fresh state and experiment_spent is accumulated outside the module by a specified rule), and if V8(d) is shown to mean the aggregate charge in the budget unit.",
+  "hash": "ec479e20720e7eb536c23f626cfbcf29962f92c191e47d415673838a016d3f47",
+  "id": "P1/c1/review-01",
+  "parents": [
+    "P1/c1/proposal-04"
+  ],
+  "schema_version": 1,
+  "seat": "C-H",
+  "seq": 23,
+  "status": "proposed",
+  "task_id": "P1",
+  "type": "review"
+}

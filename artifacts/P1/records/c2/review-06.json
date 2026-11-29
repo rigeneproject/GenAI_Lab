@@ -1,0 +1,78 @@
+{
+  "assumptions": "I read the 'checked' counts as a count of quotations of at least five words (RUN-6 minimum): P3 shows 3 of 4 and P4 shows 1 of 4, and the quotations that are not counted are the ones shorter than five words ('External verification only.', 'separate processes, fresh temporary', 'Nothing else is built.', 'All outcomes are recorded.'). I treat those as having no effect. I judged 'serves' only against T1.1 to T1.10 and the quoted tables; I did not assume that the planned artifact format of T1.8 exists. Runtime figures are my own estimates for CPython 3.12 (about 0.3 to 0.5 microseconds per randrange call plus generator overhead), not measurements. The cycle-1 record shows that a project outside the component list of PREREG-E0 2 was withdrawn on that ground, so I applied the same test to P3 and P4 and mark the result as arguable.",
+  "body": {
+    "defects": [
+      {
+        "counterexample": "a runner that stores category 'passed' for a submission that the verifier judged 'wrong answer' and a report generated from the same entries: rescoring_reproduces returns True; so does a count_verdicts that silently drops one entry if the report generator calls it too.",
+        "description": "The check is close to a tautology. count_verdicts and the report are both derived from the same stored entries, normally by the artifact writer's own code. If the report is produced by count_verdicts (or a copy of it), count_mismatches can never be non-empty; if the report is produced independently, the check compares two counting routines and not the stored data with the facts. The claim that this turns the first condition of R23 (re-scoring the stored transcripts) into a yes or no overreaches: nothing is re-scored, no transcript or submission is re-judged. The module's own falsifier concedes the point. The value to the laboratory is asserted, not shown.",
+        "id": "P2-B-1",
+        "severity": "major",
+        "strongest": true
+      },
+      {
+        "counterexample": "entries {'check': 'V3', 'verdict': 'not passed', 'category': 'syntax error'} and {'check': 'V3', 'verdict': 'passed', 'category': 'syntax error'}: both count as ('V3', 'syntax error'), a wrong verdict is not seen.",
+        "description": "The module counts only 'check' and 'category'. The texts distinguish verdict from category: V1 and V2 say 'judged passed' and 'judged wrong answer', V3 says 'judged not passed, with the expected category', V4 compares 'verdict and category'. The examples put 'passed' and 'wrong answer' in 'category', so a 'not passed' verdict and its category cannot both be kept. The specification does not say which stored fields hold which, and 'Other keys are ignored', so a verdict field is invisible to the count.",
+        "id": "P2-B-2",
+        "severity": "major",
+        "strongest": false
+      },
+      {
+        "counterexample": "a report line 'V9(c): rule met in 1,613 of 2,000 experiments' or 'probes blocked: 13 of 13' has no representation in the reported dict, so those counts are never recounted although V10 says every count.",
+        "description": "The entry and report schemas are invented before T1.8 defines the artifact. The reported structure {check: {category: count}} and the entry keys 'check' and 'category' are not in any quoted text. V10 requires 'every count of the report', which includes counts that are not per-check category counts (numbers of submissions, probes blocked, simulations in V9). The module covers one kind of count only.",
+        "id": "P2-B-3",
+        "severity": "major",
+        "strongest": false
+      },
+      {
+        "counterexample": "pairs ('a/b', 'c') and ('a', 'b/c') both give 'a/b/c'; the list ['a/b/c'] does not say which pair differs, and a set of such strings can hide a mismatch.",
+        "description": "The mismatch string 'check/category' is ambiguous when a name contains '/'. Two different pairs can produce one string.",
+        "id": "P2-B-4",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "entries for submission s1 stored twice (a retry) give {'V1': {'passed': 2}}, and a report that states 2 reproduces, though only one submission was judged.",
+        "description": "A reported count of 0 for a pair absent from the recount is not a mismatch (example 7). This lets a report name categories that never occurred, and it hides a recount that lost a pair if the report said 0. Retried or duplicate entries in the list are counted as separate verdicts; the module cannot see submission ids, so one submission with two stored entries inflates a count.",
+        "id": "P2-B-5",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "missing_fields({'lock': '   '}, ['lock']) returns []; count_verdicts(None) has no stated outcome.",
+        "description": "missing_fields treats None, '', empty list and empty dict as missing, but not whitespace strings, empty tuples or NaN. count_verdicts does not say what happens when 'entries' is not a list.",
+        "id": "P2-B-6",
+        "severity": "minor",
+        "strongest": false
+      }
+    ],
+    "open_decisions": [
+      "Which R23 fields apply to an E0 artifact (already listed by the proposal).",
+      "The vocabulary of verdicts and categories (already listed), and in addition whether an entry carries both a verdict and a category or one field, which the texts of V1 to V4 treat as two things.",
+      "The shape of the stored entries and of the reported counts, which T1.8 has not yet fixed.",
+      "Whether V10 're-scoring from the stored artifact' means recounting stored verdicts or re-running the verifier on stored submissions (the proposal mentions it only in the falsifier)."
+    ],
+    "recommendation": "revise",
+    "reviewer": "B",
+    "rule_conflicts": [],
+    "target": "P2"
+  },
+  "call": {
+    "draft": "outputs/c2/C-S.critic.a1.json",
+    "model": "sonnet"
+  },
+  "claim": "The check is close to a tautology. count_verdicts and the report are both derived from the same stored entries, normally by the artifact writer's own code. If the report is produced by count_verdicts (or a copy of it), count_mismatches can never be non-empty; if the report is produced independently, the check compares two counting routines and not the stored data with the facts. The claim that this turns the first condition of R23 (re-scoring the stored transcripts) into a yes or no overreaches: nothing is re-scored, no transcript or submission is re-judged. The module's own falsifier concedes the point. The value to the laboratory is asserted, not shown.",
+  "cycle": 2,
+  "evidence": [],
+  "falsifier": "This review is wrong if T1.8 stores the report counts and the entries by independent code paths, so that a recount can really diverge, and the maintainer reads V10 as a recount of stored verdicts; or if a test with a deliberately altered stored category is shown to be caught in a way that the writer's own construction of the report does not already catch.",
+  "hash": "62a7f23d5834dae1630995c59f96fb9b6ab253319784d78f6b609c6797ecb841",
+  "id": "P1/c2/review-06",
+  "parents": [
+    "P1/c2/proposal-02"
+  ],
+  "schema_version": 1,
+  "seat": "C-S",
+  "seq": 131,
+  "status": "proposed",
+  "task_id": "P1",
+  "type": "review"
+}

@@ -1,0 +1,204 @@
+{
+  "assumptions": "The fixed rules are read as stated; the charter is proposed and not adopted, which applies to every proposal equally and is not recorded as a conflict. Whitespace differences across line breaks are assumed not to affect quotation matching, but to be safe each quotation below is taken from a single line. I judge V9 workloads as 2,000 simulated experiments per condition and three conditions, each calling the bootstrap once. Time estimates are rough CPython 3.12 figures. Under the 'all arms' reading of floor and ceiling, two arms that are both below 5 % or both above 95 % differ by less than 5 points, so such a pair can never meet the admit rule.",
+  "reviews": [
+    {
+      "target": "P1",
+      "defects": [
+        {
+          "severity": "major",
+          "description": "record() takes the bound as a caller-supplied argument and the state does not remember the bound that preflight() approved. The stop on overrun (V8(d), 'a response whose reported usage exceeds its bound stops the run') therefore holds only if the caller passes the same bound twice. The module can be correct on every listed example and still let an overrun pass unnoticed, and nothing in the module can detect it.",
+          "counterexample": "s = make_state(1, 10, 100); preflight(s, Fraction(1), False) returns 'send'; the response reports charge 5; record(s, Fraction(10), Fraction(5)) returns stopped=False although 5 > 1, the bound that was approved."
+        },
+        {
+          "severity": "major",
+          "description": "No run boundary exists. new_task resets only task_spent, and no function resets run_spent. Every sequence built from make_state keeps run_spent equal to experiment_spent, so the two caps cannot be told apart in use, and a second run of the same experiment cannot be started without building a state by hand.",
+          "counterexample": "Run 1 spends 8 of run_cap 10. A second run begun through new_task still has run_spent = 8, so a call with bound 3 is refused with 'run_cap' although the second run has spent nothing."
+        },
+        {
+          "severity": "minor",
+          "description": "Parsing a price or limit string with Fraction can raise ZeroDivisionError, but the spec promises ValueError for any string that does not parse. Fraction also accepts forms the spec does not mention, such as ' 1 ' and '1_0'.",
+          "counterexample": "make_state('1/0', 10, 100) raises ZeroDivisionError, not ValueError. call_charge('cost', 1, 1, '1_0', '1') returns a value instead of refusing."
+        },
+        {
+          "severity": "minor",
+          "description": "The expected value of make_state('1', 10, 100) is written as MeterState(task_budget=Fraction(1), ...). The real repr of a dataclass holding Fractions shows Fraction(1, 1). A hidden test that compares repr strings fails, and the spec text does not say whether equality or repr is meant.",
+          "counterexample": "repr(make_state('1', 10, 100)) starts 'MeterState(task_budget=Fraction(1, 1), run_cap=Fraction(10, 1)'."
+        },
+        {
+          "severity": "minor",
+          "description": "Type checking is specified only for call_charge, where bool is rejected as TypeError. For make_state limits, preflight bound and record bound/charge, the spec rejects floats but is silent on bool. It also does not say which error wins when a TypeError and a ValueError both apply.",
+          "counterexample": "preflight(make_state(1, 10, 100), True, False) either returns 'send' (bound 1) or raises TypeError. call_charge('cost', -1, 0, 0.5, '1') may raise ValueError or TypeError."
+        },
+        {
+          "severity": "minor",
+          "description": "The record() sentence 'every call counts at reported usage, including refused or truncated calls' uses 'refused' in the sense of METHOD 2, a call the provider refused but billed. The same word is used in V8(b) for a call the meter did not send. A test author reading only the spec can record a charge for a call that preflight refused, which contradicts 'a call that could exceed a cap is not sent'.",
+          "counterexample": "After preflight returns 'task_budget', record(s, bound, charge) is accepted by the module with any charge, including a non-zero one."
+        },
+        {
+          "severity": "minor",
+          "description": "The estimate of 105 lines covers five functions, a frozen dataclass and about fifteen distinct error branches. It is credible but tight. A realistic count with the type and sign checks on every argument is 120 to 140, close to the 150-line limit of RUN-4.",
+          "counterexample": ""
+        }
+      ],
+      "strongest": 1,
+      "rule_conflicts": [],
+      "open_decisions": [
+        "Unit of the run and experiment caps when the charge unit is total tokens (listed by the proposal).",
+        "Whether a stopped meter stops only the task or the whole run (listed by the proposal).",
+        "Order in which the three caps are reported when several are exceeded: V8(b) requires each of the three refusals but fixes no precedence. The module silently fixes task_budget, then run_cap, then experiment_cap, and also fixes stop_flag before stopped.",
+        "When run_spent resets. The text defines run and experiment caps but no run boundary, and the module has no function for it."
+      ],
+      "recommendation": "keep",
+      "falsifier": "This review is wrong if the member interface of T1.5 is specified so that it never supplies a second bound (it stores the preflight bound and passes the identical value to record), and if the orchestrator constructs the state for each run itself. The first defect would then be a convention, not a gap. It is also wrong if a hidden test compares by equality only and never by repr."
+    },
+    {
+      "target": "P2",
+      "defects": [
+        {
+          "severity": "major",
+          "description": "The module works in floats, and a zero-width interval is detected by low == high. Differences that are mathematically equal can differ in the last bit, so the interval has non-zero width and the label becomes admit or below_threshold. This contradicts the charter's 'a zero-width interval is reported as deterministic and cannot admit an element', and the claim 'never returns admit for a zero-width interval' holds only for the float interval.",
+          "counterexample": "scores_x = [0.3, 0.2]*50, scores_y = [0.2, 0.1]*50. Every true difference is 0.1, but in floats 0.3-0.2 = 0.09999999999999998 and 0.2-0.1 = 0.1, so the resampled means differ in the last digit, low != high, and the label is 'admit' instead of 'deterministic'."
+        },
+        {
+          "severity": "major",
+          "description": "The floor and ceiling label is decided from the two arms of one comparison, but the charter defines it as '< 5 % solved in all arms' of the experiment. In a three-arm experiment, a pair can be below 5 % while the third arm is not, so the experiment is not at floor, yet the pair is labelled uninformative. The label also masks harm and includes_zero for such pairs.",
+          "counterexample": "Arms B and D both solve 3 % and C solves 40 %. decide_comparison(D, B, seed) returns 'uninformative', but the experiment is not at floor. With x all 0.0 and y all 0.04 (floor in both), a worse arm is labelled uninformative, not harm."
+        },
+        {
+          "severity": "minor",
+          "description": "The tolerance 1e-12 makes the module admit differences slightly below 5 points, against 'the difference is at least 5 percentage points absolute'. The spec gives the reason (float arithmetic), but the tolerance is invented, and a hidden test that builds a difference just under 0.05 will disagree with the module.",
+          "counterexample": "A difference of 0.05 - 5e-13 is labelled 'admit'; an exact-arithmetic reading labels it 'below_threshold'."
+        },
+        {
+          "severity": "minor",
+          "description": "The open decision about floor and ceiling says the order matters when 'a floor result also meets the admit rule'. For two arms that cannot happen: if both means are below 0.05 or both above 0.95, the difference is below 5 points. The precedence of 'uninformative' over 'admit' is therefore vacuous, and its real effect is only to hide harm, includes_zero and below_threshold.",
+          "counterexample": "No pair (x, y) with both means below 0.05 gives diff >= 0.05; with means 0.96 and 1.0 the difference is 0.04."
+        },
+        {
+          "severity": "minor",
+          "description": "The rationale 'resamples below 40 would coincide with the extremes' is wrong at the boundary: for B = 40 the formula gives lo = 0, which is the minimum of the resampled means, so the lower bound is still an extreme. For B = 41 it is index 1.",
+          "counterexample": "bootstrap_interval(d, 1, 40) returns (m[0], m[38]); m[0] is the sample minimum."
+        },
+        {
+          "severity": "minor",
+          "description": "The resamples argument lets a caller run the rule with a number other than the fixed 2,000 and still receive an 'admit' label. The value is echoed in the dict, but the module does not mark a non-standard run.",
+          "counterexample": "decide_comparison(x, y, 7, resamples=41) returns a label as if the charter rule had been applied."
+        },
+        {
+          "severity": "minor",
+          "description": "Cost of the V9 workload is not credible as stated. V9(b) and V9(c) need 3 conditions times 2,000 experiments of 2,000 resamples of 230 draws, about 2.8 billion Python-level randrange calls (roughly 30 to 60 minutes per execution, and two independent executions are required). Nothing in the spec says how V9 is meant to run in reasonable time.",
+          "counterexample": ""
+        }
+      ],
+      "strongest": 1,
+      "rule_conflicts": [],
+      "open_decisions": [
+        "Percentile convention (listed by the proposal).",
+        "Precedence between outcomes (listed by the proposal).",
+        "Meaning of ceiling, all arms or any arm (listed by the proposal).",
+        "Whether the floor and ceiling test belongs to a two-arm function at all, or to the experiment-level report.",
+        "The resampling procedure itself (rng.randrange per index, draw order, fsum). The text fixes only that the generator is seeded; the module fixes the procedure silently, and reproducibility of reported intervals (R23) depends on it.",
+        "The label vocabulary beyond the five names of V9(a), in particular 'uninformative' and the dict keys, is the module's own."
+      ],
+      "recommendation": "revise",
+      "falsifier": "This review is wrong if the maintainer fixes an exact or integer arithmetic for the scores (so that equal differences are bit-equal), or if the prereg defines floor and ceiling per pair. The first two defects would then not arise."
+    },
+    {
+      "target": "P3",
+      "defects": [
+        {
+          "severity": "major",
+          "description": "Exact Fraction arithmetic over the V9 workload is not credible in time. Each compare() does 2,000 resamples of 230 Fraction additions (about 460,000 Fraction operations at a few microseconds each, plus the draws), and V9(b) and V9(c) need 6,000 such calls per execution, with two executions. This is several hours, and it grows with the denominators when runs per task differ. The risk list mentions only denominators, and the 115-line estimate says nothing of cost.",
+          "counterexample": "V9(b): 2,000 simulated experiments x 3 conditions x compare() with n = 230 and 2,000 resamples: about 2.8 billion draws plus about 2.8 billion Fraction additions."
+        },
+        {
+          "severity": "major",
+          "description": "The module returns decisions that can include 'admit' and a superadditivity True without any floor and ceiling check, which the charter treats as uninformative ('Results at floor ... or ceiling ... are uninformative'). The proposal defers this to a later helper that is not specified. If ceiling is read as 'any arm', an admit at ceiling is returned and passed to superadditive().",
+          "counterexample": "x_runs = [[1, 1]]*230 (100 % solved), y_runs = 94 % solved: if ceiling means any arm above 95 %, compare() gives 'admit' and superadditive('admit', 'admit') gives True on a result the charter calls uninformative. Under the 'all arms' reading the problem does not occur for admit but it still hides below_threshold and harm behind other labels."
+        },
+        {
+          "severity": "major",
+          "description": "The 'deterministic' check comes before the 'harm' check, and the proposal states this as an open decision. Because of it, decide(-0.3, -0.3, -0.3) reports 'deterministic' for a result that is entirely below 0. The charter defines harm as 'the interval ... lies entirely below 0, overall or on any preregistered family'. The only record of the harm is the sign of 'observed', and superadditive() does not receive it.",
+          "counterexample": "compare([[0]]*230, [[1]]*230, seed=1) gives {'observed': -1, 'lower': -1, 'upper': -1, 'decision': 'deterministic'}; the worse arm is not reported as harm."
+        },
+        {
+          "severity": "minor",
+          "description": "No minimum sample is enforced or flagged. The charter requires 'at least 2 independent runs per task and arm' and never fewer than 200 tasks, but paired_differences explicitly allows different run counts and compare() accepts any n. The proposal lists the run minimum as a risk for the runner but does not even return n.",
+          "counterexample": "compare([[1],[1],[1],[0]], [[0],[0],[0],[0]], seed=1) has 4 tasks and 1 run each and can return 'admit'."
+        },
+        {
+          "severity": "minor",
+          "description": "decide() does not check that observed lies in or near [lower, upper]; a percentile interval of the mean should normally contain it. Callers feeding hand-made values get a label that no real bootstrap would produce, which weakens V9(a) as a test of the decision path.",
+          "counterexample": "decide(Fraction(1), Fraction(1, 100), Fraction(1, 50)) returns 'admit' although observed is far outside the interval."
+        },
+        {
+          "severity": "minor",
+          "description": "superadditive() receives only two labels and cannot check direction. Passing the results of compare(B, D) (arguments swapped) is indistinguishable from compare(D, B).",
+          "counterexample": "superadditive(compare(B_runs, D_runs, s)['decision'], compare(C_runs, D_runs, s)['decision']) is accepted."
+        },
+        {
+          "severity": "minor",
+          "description": "bool outcomes are accepted as 0 and 1 in task_scores, but bool elements in bootstrap_interval and decide are not mentioned. Tests built from the spec may disagree on bootstrap_interval([True, False], seed=1).",
+          "counterexample": "bootstrap_interval([True, False], seed=1)"
+        }
+      ],
+      "strongest": 1,
+      "rule_conflicts": [],
+      "open_decisions": [
+        "Percentile definition (listed by the proposal).",
+        "Precedence of 'deterministic' over 'harm' (listed by the proposal).",
+        "Whether ceiling means all arms or any arm (listed by the proposal as not implemented).",
+        "The resampling procedure (rng.randrange per index in order, nearest-rank indices 49 and 1949). The text fixes only that the generator is seeded; the procedure decides every reported interval and is chosen silently.",
+        "Whether runs may differ in number between arms for a task, and whether the minimum of 2 runs is enforced here or by the runner."
+      ],
+      "recommendation": "revise",
+      "falsifier": "This review is wrong if V9 is allowed to run for hours (no time limit applies to it in the quoted text) and if the maintainer accepts the label choices made by the proposal. The first defect would then be only a cost, and the second and third would be settled by the open decisions."
+    },
+    {
+      "target": "P4",
+      "defects": [
+        {
+          "severity": "major",
+          "description": "Value to the laboratory is asserted and not shown. The target is REPORT-E0 and REPORT-E1. E0 calls no model and produces only harness verdicts (V1 to V11), so a capability claim in it is implausible. The only expected occurrences of the six words are quotations of the non-goals themselves, which the scan flags by design ('it does not classify context'). The proposal's own falsifier admits the scan may find nothing that reading did not.",
+          "counterexample": "A REPORT-E0 that quotes charter section 1.3 in its scope statement produces five or six flags, all denials; a report that says 'the collective shows emergent coordination' produces none."
+        },
+        {
+          "severity": "major",
+          "description": "The scan is lexical and easy to evade by the most common forms. Only the six exact words are matched, with whole-word boundaries. 'emergent', 'conscious', 'sentient', 'general intelligence', 'superintelligence', 'AGI-like' variants with non-ASCII hyphens and lower-case 'agi' are not flagged. A reader seeing an empty list may take it as clearance, which R9 forbids for anything that certifies.",
+          "counterexample": "find_capability_terms('emergent behaviour, conscious-like, proto‑AGI') returns [('AGI', 1, 23)] only if U+2011 is treated as a boundary; 'emergent' and 'conscious' are not reported."
+        },
+        {
+          "severity": "minor",
+          "description": "'Any case' for three words is ambiguous for Unicode. A regex ignore-case match and a lower() comparison differ on some characters, and 'letter' in the boundary rule is not defined as ASCII or Unicode.",
+          "counterexample": "find_capability_terms('ſentience') matches under re.IGNORECASE and not under text.lower(); find_capability_terms('AGIé') depends on whether 'é' counts as a letter."
+        },
+        {
+          "severity": "minor",
+          "description": "Several rule_refs (R9, R17, R19) are cited as support but the module implements nothing of them: it does not check engineering names, language or verifier use. The target quote of R18 is 'Reports state benchmark, baselines, delta and interval', which the module also does not check. The tie to the cited rules is wider than the behaviour.",
+          "counterexample": "A report in Italian or with a bio-inspired module name passes the scan with an empty list."
+        },
+        {
+          "severity": "minor",
+          "description": "The task named, T1.9, has a 'Done when' of two independent executions and a report with every attempt, and depends on T1.2 to T1.8. The scan is not among its deliverables, and nothing in the quoted tasks calls for it.",
+          "counterexample": ""
+        }
+      ],
+      "strongest": 1,
+      "rule_conflicts": [
+        {
+          "rule": "PREREG-E0 2",
+          "quote": "interface and stub member, statistics, runner and artifact writer. Nothing else is built.",
+          "why": "The components of E0 are listed (sandbox, verifier and task loader, budget meter, statistics, runner and artifact writer), and 'Nothing else is built'. A scanner of report text for capability words is not on that list, and it adds infrastructure to the 3,000-line budget of R20 with no check of PREREG-E0 §4 depending on it."
+        }
+      ],
+      "open_decisions": [
+        "Whether inflected forms and related terms are in scope (listed by the proposal).",
+        "Whether the scan belongs to the review checklist; Appendix C is not quoted, so the maintainer decides (listed by the proposal).",
+        "Case rule for AGI and ASI (listed by the proposal).",
+        "Whether ASCII or Unicode letters and case folding define the word boundary and 'any case'; not listed."
+      ],
+      "recommendation": "drop",
+      "falsifier": "This review is wrong if the maintainer treats the scan as part of E0 (for example as part of the artifact writer or the reviewer's checklist) and a report of E0 or E1 contains a capability claim in the six exact words that reading alone did not find."
+    }
+  ]
+}

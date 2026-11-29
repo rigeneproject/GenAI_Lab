@@ -1,0 +1,219 @@
+{
+  "assumptions": "1. Quotations that span a line break in the fixed rules are copied with the break replaced by one space; Markdown bold markers are not part of any quotation. 2. All numbers in both modules are exact (fractions.Fraction) so that threshold and cap comparisons are free of floating-point error; floats are rejected with TypeError. 3. 'exceed' in R24 and METHOD 2 is read as strictly greater: a call whose bound brings spending exactly to a cap is sent. 4. 'At least 5 percentage points' is read as observed difference >= 1/20, inclusive. 5. Floor and ceiling detection (CHARTER 6, degenerate cases) is left out of proposal 1 to keep it small; it needs per-arm solved fractions and a choice the text leaves open (see open decisions). 6. Prices in proposal 2 are per token; conversion from per-million list prices is the caller's job. 7. Output tokens passed to proposal 2 already include billed reasoning tokens; the caller adds them.",
+  "body": {
+    "checked": {
+      "rule_refs": 9,
+      "rule_refs_found": 9,
+      "target_quote_found": true
+    },
+    "claim": "A pure module that turns per-task run outcomes of two arms into the paired differences, the seeded 2,000-resample percentile interval and one of the five decisions of the charter (admit, includes zero, below threshold, deterministic, harm), plus the superadditivity conjunction. It is the core of T1.6 and the object that V9 tests, written in exact arithmetic so that the 5-point threshold and the zero-width case are decided without rounding error.",
+    "estimated_lines": 115,
+    "falsifier": "The project fails if, on V9(b)-(c) with seed 20261129, 230 tasks and 30 % discordance, coverage falls outside 92.5-97.5 % or the rule is met in more than 4 % of cases at true difference 0 or outside 74-86 % at 10 points, or if an independent reference implementation of the stated draw order and nearest-rank percentiles gives a different interval for any seeded input.",
+    "open_decisions": [
+      "Percentile definition: the text fixes the 2.5th and 97.5th percentiles but not how they are computed on 2,000 values. The proposal uses nearest-rank (the 50th and 1950th smallest resampled means); linear interpolation is the alternative. The maintainer confirms one before V9 is run.",
+      "Precedence when a zero-width interval lies below 0: the text defines both 'deterministic' and 'harm' and does not say which label wins. The proposal reports 'deterministic'; the maintainer may instead require 'harm'.",
+      "The bootstrap seed of each real experiment is fixed in its prereg; the module takes it as an argument and fixes no value.",
+      "Ceiling rule for a later floor/ceiling helper: the text says floor is '< 5 % solved in all arms' but does not say whether ceiling '(> 95 %)' means all arms or any arm. Not implemented here; listed so it is not settled silently."
+    ],
+    "risks": [
+      "Tests built only on hand-computed decide() cases and constant-diff intervals would pass even if the resampling were not paired (for example resampling x and y independently); a test must check that a dataset with perfectly correlated arms gives a zero-width interval at the observed difference.",
+      "An off-by-one in the nearest-rank indices (48/1950 instead of 49/1949) passes all property tests; only a reference computation with the stated draw order and seed detects it.",
+      "Coverage in V9(b) depends on the percentile definition; if nearest-rank biases coverage outside 92.5-97.5 %, the module is correct to its specification but fails the acceptance check.",
+      "Exact Fraction arithmetic over 2,000 resamples of 230 tasks is slow if denominators grow; with 0/1 outcomes and few runs the denominators stay small, but uneven run counts can make V9 runs slow.",
+      "The module accepts a single run per task; the charter's minimum of 2 runs per task and arm is not enforced here and must be checked by the runner."
+    ],
+    "rule_refs": [
+      {
+        "quote": "Resample tasks with replacement 2,000 times, keeping each task's paired scores together; the 2.5th and 97.5th percentiles of the resampled means give the 95 % interval.",
+        "rule": "METHOD 6"
+      },
+      {
+        "quote": "the interval of the difference excludes 0",
+        "rule": "CHARTER 6"
+      },
+      {
+        "quote": "the difference is ≥ 5 percentage points absolute",
+        "rule": "CHARTER 6"
+      },
+      {
+        "quote": "a zero-width interval is reported as \"deterministic\" and cannot admit an element.",
+        "rule": "CHARTER 6"
+      },
+      {
+        "quote": "the interval of the difference lies entirely below 0, overall or on any preregistered family.",
+        "rule": "CHARTER 6"
+      },
+      {
+        "quote": "D > B and D > C, each by the rule above.",
+        "rule": "CHARTER 6"
+      },
+      {
+        "quote": "The random generator of the bootstrap is seeded with a value fixed in the prereg, and the statistics code is validated on synthetic data in E0 before it sees real results.",
+        "rule": "METHOD 6"
+      },
+      {
+        "quote": "five hand-computed cases give the expected decision: admit, interval includes zero, below threshold, zero width, harm",
+        "rule": "PREREG-E0 4"
+      },
+      {
+        "quote": "Randomness is allowed only through `random.Random(seed)` with a seed passed as an argument.",
+        "rule": "RUN-4"
+      }
+    ],
+    "serves": "T1.6 builds the statistics module; V9(a) runs the five hand-computed cases through decide(), and V9(b)-(c) call compare() on 2,000 simulated experiments per condition with the seed 20261129. Later reports call compare() for D vs B and D vs C and superadditive() on the two decisions.",
+    "specification": {
+      "acceptance_examples": [
+        {
+          "call": "task_scores([[1, 0], [1, 1], [0]])",
+          "expected": "[Fraction(1, 2), Fraction(1, 1), Fraction(0, 1)]"
+        },
+        {
+          "call": "task_scores([])",
+          "expected": "ValueError"
+        },
+        {
+          "call": "task_scores([[1], []])",
+          "expected": "ValueError"
+        },
+        {
+          "call": "task_scores([[1, 2]])",
+          "expected": "ValueError"
+        },
+        {
+          "call": "task_scores([[1.0]])",
+          "expected": "TypeError"
+        },
+        {
+          "call": "paired_differences([[1, 1]], [[0, 1]])",
+          "expected": "[Fraction(1, 2)]"
+        },
+        {
+          "call": "paired_differences([[1]], [[1], [0]])",
+          "expected": "ValueError"
+        },
+        {
+          "call": "bootstrap_interval([Fraction(1, 10)] * 230, seed=20261129)",
+          "expected": "(Fraction(1, 10), Fraction(1, 10))"
+        },
+        {
+          "call": "bootstrap_interval([], seed=1)",
+          "expected": "ValueError"
+        },
+        {
+          "call": "bootstrap_interval([Fraction(0), Fraction(1)], seed=True)",
+          "expected": "TypeError"
+        },
+        {
+          "call": "bootstrap_interval([0, 1, 0, 1, 1], seed=3) == bootstrap_interval([0, 1, 0, 1, 1], seed=3)",
+          "expected": "True"
+        },
+        {
+          "call": "lo, hi = bootstrap_interval([-1, 0, 1, 1], seed=5); -1 <= lo <= hi <= 1",
+          "expected": "True"
+        },
+        {
+          "call": "decide(Fraction(1, 10), Fraction(1, 20), Fraction(3, 20))",
+          "expected": "'admit'"
+        },
+        {
+          "call": "decide(Fraction(1, 20), Fraction(1, 100), Fraction(1, 10))",
+          "expected": "'admit' (observed exactly 5 points)"
+        },
+        {
+          "call": "decide(Fraction(1, 10), Fraction(-1, 100), Fraction(1, 5))",
+          "expected": "'includes_zero'"
+        },
+        {
+          "call": "decide(Fraction(-1, 20), Fraction(-1, 10), Fraction(0))",
+          "expected": "'includes_zero' (upper bound exactly 0 is not entirely below 0)"
+        },
+        {
+          "call": "decide(Fraction(3, 100), Fraction(1, 100), Fraction(1, 20))",
+          "expected": "'below_threshold'"
+        },
+        {
+          "call": "decide(Fraction(1, 20), Fraction(1, 20), Fraction(1, 20))",
+          "expected": "'deterministic'"
+        },
+        {
+          "call": "decide(Fraction(-1, 10), Fraction(-1, 5), Fraction(-1, 50))",
+          "expected": "'harm'"
+        },
+        {
+          "call": "decide(Fraction(0), Fraction(1, 10), Fraction(-1, 10))",
+          "expected": "ValueError"
+        },
+        {
+          "call": "decide(0.1, Fraction(1, 20), Fraction(3, 20))",
+          "expected": "TypeError"
+        },
+        {
+          "call": "compare([[1], [1], [0]], [[1], [1], [0]], seed=7)",
+          "expected": "{'observed': Fraction(0), 'lower': Fraction(0), 'upper': Fraction(0), 'decision': 'deterministic'}"
+        },
+        {
+          "call": "superadditive('admit', 'admit')",
+          "expected": "True"
+        },
+        {
+          "call": "superadditive('admit', 'below_threshold')",
+          "expected": "False"
+        },
+        {
+          "call": "superadditive('yes', 'admit')",
+          "expected": "ValueError"
+        }
+      ],
+      "functions": [
+        {
+          "behaviour": "runs[t] is the list of run outcomes of task t in one arm, each 0 (not solved) or 1 (solved). Returns, in task order, the mean over runs of each task as an exact Fraction. Raises ValueError if runs is empty, if any task has no run, or if an outcome is an int other than 0 or 1. Raises TypeError if an outcome is not an int (for example 1.0 or '1'); bool values True and False are accepted as 1 and 0.",
+          "signature": "def task_scores(runs: Sequence[Sequence[int]]) -> list[Fraction]"
+        },
+        {
+          "behaviour": "Applies task_scores to both arms and returns d_t = score_x[t] - score_y[t] for every task, in task order. The two arms may have different numbers of runs for the same task. Raises ValueError if the two arms have different numbers of tasks; propagates the errors of task_scores.",
+          "signature": "def paired_differences(x_runs: Sequence[Sequence[int]], y_runs: Sequence[Sequence[int]]) -> list[Fraction]"
+        },
+        {
+          "behaviour": "Let n = len(diffs) and rng = random.Random(seed). For each of exactly 2,000 resamples, in order, draw n indices by n successive calls rng.randrange(n) and compute the exact mean of diffs at those indices. Sort the 2,000 means ascending and return (means[49], means[1949]) (nearest rank: ranks ceil(0.025*2000)=50 and ceil(0.975*2000)=1950). The same diffs and seed always give the same result; lower <= upper; both lie between min(diffs) and max(diffs). If all diffs are equal to c the result is (c, c). Accepts int or Fraction elements. Raises ValueError if diffs is empty. Raises TypeError if seed is not an int or is a bool, or if an element is a float.",
+          "signature": "def bootstrap_interval(diffs: Sequence[Fraction], seed: int) -> tuple[Fraction, Fraction]"
+        },
+        {
+          "behaviour": "Returns exactly one label, checked in this order: 'deterministic' if lower == upper; 'harm' if upper < 0; 'includes_zero' if lower <= 0 <= upper; 'below_threshold' if lower > 0 and observed < Fraction(1, 20); otherwise 'admit' (lower > 0 and observed >= 1/20, inclusive). Raises ValueError if lower > upper. Raises TypeError if any argument is a float or not a rational number (int or Fraction).",
+          "signature": "def decide(observed: Fraction, lower: Fraction, upper: Fraction) -> str"
+        },
+        {
+          "behaviour": "Computes diffs = paired_differences(x_runs, y_runs), observed = exact mean of diffs, (lower, upper) = bootstrap_interval(diffs, seed), and returns {'observed': observed, 'lower': lower, 'upper': upper, 'decision': decide(observed, lower, upper)}. Propagates all errors of the functions it calls.",
+          "signature": "def compare(x_runs: Sequence[Sequence[int]], y_runs: Sequence[Sequence[int]], seed: int) -> dict"
+        },
+        {
+          "behaviour": "Returns True only if both arguments equal 'admit'. Raises ValueError if either argument is not one of the five labels returned by decide.",
+          "signature": "def superadditive(decision_vs_b: str, decision_vs_c: str) -> bool"
+        }
+      ],
+      "module_name": "paired_bootstrap.py"
+    },
+    "target": {
+      "quote": "paired bootstrap over tasks (runs averaged within task), 2,000 resamples, 95 % percentile interval",
+      "rule": "CHARTER 6"
+    },
+    "task": "T1.6",
+    "title": "Paired bootstrap interval and admission decision rule"
+  },
+  "call": {
+    "draft": "outputs/c1/G-S.generator.a1.json",
+    "model": "opus"
+  },
+  "claim": "A pure module that turns per-task run outcomes of two arms into the paired differences, the seeded 2,000-resample percentile interval and one of the five decisions of the charter (admit, includes zero, below threshold, deterministic, harm), plus the superadditivity conjunction. It is the core of T1.6 and the object that V9 tests, written in exact arithmetic so that the 5-point threshold and the zero-width case are decided without rounding error.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "The project fails if, on V9(b)-(c) with seed 20261129, 230 tasks and 30 % discordance, coverage falls outside 92.5-97.5 % or the rule is met in more than 4 % of cases at true difference 0 or outside 74-86 % at 10 points, or if an independent reference implementation of the stated draw order and nearest-rank percentiles gives a different interval for any seeded input.",
+  "hash": "7f33753546193d1e05dcd1ffeda03643ac162d051cabc955a9ecef5dec6e72af",
+  "id": "P1/c1/proposal-03",
+  "parents": [],
+  "schema_version": 1,
+  "seat": "G-S",
+  "seq": 13,
+  "status": "proposed",
+  "task_id": "P1",
+  "type": "proposal"
+}

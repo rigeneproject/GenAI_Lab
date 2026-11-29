@@ -1,0 +1,59 @@
+{
+  "assumptions": "I could not execute anything (RUN-7). Every claim below about a function's output is derived by hand from the specification text. I assume the counter in each proposal's 'checked' field applies the five-word minimum of the seat rules, so a quotation shorter than five words counts as not found even when its words occur in the fixed rules. I read 'superadditivity' (CHARTER 2) as including the conditions of CHARTER 6, which cover the sample as well as the decision rule. I assume that P1 and P3, both for T1.6, and P2 and P4, both for T1.8, compete in the same cycle, so RUN-10 bars none of them, because T1.6 and T1.8 have not been built in this run.",
+  "body": {
+    "defects": [
+      {
+        "counterexample": "assert 1850 <= covered[0] <= 1950 and 1850 <= covered[5] <= 1950 and 1850 <= covered[10] <= 1950 and rule_met[0] <= 80 and 1480 <= rule_met[10] <= 1720 decides V9(b) and V9(c) in one line, with the same inclusive reading and the same result on every acceptance example of the proposal.",
+        "description": "The value to the laboratory is asserted, not shown. The module is meant to remove a place where a reader could round a percentage in a favourable direction. With n_sims fixed at 2,000, every bound of V9(b) and V9(c) is already an exact integer count (1850, 1950, 80, 1480, 1720), so there is no rounding to remove. The whole check is five integer comparisons, which a test in the T1.6 statistics suite can state directly. The 70-line estimate is mostly validation around those comparisons. The proposal's own falsifier names this case.",
+        "id": "P3-A-1",
+        "severity": "major",
+        "strongest": true
+      },
+      {
+        "counterexample": "A report line 'false_admission_0: True' can be read as 'nothing was falsely admitted', although it means 'the rule was met in at most 4 % of null simulations'.",
+        "description": "The key 'false_admission_0' uses 'admission', which R2 defines as an element entering core/. V9(c) speaks only of the rule being met. At E0 nothing can be admitted, so the name invites a wrong reading by the maintainer or a reviewer (H2, H3).",
+        "id": "P3-A-2",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "v9_simulation_verdict(2000, {0: 1900, 5: 1900, 10: 1900}, {0: 40, 5: 600, 10: 1600}) returns no trace of the 600.",
+        "description": "rule_met[5] is required as input and then dropped from the output. A report built from the output loses a measured value that the simulation produced (H5).",
+        "id": "P3-A-3",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "The rule_ref {'quote': 'External verification only.', 'rule': 'R9'}.",
+        "description": "One of the four rule_refs, 'External verification only.', has three words. By the proposal's own 'checked' field (3 of 4 found) it does not count. Only the RUN-7 quotation supports the reference to R9.",
+        "id": "P3-A-4",
+        "severity": "minor",
+        "strongest": false
+      }
+    ],
+    "open_decisions": [],
+    "recommendation": "drop",
+    "reviewer": "A",
+    "rule_conflicts": [],
+    "target": "P3"
+  },
+  "call": {
+    "draft": "outputs/c2/C-H.critic.a1.json",
+    "model": "opus"
+  },
+  "claim": "The value to the laboratory is asserted, not shown. The module is meant to remove a place where a reader could round a percentage in a favourable direction. With n_sims fixed at 2,000, every bound of V9(b) and V9(c) is already an exact integer count (1850, 1950, 80, 1480, 1720), so there is no rounding to remove. The whole check is five integer comparisons, which a test in the T1.6 statistics suite can state directly. The 70-line estimate is mostly validation around those comparisons. The proposal's own falsifier names this case.",
+  "cycle": 2,
+  "evidence": [],
+  "falsifier": "This review is wrong if the simulation counts reach the check by some route where n_sims can legitimately differ from 2,000, for example after an R8 deviation, so that non-integer percentage bounds actually arise. It is also wrong if the maintainer judges that a named function with input validation is clearer evidence for V9 than an inline assertion in the statistics tests.",
+  "hash": "dab84dbd287919514db271f803d036e4664348ecd85ab69f52fdd5a95479ddaf",
+  "id": "P1/c2/review-03",
+  "parents": [
+    "P1/c2/proposal-03"
+  ],
+  "schema_version": 1,
+  "seat": "C-H",
+  "seq": 127,
+  "status": "proposed",
+  "task_id": "P1",
+  "type": "review"
+}

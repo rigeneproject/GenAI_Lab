@@ -1,0 +1,21 @@
+{
+  "cycle": 2,
+  "triggers_fired": [
+    "EV-DIVERSITY"
+  ],
+  "expectation_of_last_change": {
+    "trigger": "EV-BUDGET",
+    "met": true
+  },
+  "applied": {
+    "parameter": "search_partition",
+    "from": "off",
+    "to": "on",
+    "trigger": "EV-DIVERSITY",
+    "reason": "EV-DIVERSITY: distinct_targets_share < 0.75",
+    "expects": "distinct_targets_share of the next cycle >= 0.75"
+  },
+  "pending_by_cooling_off": [],
+  "retrospective_regulation_proposals": [],
+  "for_the_maintainer": []
+}

@@ -51,6 +51,13 @@ exploratory cycle with agents of a single provider, before the harness exists. I
 nothing and replaces no gate. Its report proposes corrections to the documents:
 [`reports/REPORT-P0.md`](reports/REPORT-P0.md).
 
+Pilot P1 (2026-11-29) also ran outside this sequence, at the maintainer's request: two
+cycles under a rule module (fixed rules, regulated parameters, change rules), with the
+corrections of P0 that could be applied without the harness. It admits nothing and replaces
+no gate. Its report proposes twelve more corrections and lists the questions that its two
+builds found open in the charter, the method and `PREREG-E0`:
+[`reports/REPORT-P1.md`](reports/REPORT-P1.md).
+
 ## Decisions the maintainer makes
 
 | When | Decision | Where it is recorded |
@@ -58,6 +65,7 @@ nothing and replaces no gate. Its report proposes corrections to the documents:
 | G0 | the seven values of charter §10; merge of the foundation branch | ledger |
 | G1 | `PREREG-E0` with its seven open points | `prereg/LOCK`, ledger |
 | After pilot P0 | accept, change or reject each correction C1–C9 of `REPORT-P0` | ledger |
+| After pilot P1 | accept, change or reject each correction C10–C21 of `REPORT-P1`; answer the questions of its §10; say whether the rule module enters the charter | ledger; charter and `PREREG-E0` where a question is settled |
 | Any time | a remote repository with the CI workflow installed from its template, so that R22 runs through pull requests | ledger |
 | Before phase 2 | members: which providers and models, remote or local | `PREREG-E1` |
 | Before phase 2 | the admission suite | `PREREG-E1` |

@@ -29,6 +29,12 @@ If a requested task conflicts with a rule of the charter, stop and report the co
   sequence of gates: one cycle with 14 agent runs in the builder's cloud session. It admits
   nothing. Its [report](reports/REPORT-P0.md) proposes nine corrections to the documents,
   which await the maintainer.
+- Exploratory pilot P1 run on 2026-11-29, also outside the code and the gates: two cycles
+  with 24 agent runs, governed by a rule module of fixed rules, regulated parameters and
+  change rules. It admits nothing. By the criteria of its plan the fixed rules, the
+  regulated parameters and the change rules acted, and the run as a whole did not meet the
+  criterion for "runs". Its [report](reports/REPORT-P1.md) proposes twelve more corrections
+  and lists the questions that its two builds left open for the maintainer.
 - No harness, runtime or protocol code yet (R1): the packages are empty.
 
 ## Documentation

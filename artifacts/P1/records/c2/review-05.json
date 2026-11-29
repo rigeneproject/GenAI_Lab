@@ -1,0 +1,93 @@
+{
+  "assumptions": "I read the 'checked' counts as a count of quotations of at least five words (RUN-6 minimum): P3 shows 3 of 4 and P4 shows 1 of 4, and the quotations that are not counted are the ones shorter than five words ('External verification only.', 'separate processes, fresh temporary', 'Nothing else is built.', 'All outcomes are recorded.'). I treat those as having no effect. I judged 'serves' only against T1.1 to T1.10 and the quoted tables; I did not assume that the planned artifact format of T1.8 exists. Runtime figures are my own estimates for CPython 3.12 (about 0.3 to 0.5 microseconds per randrange call plus generator overhead), not measurements. The cycle-1 record shows that a project outside the component list of PREREG-E0 2 was withdrawn on that ground, so I applied the same test to P3 and P4 and mark the result as arguable.",
+  "body": {
+    "defects": [
+      {
+        "counterexample": "paired scores whose mean difference is 0.05 - 5e-10 with lower > 0: the specification returns 'x_greater', the quoted rule says 'below_threshold'. A hidden test written from the quoted text and one written from this specification disagree on it, and no listed example shows which is intended.",
+        "description": "compare() classifies 'x_greater' when observed >= 0.05 - 1e-9. METHOD 6.1 step 4 and CHARTER 6 say the observed difference must be at least 5 percentage points. The tolerance is a silent weakening of a fixed threshold, and it is not in the list of open decisions. It is also not probed by any acceptance example: none sits at observed 0.05 or just below it, although the risks section names this exact boundary.",
+        "id": "P1-B-1",
+        "severity": "major",
+        "strongest": true
+      },
+      {
+        "counterexample": "an implementation that uses rng.choices(diffs, k=n) or nearest-rank percentiles passes every listed example, including bootstrap_interval([0.0, 1.0, 0.0, 1.0], 7) called twice, and only an exact-value test written from the same formula would reject it.",
+        "description": "The specification fixes the draw sequence (randrange n times per resample) and the percentile interpolation, and the risks say this is the mitigation against a different reading. But not one of the 21 acceptance examples gives an interval value. The only bootstrap_interval examples assert a degenerate case, an error, repeatability and 0 <= lower <= upper <= 1. A tester who wants an exact value must reimplement the same algorithm from the specification, which shares any misreading (S5).",
+        "id": "P1-B-2",
+        "severity": "major",
+        "strongest": false
+      },
+      {
+        "counterexample": "V9(b) at true difference 10: 2,000 x 2,000 x 230 = 9.2e8 randrange calls for that condition alone, about 6 to 12 minutes at 0.4 to 0.8 microseconds each; three conditions and two executions multiply this by six.",
+        "description": "The fixed algorithm makes V9(b) and V9(c) slow. Each simulated experiment costs 2,000 resamples x 230 draws = 460,000 randrange calls; 2,000 experiments x 3 conditions is about 2.8e9 calls. At roughly 0.3 to 0.5 microseconds per call plus the fsum generator, one execution takes tens of minutes in pure Python, and V9 must pass in two executions, and V11 and R22 run the full suite on Windows and Linux. The size estimate of 110 lines is credible; the run-time cost is not discussed, and the fixed draw order forbids a faster method.",
+        "id": "P1-B-3",
+        "severity": "major",
+        "strongest": false
+      },
+      {
+        "counterexample": "two simulated experiments with different data but seed 20261129 both draw the same 230-index sequences in the same 2,000 resamples; a bias tied to that one index pattern would appear in all of them.",
+        "description": "The module takes one seed, and the serves text says V9 calls it 'with seed 20261129' for 2,000 experiments. How a per-experiment seed is derived is not specified. With one seed for all experiments every experiment reuses the identical index sequence, so the 2,000 intervals are not independent in their resampling.",
+        "id": "P1-B-4",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "a hidden test written from V9(a) expects the label 'admit' or 'zero width' and finds 'x_greater' or 'deterministic'.",
+        "description": "The claim says 'one of the five decision labels of CHARTER 6'. CHARTER 6 and METHOD 6 name no labels except 'deterministic'. V9(a) names five outcomes (admit, interval includes zero, below threshold, zero width, harm), and METHOD 6.3 says each has a consequence in the outcomes table of the prereg. The module's strings ('x_greater', 'includes_zero', ...) are invented and differ from the words of V9(a).",
+        "id": "P1-B-5",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "diffs equal to 0.1 with n = 3: fsum of three drawn values divided by 3 is not guaranteed to equal 0.1, so a branch-free implementation gets a tiny nonzero width and 'x_greater' where the specification says 'deterministic'; a test comparing observed with lower can fail by 1 ulp.",
+        "description": "The special case 'if all diffs are equal, returns (d, d)' is stated as a return value, but the resampled means come from fsum(...)/n and need not equal d to the last bit, while compare() computes observed with the same formula. observed can therefore differ from the returned bounds by one unit in the last place, and lower == upper is an exact float test.",
+        "id": "P1-B-6",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "bootstrap_interval([0.0, float('inf')], 1) or bootstrap_interval([True, 0.0], 1): no stated outcome.",
+        "description": "Input validation of bootstrap_interval covers empty list and NaN only. Infinities, non-numbers and bools in diffs are unspecified. CHARTER 6 harm applies 'overall or on any preregistered family', but there is no family argument and no statement that the caller calls compare() once per family.",
+        "id": "P1-B-7",
+        "severity": "minor",
+        "strongest": false
+      }
+    ],
+    "open_decisions": [
+      "The tolerance of 1e-9 at the 5-point threshold.",
+      "The names of the five labels (the texts name none apart from 'deterministic').",
+      "The resampling method (randrange once per draw, n draws per resample, B resamples in sequence) and the sorting of task ids that fixes which index maps to which task: METHOD 6.1 says only 'Resample tasks with replacement'.",
+      "How a per-experiment seed is derived from 20261129 in V9(b) and V9(c), and the use of the same seed for both comparisons in superadditive()."
+    ],
+    "recommendation": "revise",
+    "reviewer": "B",
+    "rule_conflicts": [
+      {
+        "id": "P1-B-RC1",
+        "quote": "at least 5 percentage points",
+        "quote_found": true,
+        "rule": "METHOD 6 6.1 step 4",
+        "why": "compare() accepts an observed difference of 0.05 - 1e-9 as 'x_greater', so a difference slightly below 5 percentage points can pass the rule that the text fixes at 5 percentage points. The tolerance is not listed as an open decision (RUN-12)."
+      }
+    ],
+    "target": "P1"
+  },
+  "call": {
+    "draft": "outputs/c2/C-S.critic.a1.json",
+    "model": "sonnet"
+  },
+  "claim": "compare() classifies 'x_greater' when observed >= 0.05 - 1e-9. METHOD 6.1 step 4 and CHARTER 6 say the observed difference must be at least 5 percentage points. The tolerance is a silent weakening of a fixed threshold, and it is not in the list of open decisions. It is also not probed by any acceptance example: none sits at observed 0.05 or just below it, although the risks section names this exact boundary.",
+  "cycle": 2,
+  "evidence": [],
+  "falsifier": "This review is wrong if the maintainer fixes the 1e-9 tolerance as intended and lists it, or if a measured run of the proposed bootstrap at 230 tasks shows V9(b) and V9(c) finishing in a few minutes per execution, or if the hidden tests include exact interval values that a choices-based or nearest-rank implementation fails.",
+  "hash": "42a23b225988fe18227acac49b43aa48eb45582112f8f9d245be19919c5ee076",
+  "id": "P1/c2/review-05",
+  "parents": [
+    "P1/c2/proposal-01"
+  ],
+  "schema_version": 1,
+  "seat": "C-S",
+  "seq": 130,
+  "status": "proposed",
+  "task_id": "P1",
+  "type": "review"
+}

@@ -1,0 +1,22 @@
+{
+  "version": "c2",
+  "cycle": 2,
+  "derived_from": "a3acaf82555d7af2e4b03c33f4210c7de103017555c45d67bfe374b13a3506ae",
+  "changed": {
+    "parameter": "retrospective",
+    "from": "on",
+    "to": "off",
+    "trigger": "EV-BUDGET",
+    "reason": "EV-BUDGET: cycle_tokens > cycle_budget",
+    "expects": "cycle_tokens of the next cycle <= cycle_budget"
+  },
+  "parameters": {
+    "proposals_per_generator": 2,
+    "search_partition": "off",
+    "directors": 2,
+    "retrospective": "off",
+    "tester_traceability": "off",
+    "debug_rounds_max": 2,
+    "hidden_tests_max": 30
+  }
+}

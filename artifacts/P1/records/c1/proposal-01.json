@@ -1,0 +1,148 @@
+{
+  "assumptions": "Per-task scores handed to the statistics module are already means over runs, as fractions in [0, 1] (METHOD 6.1 step 1); percent is not used. The first argument is arm X and the second arm Y of the rule \"X > Y\". Fixed-rule text that leaves the percentile convention, the order of precedence between outcomes and the meaning of 'ceiling in all arms' open is treated as open; the module follows a stated assumption and the maintainer is asked in open_decisions. Proposal 2 scans text for exact words only and does not decide whether a claim is made. Both modules import only re, math, random or nothing, within RUN-4.",
+  "body": {
+    "checked": {
+      "rule_refs": 8,
+      "rule_refs_found": 8,
+      "target_quote_found": true
+    },
+    "claim": "A pure function that takes the per-task scores of two arms and a seed and returns the observed difference, the 95 % percentile interval from a paired bootstrap, and exactly one outcome label (admit, includes_zero, below_threshold, deterministic, harm, uninformative). It makes the outcome vocabulary of V9(a) a single reviewable definition, so that two readers apply 'X > Y' in the same way and a reported delta cannot be described more favourably than the rule allows.",
+    "estimated_lines": 85,
+    "falsifier": "The project is not worth building if V9(a) is already satisfied by a statistics module whose outcome labels are defined in the prereg table of outcomes with the same precedence, so that this module adds no distinct decision; or if, on the hand-computed cases and on 2,000 simulated experiments, two independent readers of the specification (or the hidden tests and the module) disagree on the label for any input, which would show that the labels are still ambiguous (H2).",
+    "open_decisions": [
+      "Percentile convention for the 2.5th and 97.5th percentiles: the text does not say whether to interpolate or to take an order statistic. The module assumes the nearest-rank order statistic (see the specification); the maintainer may choose another and V9(b) coverage depends on the choice.",
+      "Precedence between outcomes when more than one applies (for example a zero-width interval that lies below 0, or a floor result that also meets the admit rule). The module assumes: uninformative, then deterministic, then harm, then admit, then below_threshold, then includes_zero.",
+      "Whether 'ceiling (> 95 %)' means above 95 % in all arms, as 'floor' is stated for all arms, or in any arm. The module assumes all arms for both floor and ceiling.",
+      "Whether harm is also reported for a zero-width interval below 0 (the module reports 'deterministic' and exposes the sign through 'diff').",
+      "Tolerance for the comparison 'at least 5 percentage points' under floating-point arithmetic. The module assumes 1e-12.",
+      "Whether n below 200 tasks is an error or only flagged. The charter fixes 'never fewer than 200 tasks' for held-out experiments but V9 and calibration use other sizes; the module flags with below_minimum_sample and does not refuse."
+    ],
+    "risks": [
+      "The five labels can all be correct on the hand-built cases while the percentile convention differs from the one the maintainer or the reviewer expects; V9(b) coverage of 92.5 to 97.5 % may then fail or pass for the wrong reason. The convention is listed as an open decision.",
+      "The precedence order is an assumption. A reader who expects 'harm' to outrank 'deterministic' or 'uninformative' will read some labels differently; tests written from the specification cannot detect that the specification itself is not the maintainer's intention.",
+      "A single label hides the secondary information (for example the per-family harm check 'overall or on any preregistered family' is not covered, since the module compares two score lists only). The caller may report 'no harm' after one overall call; the specification states that per-family harm needs one call per family.",
+      "The seed is an argument. A caller could try several seeds and report the most favourable label. The module echoes the seed but cannot prevent seed shopping; only the prereg and the ledger (R7, R8) can."
+    ],
+    "rule_refs": [
+      {
+        "quote": "The observed difference is the mean of d_t over held-out tasks.",
+        "rule": "METHOD 6.1"
+      },
+      {
+        "quote": "the 2.5th and 97.5th percentiles of the resampled means give the 95 % interval.",
+        "rule": "METHOD 6.1"
+      },
+      {
+        "quote": "The random generator of the bootstrap is seeded with a value fixed in the prereg, and the",
+        "rule": "METHOD 6.1"
+      },
+      {
+        "quote": "the interval of the difference lies entirely below 0, overall or on any",
+        "rule": "CHARTER 6"
+      },
+      {
+        "quote": "a zero-width interval is reported as \"deterministic\" and cannot",
+        "rule": "CHARTER 6"
+      },
+      {
+        "quote": "Results at floor (< 5 % solved in all arms) or ceiling (> 95 %) are",
+        "rule": "CHARTER 6"
+      },
+      {
+        "quote": "five hand-computed cases give the expected decision: admit, interval includes zero, below threshold, zero width, harm",
+        "rule": "PREREG-E0 4"
+      },
+      {
+        "quote": "Nothing is rerun to \"get a better number\".",
+        "rule": "R7"
+      }
+    ],
+    "serves": "T1.6 builds the statistics module and V9 checks it with five hand-computed cases and simulations. This module is the decision core: V9(a) calls it with the five hand-computed cases, V9(b) and V9(c) call it 2,000 times per condition with different seeds, and later REPORT-E1 and REPORT-E2 call it to state the decision for each comparison, so the label in a report is the label produced by code and not a sentence chosen by the author.",
+    "specification": {
+      "acceptance_examples": [
+        {
+          "call": "decide_comparison([1.0]*90 + [0.0]*10, [0.0]*100, 20261129)['label']",
+          "expected": "'admit' (d_t is 1 for 90 tasks and 0 for 10; interval about 0.83 to 0.96, observed difference 0.9; the result does not depend on the percentile convention)"
+        },
+        {
+          "call": "decide_comparison([1.0]*10 + [0.0]*10 + [0.5]*80, [0.0]*10 + [1.0]*10 + [0.5]*80, 20261129)['label']",
+          "expected": "'includes_zero' (observed difference 0, interval straddles 0)"
+        },
+        {
+          "call": "decide_comparison([1.0]*40 + [0.5]*960, [0.0]*40 + [0.5]*960, 20261129)['label']",
+          "expected": "'below_threshold' (observed difference 0.04, interval excludes 0 and lies near 0.028 to 0.052)"
+        },
+        {
+          "call": "decide_comparison([0.75]*50, [0.5]*50, 1)['label']",
+          "expected": "'deterministic' (every resampled mean is exactly 0.25, so low == high)"
+        },
+        {
+          "call": "decide_comparison([0.0]*80 + [0.5]*20, [1.0]*80 + [0.5]*20, 20261129)['label']",
+          "expected": "'harm' (d_t is -1 for 80 tasks and 0 for 20; the upper bound is below 0)"
+        },
+        {
+          "call": "decide_comparison([1.0]*50, [0.98]*50, 5)['label']",
+          "expected": "'uninformative' (both arm means are above 0.95; ceiling takes precedence over 'deterministic')"
+        },
+        {
+          "call": "decide_comparison([1.0]*90 + [0.0]*10, [0.0]*100, 7) == decide_comparison([1.0]*90 + [0.0]*10, [0.0]*100, 7)",
+          "expected": "True (same inputs and seed give an identical dict); the dict also has 'below_minimum_sample' equal to True because n = 100"
+        },
+        {
+          "call": "decide_comparison([0.5], [0.5, 0.5], 1)",
+          "expected": "ValueError (lengths differ)"
+        },
+        {
+          "call": "decide_comparison([1.2], [0.0], 1)",
+          "expected": "ValueError (score outside [0, 1])"
+        },
+        {
+          "call": "decide_comparison([], [], 1)",
+          "expected": "ValueError (empty input)"
+        },
+        {
+          "call": "decide_comparison([0.5, 0.5], [0.4, 0.4], '1')",
+          "expected": "TypeError (seed is not an int)"
+        },
+        {
+          "call": "bootstrap_interval([0.1, 0.1, 0.1], 3, 10)",
+          "expected": "ValueError (resamples below 40)"
+        }
+      ],
+      "functions": [
+        {
+          "behaviour": "diffs is the list of paired per-task differences d_t, n = len(diffs). Create rng = random.Random(seed). For each of 'resamples' rounds draw n indices with rng.randrange(n), one call per index in order, and compute the mean of the selected diffs with math.fsum(...) / n. Sort the resampled means ascending as m[0..B-1], B = resamples. Return (m[lo], m[hi]) with lo = ceil(0.025 * B) - 1 and hi = ceil(0.975 * B) - 1 computed in integer arithmetic (lo = (25 * B + 999) // 1000 - 1, hi = (975 * B + 999) // 1000 - 1), so that for B = 2000, lo = 49 and hi = 1949. The result is deterministic for a given (diffs, seed, resamples). Raises ValueError if diffs is empty, if resamples is below 40 (the order statistics would coincide with the extremes), or if any diff is NaN or infinite; raises TypeError if seed is not an int (bool excluded) or resamples is not an int, or if any diff is not an int or float.",
+          "signature": "def bootstrap_interval(diffs: list[float], seed: int, resamples: int = 2000) -> tuple[float, float]"
+        },
+        {
+          "behaviour": "Validate: both lists must be non-empty and of equal length n, else ValueError; each score must be an int or float (bool excluded, else TypeError), finite and within [0, 1], else ValueError. Compute d_t = x_t - y_t, diff = math.fsum(d) / n, and (low, high) = bootstrap_interval(d, seed, resamples). Return a dict with exactly these keys: 'diff' (float, X minus Y), 'low' and 'high' (floats), 'n_tasks' (int), 'mean_x' and 'mean_y' (floats), 'seed' (the seed, echoed), 'resamples' (echoed), 'below_minimum_sample' (True when n < 200), and 'label'. The label is the first that applies in this order: 'uninformative' when mean_x and mean_y are both below 0.05 (floor) or both above 0.95 (ceiling); 'deterministic' when low == high; 'harm' when high < 0; 'admit' when low > 0 and diff >= 0.05 - 1e-12; 'below_threshold' when low > 0 and diff < 0.05 - 1e-12; otherwise 'includes_zero'. The function never returns 'admit' for a zero-width interval, for a floor or ceiling result, or when the interval includes 0. It does not read anything outside its arguments and does not print.",
+          "signature": "def decide_comparison(scores_x: list[float], scores_y: list[float], seed: int, resamples: int = 2000) -> dict"
+        }
+      ],
+      "module_name": "paired_bootstrap_decision.py"
+    },
+    "target": {
+      "quote": "Resample tasks with replacement 2,000 times, keeping each task's paired scores together",
+      "rule": "METHOD 6.1"
+    },
+    "task": "T1.6",
+    "title": "Paired bootstrap decision with explicit outcome labels"
+  },
+  "call": {
+    "draft": "outputs/c1/G-H.generator.a1.json",
+    "model": "sonnet"
+  },
+  "claim": "A pure function that takes the per-task scores of two arms and a seed and returns the observed difference, the 95 % percentile interval from a paired bootstrap, and exactly one outcome label (admit, includes_zero, below_threshold, deterministic, harm, uninformative). It makes the outcome vocabulary of V9(a) a single reviewable definition, so that two readers apply 'X > Y' in the same way and a reported delta cannot be described more favourably than the rule allows.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "The project is not worth building if V9(a) is already satisfied by a statistics module whose outcome labels are defined in the prereg table of outcomes with the same precedence, so that this module adds no distinct decision; or if, on the hand-computed cases and on 2,000 simulated experiments, two independent readers of the specification (or the hidden tests and the module) disagree on the label for any input, which would show that the labels are still ambiguous (H2).",
+  "hash": "b307f1db35f18979cc13940ef51a9e7672b4b6c95ab9c2f65211ce24a0b3e55e",
+  "id": "P1/c1/proposal-01",
+  "parents": [],
+  "schema_version": 1,
+  "seat": "G-H",
+  "seq": 9,
+  "status": "proposed",
+  "task_id": "P1",
+  "type": "proposal"
+}

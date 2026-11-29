@@ -1,0 +1,86 @@
+{
+  "assumptions": "I read the 'checked' counts as a count of quotations of at least five words (RUN-6 minimum): P3 shows 3 of 4 and P4 shows 1 of 4, and the quotations that are not counted are the ones shorter than five words ('External verification only.', 'separate processes, fresh temporary', 'Nothing else is built.', 'All outcomes are recorded.'). I treat those as having no effect. I judged 'serves' only against T1.1 to T1.10 and the quoted tables; I did not assume that the planned artifact format of T1.8 exists. Runtime figures are my own estimates for CPython 3.12 (about 0.3 to 0.5 microseconds per randrange call plus generator overhead), not measurements. The cycle-1 record shows that a project outside the component list of PREREG-E0 2 was withdrawn on that ground, so I applied the same test to P3 and P4 and mark the result as arguable.",
+  "body": {
+    "defects": [
+      {
+        "counterexample": "second execution lacks 's7' because its process was killed: compare_executions([... 's7' ...], [... without 's7' ...]) raises ValueError; REPORT-E0 gets an error and not 'differences: [s7]'.",
+        "description": "When the two executions do not hold the same set of submission ids the function raises ValueError and returns no list of differences. That is the most important determinism failure (one execution dropped, crashed on or never ran a submission), and it is the one case where the caller gets an exception and nothing to record. The claim says the function 'lists exactly which submissions differ'. V4 says the check passes only when the two executions give the same verdict and category 'for every submission', so a submission without a verdict in one execution is a failure of V4 and not invalid input; and R7 requires failures to be recorded.",
+        "id": "P4-B-1",
+        "severity": "major",
+        "strongest": true
+      },
+      {
+        "counterexample": "both executions omit probe P13 (symbolic link) from their lists: compare_executions returns identical True with compared 12, and V4 'passes' while a V6 probe was never run.",
+        "description": "The function does not know the expected roster. V4 covers 'every submission of V1, V2, V3, V5 and V6'. Two executions that both omit the same submissions are 'identical'. The list of expected ids (fixtures, probes P1 to P13) is not an argument.",
+        "id": "P4-B-2",
+        "severity": "major",
+        "strongest": false
+      },
+      {
+        "counterexample": "json.loads('[[\"s1\", \"passed\", \"none\"]]') gives a list of lists: compare_executions raises TypeError for a correct record.",
+        "description": "The input type is a list of tuples, and any other element is a TypeError. The two executions are separate processes whose results travel through stored artifacts (V10), normally JSON, where a triple is a list. Every real input from a stored artifact would be rejected.",
+        "id": "P4-B-3",
+        "severity": "major",
+        "strongest": false
+      },
+      {
+        "counterexample": "an execution list with 12 reference submissions and 12 wrong ones, in which one reference is judged 'wrong answer' and one wrong one 'passed': category_counts gives {'passed': 12, 'wrong answer': 12}, the same as a fully correct run.",
+        "description": "category_counts has a name and a behaviour that do not match. The name says category, the text says 'number of submissions per (verdict) label' and the example counts verdicts. It cannot support 'every reference solution is judged passed: 100 %' of V1 because it does not know which submissions are references; it counts all submissions of a mixed list. V3 and V5 need counts by category, which the function does not give. It has no relation to V4 and adds a second function to review.",
+        "id": "P4-B-4",
+        "severity": "major",
+        "strongest": false
+      },
+      {
+        "counterexample": "('s2', 'wrong answer', 'none') and ('s2', 'not passed', 'wrong answer') describe the same outcome; the module says they differ.",
+        "description": "The examples use the verdict and category labels inconsistently with the prereg. Example 1 has verdict 'wrong answer' with category 'none'; example 2 has verdict 'not passed' with category 'timeout'. In V2 and V3 'wrong answer' is a judgment and 'not passed' is the verdict with an expected category. The sentinel category 'none' for passed submissions is invented and is the only way to avoid the empty-string rule.",
+        "id": "P4-B-5",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "checked shows rule_refs_found 1 of 4.",
+        "description": "Three of the four quotations (fewer than five words each) have no effect under RUN-6, so the claims 'Nothing else is built.' and 'All outcomes are recorded.' stand without a quoted rule; the rule quoted as support for the module scope is therefore not shown to allow it.",
+        "id": "P4-B-6",
+        "severity": "minor",
+        "strongest": false
+      }
+    ],
+    "open_decisions": [
+      "The vocabulary of verdict and category labels and the sentinel 'none' for a passed submission (the proposal lists the vocabulary but not the sentinel).",
+      "Whether a mismatch of the set of submissions is a difference (the proposal lists it, but see the rule conflict).",
+      "Whether the function belongs to the runner of T1.8 or to the acceptance report of T1.9, since PREREG-E0 2 lists 'runner and artifact writer' and ends 'Nothing else is built.'",
+      "Where the roster of expected submission ids comes from."
+    ],
+    "recommendation": "revise",
+    "reviewer": "B",
+    "rule_conflicts": [
+      {
+        "id": "P4-B-RC1",
+        "quote": "the two executions give the same verdict and category for every submission of V1, V2, V3, V5 and V6",
+        "quote_found": true,
+        "rule": "PREREG-E0 4 V4",
+        "why": "The text settles the case of a submission present in one execution and absent in the other: the executions do not give the same verdict and category for every submission, so V4 fails. The proposal lists it as an open decision and makes it an exception (ValueError), where RUN-12 says the quoted text is followed when it settles a choice."
+      }
+    ],
+    "target": "P4"
+  },
+  "call": {
+    "draft": "outputs/c2/C-S.critic.a1.json",
+    "model": "sonnet"
+  },
+  "claim": "When the two executions do not hold the same set of submission ids the function raises ValueError and returns no list of differences. That is the most important determinism failure (one execution dropped, crashed on or never ran a submission), and it is the one case where the caller gets an exception and nothing to record. The claim says the function 'lists exactly which submissions differ'. V4 says the check passes only when the two executions give the same verdict and category 'for every submission', so a submission without a verdict in one execution is a failure of V4 and not invalid input; and R7 requires failures to be recorded.",
+  "cycle": 2,
+  "evidence": [],
+  "falsifier": "This review is wrong if the orchestrator passes in-memory tuples built from the fixtures manifest, so that JSON never intervenes, and checks the roster separately; or if the maintainer decides that a missing submission is an invalid comparison reported by the orchestrator; or if the hash-of-verdict-table check of the proposal's own falsifier is adopted and makes the module unnecessary.",
+  "hash": "cc17b3f431529f92a4d8d63f67ff74c5d0c07c9feba29ebd11cb72196bc5120e",
+  "id": "P1/c2/review-08",
+  "parents": [
+    "P1/c2/proposal-04"
+  ],
+  "schema_version": 1,
+  "seat": "C-S",
+  "seq": 133,
+  "status": "proposed",
+  "task_id": "P1",
+  "type": "review"
+}

@@ -160,3 +160,16 @@ arm, each difference with its interval, and the decision by the rule; spend per 
 currency and tokens; per-family results; the deviations section, even if empty; and the
 list of every run, including failed and interrupted ones. Negative and null results are
 reported in the same form as positive ones (R7).
+
+**State of the four systems.** By the maintainer's instruction of 2026-11-29
+([founding note](../founding-note.md), additions), the report of every development, pilots
+included, also says whether the state of four systems is better or worse than at the
+development before, in structure and in functioning: the laboratory as a whole; the network
+of seats (the "brain system" of the note); the rule module (its "genetic-epigenetic
+system"); the model by which the rules change (its "evolutionary model"). The indicators and
+the rule that turns them into "positive", "negative", "mixed" or "unchanged" are fixed
+before the run, and the values are computed from the records. A reading that differs from
+the computed word is given beside it and marked as a reading. The first use is
+[`PILOT-P1-PLAN.md`](../../reports/PILOT-P1-PLAN.md) §14 and
+[`REPORT-P1.md`](../../reports/REPORT-P1.md) §6. Such an evaluation describes two points in
+time. It is not evidence for a hypothesis and admits nothing (R2, R18).

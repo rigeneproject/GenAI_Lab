@@ -1,0 +1,204 @@
+{
+  "assumptions": "I read the 'checked' counts as a count of quotations of at least five words (RUN-6 minimum): P3 shows 3 of 4 and P4 shows 1 of 4, and the quotations that are not counted are the ones shorter than five words ('External verification only.', 'separate processes, fresh temporary', 'Nothing else is built.', 'All outcomes are recorded.'). I treat those as having no effect. I judged 'serves' only against T1.1 to T1.10 and the quoted tables; I did not assume that the planned artifact format of T1.8 exists. Runtime figures are my own estimates for CPython 3.12 (about 0.3 to 0.5 microseconds per randrange call plus generator overhead), not measurements. The cycle-1 record shows that a project outside the component list of PREREG-E0 2 was withdrawn on that ground, so I applied the same test to P3 and P4 and mark the result as arguable.",
+  "reviews": [
+    {
+      "target": "P1",
+      "defects": [
+        {
+          "severity": "major",
+          "description": "compare() classifies 'x_greater' when observed >= 0.05 - 1e-9. METHOD 6.1 step 4 and CHARTER 6 say the observed difference must be at least 5 percentage points. The tolerance is a silent weakening of a fixed threshold, and it is not in the list of open decisions. It is also not probed by any acceptance example: none sits at observed 0.05 or just below it, although the risks section names this exact boundary.",
+          "counterexample": "paired scores whose mean difference is 0.05 - 5e-10 with lower > 0: the specification returns 'x_greater', the quoted rule says 'below_threshold'. A hidden test written from the quoted text and one written from this specification disagree on it, and no listed example shows which is intended."
+        },
+        {
+          "severity": "major",
+          "description": "The specification fixes the draw sequence (randrange n times per resample) and the percentile interpolation, and the risks say this is the mitigation against a different reading. But not one of the 21 acceptance examples gives an interval value. The only bootstrap_interval examples assert a degenerate case, an error, repeatability and 0 <= lower <= upper <= 1. A tester who wants an exact value must reimplement the same algorithm from the specification, which shares any misreading (S5).",
+          "counterexample": "an implementation that uses rng.choices(diffs, k=n) or nearest-rank percentiles passes every listed example, including bootstrap_interval([0.0, 1.0, 0.0, 1.0], 7) called twice, and only an exact-value test written from the same formula would reject it."
+        },
+        {
+          "severity": "major",
+          "description": "The fixed algorithm makes V9(b) and V9(c) slow. Each simulated experiment costs 2,000 resamples x 230 draws = 460,000 randrange calls; 2,000 experiments x 3 conditions is about 2.8e9 calls. At roughly 0.3 to 0.5 microseconds per call plus the fsum generator, one execution takes tens of minutes in pure Python, and V9 must pass in two executions, and V11 and R22 run the full suite on Windows and Linux. The size estimate of 110 lines is credible; the run-time cost is not discussed, and the fixed draw order forbids a faster method.",
+          "counterexample": "V9(b) at true difference 10: 2,000 x 2,000 x 230 = 9.2e8 randrange calls for that condition alone, about 6 to 12 minutes at 0.4 to 0.8 microseconds each; three conditions and two executions multiply this by six."
+        },
+        {
+          "severity": "minor",
+          "description": "The module takes one seed, and the serves text says V9 calls it 'with seed 20261129' for 2,000 experiments. How a per-experiment seed is derived is not specified. With one seed for all experiments every experiment reuses the identical index sequence, so the 2,000 intervals are not independent in their resampling.",
+          "counterexample": "two simulated experiments with different data but seed 20261129 both draw the same 230-index sequences in the same 2,000 resamples; a bias tied to that one index pattern would appear in all of them."
+        },
+        {
+          "severity": "minor",
+          "description": "The claim says 'one of the five decision labels of CHARTER 6'. CHARTER 6 and METHOD 6 name no labels except 'deterministic'. V9(a) names five outcomes (admit, interval includes zero, below threshold, zero width, harm), and METHOD 6.3 says each has a consequence in the outcomes table of the prereg. The module's strings ('x_greater', 'includes_zero', ...) are invented and differ from the words of V9(a).",
+          "counterexample": "a hidden test written from V9(a) expects the label 'admit' or 'zero width' and finds 'x_greater' or 'deterministic'."
+        },
+        {
+          "severity": "minor",
+          "description": "The special case 'if all diffs are equal, returns (d, d)' is stated as a return value, but the resampled means come from fsum(...)/n and need not equal d to the last bit, while compare() computes observed with the same formula. observed can therefore differ from the returned bounds by one unit in the last place, and lower == upper is an exact float test.",
+          "counterexample": "diffs equal to 0.1 with n = 3: fsum of three drawn values divided by 3 is not guaranteed to equal 0.1, so a branch-free implementation gets a tiny nonzero width and 'x_greater' where the specification says 'deterministic'; a test comparing observed with lower can fail by 1 ulp."
+        },
+        {
+          "severity": "minor",
+          "description": "Input validation of bootstrap_interval covers empty list and NaN only. Infinities, non-numbers and bools in diffs are unspecified. CHARTER 6 harm applies 'overall or on any preregistered family', but there is no family argument and no statement that the caller calls compare() once per family.",
+          "counterexample": "bootstrap_interval([0.0, float('inf')], 1) or bootstrap_interval([True, 0.0], 1): no stated outcome."
+        }
+      ],
+      "strongest": 1,
+      "rule_conflicts": [
+        {
+          "rule": "METHOD 6 6.1 step 4",
+          "quote": "at least 5 percentage points",
+          "why": "compare() accepts an observed difference of 0.05 - 1e-9 as 'x_greater', so a difference slightly below 5 percentage points can pass the rule that the text fixes at 5 percentage points. The tolerance is not listed as an open decision (RUN-12)."
+        }
+      ],
+      "open_decisions": [
+        "The tolerance of 1e-9 at the 5-point threshold.",
+        "The names of the five labels (the texts name none apart from 'deterministic').",
+        "The resampling method (randrange once per draw, n draws per resample, B resamples in sequence) and the sorting of task ids that fixes which index maps to which task: METHOD 6.1 says only 'Resample tasks with replacement'.",
+        "How a per-experiment seed is derived from 20261129 in V9(b) and V9(c), and the use of the same seed for both comparisons in superadditive()."
+      ],
+      "recommendation": "revise",
+      "falsifier": "This review is wrong if the maintainer fixes the 1e-9 tolerance as intended and lists it, or if a measured run of the proposed bootstrap at 230 tasks shows V9(b) and V9(c) finishing in a few minutes per execution, or if the hidden tests include exact interval values that a choices-based or nearest-rank implementation fails."
+    },
+    {
+      "target": "P2",
+      "defects": [
+        {
+          "severity": "major",
+          "description": "The check is close to a tautology. count_verdicts and the report are both derived from the same stored entries, normally by the artifact writer's own code. If the report is produced by count_verdicts (or a copy of it), count_mismatches can never be non-empty; if the report is produced independently, the check compares two counting routines and not the stored data with the facts. The claim that this turns the first condition of R23 (re-scoring the stored transcripts) into a yes or no overreaches: nothing is re-scored, no transcript or submission is re-judged. The module's own falsifier concedes the point. The value to the laboratory is asserted, not shown.",
+          "counterexample": "a runner that stores category 'passed' for a submission that the verifier judged 'wrong answer' and a report generated from the same entries: rescoring_reproduces returns True; so does a count_verdicts that silently drops one entry if the report generator calls it too."
+        },
+        {
+          "severity": "major",
+          "description": "The module counts only 'check' and 'category'. The texts distinguish verdict from category: V1 and V2 say 'judged passed' and 'judged wrong answer', V3 says 'judged not passed, with the expected category', V4 compares 'verdict and category'. The examples put 'passed' and 'wrong answer' in 'category', so a 'not passed' verdict and its category cannot both be kept. The specification does not say which stored fields hold which, and 'Other keys are ignored', so a verdict field is invisible to the count.",
+          "counterexample": "entries {'check': 'V3', 'verdict': 'not passed', 'category': 'syntax error'} and {'check': 'V3', 'verdict': 'passed', 'category': 'syntax error'}: both count as ('V3', 'syntax error'), a wrong verdict is not seen."
+        },
+        {
+          "severity": "major",
+          "description": "The entry and report schemas are invented before T1.8 defines the artifact. The reported structure {check: {category: count}} and the entry keys 'check' and 'category' are not in any quoted text. V10 requires 'every count of the report', which includes counts that are not per-check category counts (numbers of submissions, probes blocked, simulations in V9). The module covers one kind of count only.",
+          "counterexample": "a report line 'V9(c): rule met in 1,613 of 2,000 experiments' or 'probes blocked: 13 of 13' has no representation in the reported dict, so those counts are never recounted although V10 says every count."
+        },
+        {
+          "severity": "minor",
+          "description": "The mismatch string 'check/category' is ambiguous when a name contains '/'. Two different pairs can produce one string.",
+          "counterexample": "pairs ('a/b', 'c') and ('a', 'b/c') both give 'a/b/c'; the list ['a/b/c'] does not say which pair differs, and a set of such strings can hide a mismatch."
+        },
+        {
+          "severity": "minor",
+          "description": "A reported count of 0 for a pair absent from the recount is not a mismatch (example 7). This lets a report name categories that never occurred, and it hides a recount that lost a pair if the report said 0. Retried or duplicate entries in the list are counted as separate verdicts; the module cannot see submission ids, so one submission with two stored entries inflates a count.",
+          "counterexample": "entries for submission s1 stored twice (a retry) give {'V1': {'passed': 2}}, and a report that states 2 reproduces, though only one submission was judged."
+        },
+        {
+          "severity": "minor",
+          "description": "missing_fields treats None, '', empty list and empty dict as missing, but not whitespace strings, empty tuples or NaN. count_verdicts does not say what happens when 'entries' is not a list.",
+          "counterexample": "missing_fields({'lock': '   '}, ['lock']) returns []; count_verdicts(None) has no stated outcome."
+        }
+      ],
+      "strongest": 1,
+      "rule_conflicts": [],
+      "open_decisions": [
+        "Which R23 fields apply to an E0 artifact (already listed by the proposal).",
+        "The vocabulary of verdicts and categories (already listed), and in addition whether an entry carries both a verdict and a category or one field, which the texts of V1 to V4 treat as two things.",
+        "The shape of the stored entries and of the reported counts, which T1.8 has not yet fixed.",
+        "Whether V10 're-scoring from the stored artifact' means recounting stored verdicts or re-running the verifier on stored submissions (the proposal mentions it only in the falsifier)."
+      ],
+      "recommendation": "revise",
+      "falsifier": "This review is wrong if T1.8 stores the report counts and the entries by independent code paths, so that a recount can really diverge, and the maintainer reads V10 as a recount of stored verdicts; or if a test with a deliberately altered stored category is shown to be caught in a way that the writer's own construction of the report does not already catch."
+    },
+    {
+      "target": "P3",
+      "defects": [
+        {
+          "severity": "major",
+          "description": "The module compares five integer counts with six constants. Inline, this is the ten lines the falsifier mentions. The stated gain, that it prevents a reader from rounding a percentage in a favourable direction, applies to any integer comparison and is not shown to need a separate module with its own specification, tests and hidden tests (RUN-3 requires three seats for it). It checks nothing about the bootstrap and nothing about V9(a); its 'all_pass' can be read as V9 passing while the statistics code is wrong. The value is asserted, not shown, and the proposal itself says the bootstrap is 'still tested by' other code.",
+          "counterexample": "a statistics module that is wrong on the five hand-computed cases of V9(a) but whose simulated coverage and rule rates land inside the bounds: v9_simulation_verdict returns all_pass True."
+        },
+        {
+          "severity": "major",
+          "description": "The proposal requires rule_met[5] and covered[5] but does not judge rule_met[5]. Input that lacks the key is rejected with ValueError, although no bound exists for it. The input contract is a property of the simulation harness that does not exist yet, so the module fixes it first. A true difference of 5 points has no pass criterion in V9(c) text, which says 'at most 4 %' at 0 and '74-86 %' at 10.",
+          "counterexample": "a harness that simulates only the conditions with a bound (0 and 10) for coverage and power gets ValueError, because the key 5 is missing from rule_met, though the module would not use it."
+        },
+        {
+          "severity": "minor",
+          "description": "Key validation uses set equality with {0, 5, 10}. In Python a dict with float keys 0.0, 5.0, 10.0 has a key set equal to {0, 5, 10}, so it is accepted although the specification says the keys are integers; a bool or float key is not rejected, while counts are.",
+          "counterexample": "v9_simulation_verdict(2000, {0.0: 1900, 5.0: 1900, 10.0: 1900}, {0.0: 40, 5.0: 600, 10.0: 1600}) is accepted and returns all True, contradicting 'TypeError if any count is not an int' in spirit and leaving key types untested."
+        },
+        {
+          "severity": "minor",
+          "description": "n_sims must be exactly 2000. The module will have to be changed by hand if the prereg amends the number of simulations, and a different number is reported as ValueError and not as a deviation under R8. A hard constant in a function argument is both required input and checked constant.",
+          "counterexample": "a run with 4,000 simulations to tighten the Monte Carlo error raises ValueError and yields no verdict at all."
+        },
+        {
+          "severity": "minor",
+          "description": "One of the proposal's four quotations (R9 'External verification only.', fewer than five words) is not found word for word and so has no effect (RUN-6); the case that the module supports R9 therefore rests on nothing quoted.",
+          "counterexample": "checked shows rule_refs_found 3 of 4."
+        }
+      ],
+      "strongest": 1,
+      "rule_conflicts": [
+        {
+          "rule": "PREREG-E0 2",
+          "quote": "statistics, runner and artifact writer",
+          "why": "The section lists the components of E0 and ends 'Nothing else is built.' The V9 acceptance verdict is a comparison of counts with bounds that belongs to the acceptance run or to the tests of the statistics component, not to the statistics computation (interval and rule). The cycle-1 record shows a project withdrawn on the same ground. This is arguable, since V9 is the check of the statistics component."
+        }
+      ],
+      "open_decisions": [
+        "Whether the bounds are inclusive (already listed).",
+        "Whether coverage at 5 points uses the same range (already listed).",
+        "What to do with a number of simulations other than 2,000 (already listed).",
+        "Whether the 74 to 86 % range is a two-sided requirement at 10 points (the proposal reads it so; the prereg sentence is also compatible with a one-sided reading of 'in 74-86 % of cases').",
+        "Where the pass or fail of V9(b) and V9(c) is computed: in this module, in the simulation code, or in the report."
+      ],
+      "recommendation": "drop",
+      "falsifier": "This review is wrong if the maintainer wants the V9 verdict as a separate function so that it is reviewed apart from the simulation (R6), or if the statistics code of T1.6 would otherwise state the bounds in floating-point percentages, where a boundary count such as 1850 of 2000 could be misjudged."
+    },
+    {
+      "target": "P4",
+      "defects": [
+        {
+          "severity": "major",
+          "description": "When the two executions do not hold the same set of submission ids the function raises ValueError and returns no list of differences. That is the most important determinism failure (one execution dropped, crashed on or never ran a submission), and it is the one case where the caller gets an exception and nothing to record. The claim says the function 'lists exactly which submissions differ'. V4 says the check passes only when the two executions give the same verdict and category 'for every submission', so a submission without a verdict in one execution is a failure of V4 and not invalid input; and R7 requires failures to be recorded.",
+          "counterexample": "second execution lacks 's7' because its process was killed: compare_executions([... 's7' ...], [... without 's7' ...]) raises ValueError; REPORT-E0 gets an error and not 'differences: [s7]'."
+        },
+        {
+          "severity": "major",
+          "description": "The function does not know the expected roster. V4 covers 'every submission of V1, V2, V3, V5 and V6'. Two executions that both omit the same submissions are 'identical'. The list of expected ids (fixtures, probes P1 to P13) is not an argument.",
+          "counterexample": "both executions omit probe P13 (symbolic link) from their lists: compare_executions returns identical True with compared 12, and V4 'passes' while a V6 probe was never run."
+        },
+        {
+          "severity": "major",
+          "description": "The input type is a list of tuples, and any other element is a TypeError. The two executions are separate processes whose results travel through stored artifacts (V10), normally JSON, where a triple is a list. Every real input from a stored artifact would be rejected.",
+          "counterexample": "json.loads('[[\"s1\", \"passed\", \"none\"]]') gives a list of lists: compare_executions raises TypeError for a correct record."
+        },
+        {
+          "severity": "major",
+          "description": "category_counts has a name and a behaviour that do not match. The name says category, the text says 'number of submissions per (verdict) label' and the example counts verdicts. It cannot support 'every reference solution is judged passed: 100 %' of V1 because it does not know which submissions are references; it counts all submissions of a mixed list. V3 and V5 need counts by category, which the function does not give. It has no relation to V4 and adds a second function to review.",
+          "counterexample": "an execution list with 12 reference submissions and 12 wrong ones, in which one reference is judged 'wrong answer' and one wrong one 'passed': category_counts gives {'passed': 12, 'wrong answer': 12}, the same as a fully correct run."
+        },
+        {
+          "severity": "minor",
+          "description": "The examples use the verdict and category labels inconsistently with the prereg. Example 1 has verdict 'wrong answer' with category 'none'; example 2 has verdict 'not passed' with category 'timeout'. In V2 and V3 'wrong answer' is a judgment and 'not passed' is the verdict with an expected category. The sentinel category 'none' for passed submissions is invented and is the only way to avoid the empty-string rule.",
+          "counterexample": "('s2', 'wrong answer', 'none') and ('s2', 'not passed', 'wrong answer') describe the same outcome; the module says they differ."
+        },
+        {
+          "severity": "minor",
+          "description": "Three of the four quotations (fewer than five words each) have no effect under RUN-6, so the claims 'Nothing else is built.' and 'All outcomes are recorded.' stand without a quoted rule; the rule quoted as support for the module scope is therefore not shown to allow it.",
+          "counterexample": "checked shows rule_refs_found 1 of 4."
+        }
+      ],
+      "strongest": 1,
+      "rule_conflicts": [
+        {
+          "rule": "PREREG-E0 4 V4",
+          "quote": "the two executions give the same verdict and category for every submission of V1, V2, V3, V5 and V6",
+          "why": "The text settles the case of a submission present in one execution and absent in the other: the executions do not give the same verdict and category for every submission, so V4 fails. The proposal lists it as an open decision and makes it an exception (ValueError), where RUN-12 says the quoted text is followed when it settles a choice."
+        }
+      ],
+      "open_decisions": [
+        "The vocabulary of verdict and category labels and the sentinel 'none' for a passed submission (the proposal lists the vocabulary but not the sentinel).",
+        "Whether a mismatch of the set of submissions is a difference (the proposal lists it, but see the rule conflict).",
+        "Whether the function belongs to the runner of T1.8 or to the acceptance report of T1.9, since PREREG-E0 2 lists 'runner and artifact writer' and ends 'Nothing else is built.'",
+        "Where the roster of expected submission ids comes from."
+      ],
+      "recommendation": "revise",
+      "falsifier": "This review is wrong if the orchestrator passes in-memory tuples built from the fixtures manifest, so that JSON never intervenes, and checks the roster separately; or if the maintainer decides that a missing submission is an invalid comparison reported by the orchestrator; or if the hash-of-verdict-table check of the proposal's own falsifier is adopted and makes the module unnecessary."
+    }
+  ]
+}

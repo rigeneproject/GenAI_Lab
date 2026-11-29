@@ -1,0 +1,151 @@
+{
+  "assumptions": "",
+  "body": {
+    "open_decisions": [
+      {
+        "from": "author",
+        "id": "P1-OD-1",
+        "settled_by_quotation": false,
+        "text": "Percentile definition for the 2.5th and 97.5th percentiles of 2,000 resampled means. The texts do not fix one. Default proposed: linear interpolation between closest ranks, position h = (B - 1) * p on the sorted means."
+      },
+      {
+        "from": "author",
+        "id": "P1-OD-2",
+        "settled_by_quotation": false,
+        "text": "Whether a zero-width interval lying below 0 should also be reported as harm. CHARTER 6 labels it 'deterministic'. The module returns 'deterministic' and leaves the sign visible in 'observed'."
+      },
+      {
+        "from": "author",
+        "id": "P1-OD-3",
+        "settled_by_quotation": false,
+        "text": "Whether the module should reject tasks with fewer than 2 runs (CHARTER 6 requires at least 2 independent runs per task and arm in an experiment). Default proposed: it does not reject them, because V9 simulates one outcome per task. The prereg check belongs to the caller."
+      },
+      {
+        "from": "author",
+        "id": "P1-OD-4",
+        "settled_by_quotation": false,
+        "text": "Reading of the ceiling clause of CHARTER 6: the module reads 'ceiling (> 95 %)' as every arm > 0.95, by parallel with 'in all arms' after 'floor'; the other reading is any arm > 0.95. The maintainer chooses."
+      },
+      {
+        "from": "author",
+        "id": "P1-OD-5",
+        "settled_by_quotation": false,
+        "text": "Label names: the texts name no labels except 'deterministic'. The module uses 'admit', 'interval_includes_zero', 'below_threshold', 'deterministic' and 'harm' after the words of PREREG-E0 4 V9 (a), with the CHARTER 6 word 'deterministic' for the V9 (a) outcome 'zero width'."
+      },
+      {
+        "from": "author",
+        "id": "P1-OD-6",
+        "settled_by_quotation": false,
+        "text": "Resampling method: METHOD 6.1 says only 'Resample tasks with replacement'. The module fixes rng.randrange(n) called n times per resample, resamples drawn in sequence, and task ids in ascending sorted order for the mapping of index to task. A faster method (for example drawing counts for binary differences) would change exact interval values and the run time of V9."
+      },
+      {
+        "from": "author",
+        "id": "P1-OD-7",
+        "settled_by_quotation": false,
+        "text": "Seeds: the module takes one seed per call. How the 2,000 simulated experiments of V9 (b) and (c) derive their bootstrap seeds from 20261129, which PREREG-E0 5 fixes only as the seed of the simulations, is decided by the maintainer and implemented by the caller. meets_rule_against_both uses the same seed, and so the same resampled indices, for D against B and D against C; whether separate seeds are wanted is also the maintainer's choice."
+      },
+      {
+        "from": "author",
+        "id": "P1-OD-8",
+        "settled_by_quotation": true,
+        "text": "Threshold: the 5-point rule is applied exactly to observed_exact with no tolerance. Whether any tolerance is wanted for scores that are not 0 or 1 is left to the maintainer; the module sets none."
+      },
+      {
+        "from": "reviewer A",
+        "id": "P1-OD-9",
+        "settled_by_quotation": false,
+        "text": "Reading the ceiling clause of CHARTER 6 as 'every arm > 0.95' rather than 'any arm > 0.95'."
+      },
+      {
+        "from": "reviewer A",
+        "id": "P1-OD-10",
+        "settled_by_quotation": true,
+        "text": "The 1e-9 tolerance at the 5-point threshold of CHARTER 6."
+      },
+      {
+        "from": "reviewer A",
+        "id": "P1-OD-11",
+        "settled_by_quotation": false,
+        "text": "Using the same seed, and therefore the same resampled indices, for the D-vs-B and D-vs-C comparisons in superadditive(), and how the bootstrap seeds of the 2,000 simulated experiments of V9 are derived from 20261129. PREREG-E0 5 fixes only the seed of the simulations."
+      },
+      {
+        "from": "reviewer B",
+        "id": "P1-OD-12",
+        "settled_by_quotation": true,
+        "text": "The tolerance of 1e-9 at the 5-point threshold."
+      },
+      {
+        "from": "reviewer B",
+        "id": "P1-OD-13",
+        "settled_by_quotation": false,
+        "text": "The names of the five labels (the texts name none apart from 'deterministic')."
+      },
+      {
+        "from": "reviewer B",
+        "id": "P1-OD-14",
+        "settled_by_quotation": false,
+        "text": "The resampling method (randrange once per draw, n draws per resample, B resamples in sequence) and the sorting of task ids that fixes which index maps to which task: METHOD 6.1 says only 'Resample tasks with replacement'."
+      },
+      {
+        "from": "reviewer B",
+        "id": "P1-OD-15",
+        "settled_by_quotation": false,
+        "text": "How a per-experiment seed is derived from 20261129 in V9(b) and V9(c), and the use of the same seed for both comparisons in superadditive()."
+      }
+    ],
+    "rule": "a proposal against which every director holds a veto, a standing rule conflict with a verified quotation or a new finding with a verified quotation is excluded; a proposal that serves a planned task already built in this run is excluded (RUN-10); the lowest sum of ranks wins; ties go to the better single rank, then to the lower identifier",
+    "selected": "P1",
+    "table": {
+      "P1": {
+        "best": 1,
+        "excluded_by_directors": false,
+        "objections": [
+          [],
+          []
+        ],
+        "ranks": [
+          1,
+          1
+        ],
+        "repeats_built_task": false,
+        "sum": 2,
+        "task": "T1.6"
+      },
+      "P4": {
+        "best": 2,
+        "excluded_by_directors": false,
+        "objections": [
+          [],
+          []
+        ],
+        "ranks": [
+          2,
+          2
+        ],
+        "repeats_built_task": false,
+        "sum": 4,
+        "task": "T1.8"
+      }
+    }
+  },
+  "call": {
+    "draft": "",
+    "model": "none"
+  },
+  "claim": "P1 is selected by the rule of the plan",
+  "cycle": 2,
+  "evidence": [],
+  "falsifier": "applying the rule to the ranking records gives another outcome",
+  "hash": "5947515d33ad8e4a983e7260af7becef7219d47fdb503ff2b1cac43ade4d049e",
+  "id": "P1/c2/selection-01",
+  "parents": [
+    "P1/c2/ranking-01",
+    "P1/c2/ranking-02"
+  ],
+  "schema_version": 1,
+  "seat": "orchestrator",
+  "seq": 161,
+  "status": "selected",
+  "task_id": "P1",
+  "type": "selection"
+}

@@ -1,0 +1,30 @@
+{
+  "assumptions": "P4 is withdrawn because both reviewers recommend dropping it and the E0 component list closes with 'Nothing else is built'. For P2 I assume that a score is the fraction of runs of a task that were solved, so that scores are short decimals, and that the floor and ceiling test of the charter belongs to the whole experiment and not to a pair of arms. Rule quotations were chosen from single lines of the fixed text so that they are found word for word.",
+  "body": {
+    "reason": "Both reviewers recommend dropping it and both find a rule conflict with PREREG-E0 2: the section lists the components of E0 and ends 'Nothing else is built.', and a scanner of report text is not on that list. Its value for T1.9 is also not shown, because REPORT-E0 involves no model call, and a lexical scan of six words is easy to evade and easy to over-trust (H4, H5). It is withdrawn and not replaced.",
+    "responses": [],
+    "revises": "P4",
+    "withdrawn": true
+  },
+  "call": {
+    "draft": "outputs/c1/G-H.reviser.a1.json",
+    "model": "sonnet"
+  },
+  "claim": "Both reviewers recommend dropping it and both find a rule conflict with PREREG-E0 2: the section lists the components of E0 and ends 'Nothing else is built.', and a scanner of report text is not on that list. Its value for T1.9 is also not shown, because REPORT-E0 involves no model call, and a lexical scan of six words is easy to evade and easy to over-trust (H4, H5). It is withdrawn and not replaced.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "",
+  "hash": "7df31ccce5ac7bcee5a56e814b19ac8072fb6522f9253acb3993a5847106a486",
+  "id": "P1/c1/revision-02",
+  "parents": [
+    "P1/c1/proposal-02",
+    "P1/c1/review-08",
+    "P1/c1/review-04"
+  ],
+  "schema_version": 1,
+  "seat": "G-H",
+  "seq": 41,
+  "status": "withdrawn",
+  "task_id": "P1",
+  "type": "revision"
+}

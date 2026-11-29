@@ -1,0 +1,41 @@
+{
+  "assumptions": "I judged each conflict against the revised specification and the authors' cited text only, not against earlier versions. I counted an open decision as settled only where a fixed-rule sentence fixes the value or behaviour in question. Where the text fixes what is required but not how a module implements it (label strings, seed derivation, resampling draw order, roster source), I counted the decision as open. RUN-10 excludes only T1.5, which was built in cycle 1. T1.6 (P1) and T1.8 (P4) are therefore both eligible.",
+  "conflicts": [
+    {"id": "P1-B-RC1", "status": "resolved", "note": "The revised compare() returns 'admit' only when observed_exact >= Fraction(1, 20), computed exactly with no tolerance, which follows METHOD 6.1 step 4, and two acceptance examples sit at 5 points and at 4.5 points."},
+    {"id": "P4-A-RC1", "status": "resolved", "note": "A submission present in one execution and absent from the other is now returned in 'differences' and 'missing_first' or 'missing_second' with 'identical' False, instead of raising ValueError."},
+    {"id": "P4-A-RC2", "status": "resolved", "note": "The author no longer lists the missing-submission case as an open decision and follows the V4 text, which settles it as a failure."},
+    {"id": "P4-B-RC1", "status": "resolved", "note": "The revised specification treats a roster id absent from either execution as a returned V4 difference, which follows the quoted V4 text as RUN-12 requires."}
+  ],
+  "new_findings": [],
+  "decisions": [
+    {"id": "P1-OD-1", "status": "open", "rule": "", "quote": ""},
+    {"id": "P1-OD-2", "status": "open", "rule": "", "quote": ""},
+    {"id": "P1-OD-3", "status": "open", "rule": "", "quote": ""},
+    {"id": "P1-OD-4", "status": "open", "rule": "", "quote": ""},
+    {"id": "P1-OD-5", "status": "open", "rule": "", "quote": ""},
+    {"id": "P1-OD-6", "status": "open", "rule": "", "quote": ""},
+    {"id": "P1-OD-7", "status": "open", "rule": "", "quote": ""},
+    {"id": "P1-OD-8", "status": "settled", "rule": "METHOD 6", "quote": "the observed difference is at least 5 percentage points"},
+    {"id": "P1-OD-9", "status": "open", "rule": "", "quote": ""},
+    {"id": "P1-OD-10", "status": "settled", "rule": "METHOD 6", "quote": "the observed difference is at least 5 percentage points"},
+    {"id": "P1-OD-11", "status": "open", "rule": "", "quote": ""},
+    {"id": "P1-OD-12", "status": "settled", "rule": "METHOD 6", "quote": "the observed difference is at least 5 percentage points"},
+    {"id": "P1-OD-13", "status": "open", "rule": "", "quote": ""},
+    {"id": "P1-OD-14", "status": "open", "rule": "", "quote": ""},
+    {"id": "P1-OD-15", "status": "open", "rule": "", "quote": ""},
+    {"id": "P4-OD-1", "status": "open", "rule": "", "quote": ""},
+    {"id": "P4-OD-2", "status": "open", "rule": "", "quote": ""},
+    {"id": "P4-OD-3", "status": "open", "rule": "", "quote": ""},
+    {"id": "P4-OD-4", "status": "open", "rule": "", "quote": ""},
+    {"id": "P4-OD-5", "status": "open", "rule": "", "quote": ""},
+    {"id": "P4-OD-6", "status": "settled", "rule": "PREREG-E0 4", "quote": "the two executions give the same verdict and category for every submission of V1, V2, V3, V5 and V6"},
+    {"id": "P4-OD-7", "status": "open", "rule": "", "quote": ""},
+    {"id": "P4-OD-8", "status": "open", "rule": "", "quote": ""}
+  ],
+  "ranking": [
+    {"proposal": "P1", "rank": 1, "reason": "P1 implements the statistics component that PREREG-E0 2 lists and the procedure of METHOD 6.1 with the exact 5-point threshold. Its acceptance examples have known answers, including exact percentile values, a check of the generator draws against an independent call, and labels at and just below the threshold, so V9 (a) can be tested from the specification alone. The remaining risks are the run time of V9 (b)/(c) and the 135-line estimate for eight functions; both are disclosed but not removed."},
+    {"proposal": "P4", "rank": 2, "reason": "After revision P4 follows V4 exactly, has one function of about 75 lines and fully specified examples, and has no remaining rule conflict. Its use is narrower: it serves the V4 check of T1.9 more than the runner of T1.8, and a simple equality check of two stored verdict tables gives much of its value."}
+  ],
+  "vetoes": [],
+  "falsifier": "P1 was the wrong first choice if any of these happens. (1) A tester and a hidden-test writer working from the specification alone disagree on an exact interval value or label, which shows that the draw order or percentile formula is not specified well enough. (2) The module cannot be built within 150 lines under the RUN-4 import limits. (3) V9 (b) or (c) fails with the built module: coverage outside 92.5-97.5 %, a rule rate above 4 % at a true difference of 0, or outside 74-86 % at 10 points. (4) The fixed randrange algorithm makes V9 (b)/(c) too slow to run in two executions on Linux and Windows, and the maintainer rejects it under P1-OD-6. Any of these would leave the small, fully specified P4 as the better build for this cycle."
+}
