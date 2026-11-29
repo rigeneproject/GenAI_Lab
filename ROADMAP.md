@@ -1,0 +1,81 @@
+# Roadmap
+
+The order of the work, the gates between phases, and what the maintainer provides at each
+gate. Questions, arms and criteria of the experiments are in
+[`CHARTER.md`](CHARTER.md) §5.4 and are not repeated here. There are no dates: the pace is
+set by gates, one experiment at a time (R28). Tasks are detailed in [`TASKS.md`](TASKS.md)
+for the open phase and the next one only.
+
+## Overview
+
+```mermaid
+flowchart TD
+    P0[Phase 0 · Foundation] --> G0{G0 · charter adopted}
+    G0 --> G1{G1 · PREREG-E0 approved}
+    G1 --> P1[Phase 1 · E0 harness soundness]
+    P1 --> G2{G2 · E0 passed}
+    G2 --> P2[Phase 2 · E1 baselines · first spend]
+    P2 --> G3{G3 · baselines informative}
+    G3 --> P3[Phase 3 · E2 superadditivity]
+    P3 --> G4{G4 · protocol admitted?}
+    G4 -- yes --> P4[Phase 4 · E3 element effects]
+    G4 -- no, after one redesign --> N[Negative result published · product: harness and baselines]
+    P4 --> P5[Phase 5 · E4 scope]
+    P5 --> P6[Phase 6 · E5 adaptation]
+    P6 --> P7[Phase 7 · E6 member-proposed changes]
+    P7 --> P8[Phase 8 · E7 replication]
+    G4 -- yes --> APP[Application track · client projects]
+```
+
+## Phases
+
+| Phase | Goal | Delivers | The maintainer provides | Exit | Cost |
+|---|---|---|---|---|---|
+| 0 Foundation | rules, documents and checks in place | charter, documentation, roadmap, task register, structural tests, `PREREG-E0` proposed | adoption of the charter with the values of its §10; approval of `PREREG-E0` | G0, G1 | none |
+| 1 E0 | a harness proven sound | sandbox, verifier, budget meter, statistics, `REPORT-E0` | WSL2; a reviewer session | G2: every acceptance check passes | none |
+| 2 E1 | baselines measured; suite, members and budget fixed | member adapters, baselines A, B and C, `PREREG-E1`, `REPORT-E1` | choice of members and suite; keys or local models; cap in currency | G3: baselines reproducible, neither at floor nor at ceiling | first spend |
+| 3 E2 | an answer on superadditivity | record store, protocol D, `REPORT-E2` | approval and cap; the admission decision | G4 | full |
+| 4 E3 | the elements that matter | null versions, `REPORT-E3` | approval and cap; a decision per element | ledger decisions | full, the largest |
+| 5 E4 | the scope statement | adapter to a sequential suite, `REPORT-E4` | approval and cap | scope statement in the README | full |
+| 6 E5 | an answer on adaptation | routing with its update rule, `REPORT-E5` | approval and cap | ledger decision | full |
+| 7 E6 | an answer on member-proposed changes | proposal cycle, `REPORT-E6` | approval and cap; every merge | ledger decision | low, then full per proposal |
+| 8 E7 | replication | replication package, `REPORT-E7` | an independent rerun | "replicated" or "not replicated" | full |
+| Application | the laboratory used on a real problem | a client project with its own verifier | the choice of the project | per project | per project |
+
+Phases 4 to 8 and the application track open only if E2 admits a protocol
+(charter §5.6). Cost classes are explained in
+[`docs/science/04-experiment-plan.md`](docs/science/04-experiment-plan.md).
+
+## Decisions the maintainer makes
+
+| When | Decision | Where it is recorded |
+|---|---|---|
+| G0 | the seven values of charter §10; merge of the foundation branch | ledger |
+| G1 | `PREREG-E0` with its seven open points | `prereg/LOCK`, ledger |
+| Any time | a remote repository with the CI workflow installed from its template, so that R22 runs through pull requests | ledger |
+| Before phase 2 | members: which providers and models, remote or local | `PREREG-E1` |
+| Before phase 2 | the admission suite | `PREREG-E1` |
+| Before every paid run | the cap in currency | the prereg of that experiment |
+| After every experiment | admit, reject or close the line | ledger |
+| After E2 | whether to open a client project, and which | ledger |
+
+## Risks to the roadmap
+
+1. **Too few tasks after the latest cutoff.** Recent members leave a short window of
+   uncontaminated tasks (R14). Handled by the choice of members in `PREREG-E1`.
+2. **Baselines at ceiling.** Strong members on tasks that are too easy leave nothing to
+   measure. Handled by the difficulty split and, again, by the choice of members.
+3. **Cost of E3.** Six arms on the full sample. The prereg may test the elements in
+   sequence and stop at the cap.
+4. **Sandbox on WSL2.** If no mechanism passes the probes, phase 1 does not close and no
+   model is ever called. This is the intended behaviour.
+5. **One maintainer, two projects.** This project and `speace-core` share one maintainer
+   and one notebook. The roadmap assumes that their experiments alternate and do not run at
+   the same time.
+
+## Not on the roadmap
+
+Discipline lenses, a ranking committee, failure memory, a literature-grounded critic,
+modalities other than text and code, and any client project before E2. Each is a candidate
+that needs a proposal and a charter amendment
+([`docs/science/02-hypotheses.md`](docs/science/02-hypotheses.md), last section).
