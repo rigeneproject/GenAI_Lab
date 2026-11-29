@@ -1,0 +1,82 @@
+# genai-lab
+
+A preregistered, ablation-gated study of one question:
+
+> At equal budget, does a heterogeneous collective of language-model agents produce more
+> verified results than its best single member, and than the same members working without
+> interaction? If it does, can its coordination structure be adapted from verified outcomes
+> so that the advantage grows over time?
+
+The repository starts empty. A protocol element enters `core/` only after a preregistered
+experiment on an external benchmark shows that it improves verified results at equal
+budget. Every answer is acceptable, including "no".
+
+## Read first
+
+1. [`CHARTER.md`](CHARTER.md): purpose, binding rules R1–R28, scientific and engineering plan.
+2. [`LEDGER.md`](LEDGER.md): every experiment and decision, append-only.
+3. [`TASKS.md`](TASKS.md): the task register. [`ROADMAP.md`](ROADMAP.md): phases and gates.
+4. The open preregistration in `prereg/`, if any.
+
+If a requested task conflicts with a rule of the charter, stop and report the conflict.
+
+## Status
+
+- Charter 1.0-rc1 **proposed**, awaiting adoption by the maintainer (gate G0).
+- [`PREREG-E0`](prereg/PREREG-E0.md) **proposed**, awaiting approval (gate G1).
+- No element admitted. No experiment run. No model called. Nothing spent.
+- No harness, runtime or protocol code yet (R1): the packages are empty.
+
+## Documentation
+
+| Document | Content |
+|---|---|
+| [Founding note](docs/founding-note.md) | the note that opened the project, verbatim |
+| [Rationale and evidence](docs/science/01-rationale-and-evidence.md) | what existing systems show, what goes wrong, design principles |
+| [Hypotheses](docs/science/02-hypotheses.md) | H1–H5, what falsifies each, candidate elements |
+| [Method](docs/science/03-method.md) | budget accounting, arms, splits, statistics, cost model, threats to validity |
+| [Experiment plan](docs/science/04-experiment-plan.md) | design notes for E0–E7 |
+| [References](docs/science/references.md) | sources and what each is used for |
+| [Architecture](docs/engineering/01-architecture.md) | components, trust boundaries, interfaces, build order |
+| [Record store](docs/engineering/02-record-store.md) | the shared record: schema, states, views, event log |
+| [Cycle protocol](docs/engineering/03-cycle-protocol.md) | the minimal protocol: seats, phases, selection, null versions |
+| [Security and budget](docs/engineering/04-security-and-budget.md) | threat model, sandbox requirements, keys, spending controls |
+| [Coding standards](docs/engineering/05-coding-standards.md) | when and how code is written, tested and committed |
+| [Decision records](docs/engineering/decisions/README.md) | design decisions with their reasons |
+
+## Layout
+
+| Path | Content |
+|---|---|
+| `lab/` | shared runtime: member interface and adapters, budget meter, record store |
+| `evals/` | verifier harness, sandbox runner, task loaders, statistics, baselines |
+| `core/` | admitted protocol elements only (empty at start) |
+| `candidates/` | one directory per element under test |
+| `prereg/` | preregistrations, hash-locked on approval |
+| `reports/` | experiment reports and review notes |
+| `artifacts/` | result JSON and transcripts with the metadata of R23 |
+| `tests/` | unit, regression and structural tests |
+
+## Development
+
+Python 3.12 and [uv](https://docs.astral.sh/uv/).
+
+```
+uv sync --locked
+uv run ruff check .
+uv run black --check .
+uv run mypy --platform linux
+uv run mypy --platform win32
+uv run pytest
+```
+
+These are the checks of rule R22. The CI workflow that runs them on Ubuntu and Windows is
+kept as a template in [`docs/engineering/ci/`](docs/engineering/ci/github-workflow.yml);
+the maintainer installs it as `.github/workflows/ci.yml` when the remote repository is
+created.
+
+Anything that runs the sandbox runs on Linux (WSL2 on the maintainer's notebook). On
+Windows the harness runs with a stub sandbox and a stub member.
+
+On Windows, keep the repository at a short path. Under a long parent directory the files
+of this repository exceed the 260-character limit of many Windows tools.

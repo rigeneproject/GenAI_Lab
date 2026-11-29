@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Secrets never enter the repository (CHARTER.md R24)
+.env
+.env.*
+*.key
+*.pem
+
+# Model weights and caches are never committed (R23 stores identifiers, not weights)
+models/
+*.gguf
+*.safetensors
+*.bin
+
+# Run-time control files
+STOP
+
+# Editors and OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

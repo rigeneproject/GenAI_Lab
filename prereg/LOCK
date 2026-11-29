@@ -1,0 +1,3 @@
+# Hash lock of approved preregistrations (CHARTER.md R5).
+# One line per approved file: <sha256>  <file name>
+# A line is written when the maintainer approves the prereg and is never edited afterwards.

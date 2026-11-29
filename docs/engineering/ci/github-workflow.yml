@@ -1,0 +1,38 @@
+# Continuous integration for genai-lab (CHARTER.md R22, section 7.2).
+#
+# This file is a template. The maintainer installs it as .github/workflows/ci.yml when the
+# remote repository is created (docs/engineering/decisions/ADR-0005-git-workflow.md).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install (locked)
+        run: uv sync --locked
+      - name: ruff
+        run: uv run ruff check .
+      - name: black
+        run: uv run black --check .
+      - name: mypy (linux)
+        run: uv run mypy --platform linux
+      - name: mypy (windows)
+        run: uv run mypy --platform win32
+      - name: pytest
+        run: uv run pytest
