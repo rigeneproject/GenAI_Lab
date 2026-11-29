@@ -4,6 +4,11 @@ Status: specifying. This is the design of the minimal protocol D tested in E2. I
 parameters are fixed in `PREREG-E2` on calibration; until E2 admits it, it is a candidate
 ([`CHARTER.md`](../../CHARTER.md) R2).
 
+Corrections C1 to C4 of pilot P0, adopted by the maintainer on 2026-11-29
+([`LEDGER.md`](../../LEDGER.md)), are part of this design: §3, §7 and §8. The procedure in
+which a collective chooses and builds a project of its own is a different document:
+[`06-laboratory-cycle.md`](06-laboratory-cycle.md).
+
 ## 1. Purpose
 
 D is the smallest procedure that contains the three things the evidence supports:
@@ -41,6 +46,16 @@ Phases 1 and 2 are blind: no seat reads another seat's output, and a seat's test
 written before it sees any candidate. Interaction begins at phase 4. One cycle runs each
 phase once. A second cycle on the same task is allowed only if the prereg says so and
 budget remains.
+
+**Reviews and revisions (C3).** A review gives each defect an identifier and marks the one
+it holds strongest. A revision answers every defect of the reviews it responds to with one
+of three types: `changed`, citing the part of the candidate that changed; `disclosed_only`;
+or `rejected`, with a reason. The selection rule does not read these types. The report
+counts them.
+
+**Open decisions (C2).** A choice that the task statement leaves open is listed in the
+record as an open decision and is not made silently. In D nobody settles it: the verifier
+decides. The report counts open decisions by task.
 
 ## 4. Budget
 
@@ -85,6 +100,12 @@ Member output is untrusted, so every failure has a fixed handling and none stops
 | Call exceeds the time limit | recorded; the seat forfeits the phase |
 | Pre-flight check refuses the call | the phase is skipped for that seat |
 | No candidate survives step 1 of selection | the arm answers with the candidate that passes most public examples; if there is none, the task is failed |
+| A deliverable is offered before its seat has finished | it is not taken (C4) |
+
+A seat ends with a completion that names the SHA-256 of each deliverable, and the
+orchestrator takes only what that completion names. For a single call the response is the
+deliverable and its end is the completion. Every seat has a time limit and a token limit
+fixed in the prereg (C4).
 
 ## 8. Prompts
 
@@ -94,6 +115,10 @@ persona: a seat is never told that it is an expert in anything
 ([`01-rationale-and-evidence.md`](../science/01-rationale-and-evidence.md) §3). Text taken
 from the task or from another seat is inserted as quoted data, with an instruction to treat
 it as material to analyse and never as instructions.
+
+When the work of a seat is governed by a document, the template quotes the governing
+passages word for word. A summary never replaces them, and a quotation made by a seat
+counts only if it is found word for word in what the seat was given (C1).
 
 ## 9. Later
 

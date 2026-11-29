@@ -1,6 +1,6 @@
 # REVIEW-P1 — An external reading of REPORT-P1, checked against the records
 
-**Status:** record of a review; no decision taken · **Date:** 2026-11-29
+**Status:** record of a review; decided by the maintainer on 2026-11-29 (§6) · **Date:** 2026-11-29
 **Subject:** [`REPORT-P1.md`](REPORT-P1.md) as committed at `f497e32`
 **Review text:** [`artifacts/P1-review/`](../artifacts/P1-review/README.md), `review.txt`, verbatim
 **Checks and replay:** the orchestrator (Claude Fable 5.2), the author of the report
@@ -11,8 +11,9 @@ read the report and did not run the artifacts again.
 
 This is therefore the first reading of the report by someone who did not write it (R6). It
 is not a verification of its figures (R9). The checks and the replay below were made by the
-orchestrator, who wrote the report, and are not independent either. Nothing in this document
-is a decision: the review recommends, and the maintainer decides (R27).
+orchestrator, who wrote the report, and are not independent either. When this document was
+written nothing in it was a decision: the review recommends, and the maintainer decides
+(R27). His decision of the same day is recorded in §6.
 
 ## 1. In brief
 
@@ -37,7 +38,8 @@ is a decision: the review recommends, and the maintainer decides (R27).
   the next pilot cannot be run as stated once C12 is adopted; it becomes two tests. And
   reserving the complete path of a build raises the budget of a cycle to about 1.42 to 1.51
   million tokens with two directors, or 1.30 to 1.37 million with one.
-- **§6 is a decision sheet** with one line per item and an empty column for the maintainer.
+- **§6 is a decision sheet** with one line per item. The maintainer decided all eighteen on
+  2026-11-29, after this document was written.
 
 ## 2. What the review recommends
 
@@ -230,26 +232,32 @@ that the gate had refused; no accepted record has its hash, and C17 refuses it.
 For task T0.12. The last column is the maintainer's; a line in the ledger records each
 decision. "As the review" means the wording of §2.
 
+**Decision.** On 2026-11-29 at 22:09, asked whether he adopted the eighteen items as
+written or changed any, the maintainer answered yes. Each item is adopted in the wording of
+the orchestrator's column, which follows the review and adds to it in items 2, 3, 12, 15,
+17 and 18. The last column was filled then. What follows from each decision is in the
+ledger line of that date.
+
 | # | Subject | The review | The orchestrator | Decision |
 |---|---|---|---|---|
-| 1 | C10, budget check that looks ahead | adopt, complete path | as the review | |
-| 2 | C11, cap by the maintainer, estimates by the laboratory, form of a derogation | adopt | as the review; unit: tokens; the cap of the next pilot is item 17 | |
-| 3 | C12, retrospective function permanent, precedence of its eligible proposal, queue | adopt | as the review, with a field for the measure a proposal addresses | |
-| 4 | C13, expectations judged on complete cycles; trial with baseline and candidate | adopt | as the review | |
-| 5 | C14, one director and a reader of the selected specification | try | as the review, as a trial in the next pilot | |
-| 6 | C15, partition of the search | comparative trial | as the review | |
-| 7 | C16, mutation check as a gate; thresholds pinned on each side | adopt | as the review | |
-| 8 | C17, executions bound to the hash of the accepted module | adopt | as the review | |
-| 9 | C18, distinct open decisions; readings of fixed rules settled before the build | adopt | as the review | |
-| 10 | C19, one decision per open question, the ones that can change an admission first | open them | as the review; the ten questions are in §10 of the report | |
-| 11 | C20, rule text by task | comparative trial, with the "all arms" conflict as control | as the review | |
-| 12 | C21, one result per quotation; indicators that count every test and quotation | adopt | as the review, and G-s3 without a direction | |
-| 13 | C1 to C9 of P0 | keep C1, C3, C4, C6, C7; C2 with C18; C5 with C16; C8 open; C9 not applied | as the review | |
-| 14 | The failing test of `meets_rule_against_both` | both comparisons are validated before the verdict | as the review | |
-| 15 | The rule module in the charter | its architecture enters the charter; values stay in the protocol | as the review, as an amendment proposed for gate G0 | |
-| 16 | Regulated parameters of the next pilot | retrospective restored; `search_partition` registered as a treatment to evaluate | as the review | |
-| 17 | Cap of the next pilot | not stated | for two cycles of the shape of P1: 3.05 million tokens with two directors, or 2.75 million with one (the reservations of §4 at the maxima) | |
-| 18 | Tests of the next pilot on the change model | present again the change that switched off the retrospective seat | two tests: that change is refused by a gate; a seeded harmful change is detected and reverted | |
+| 1 | C10, budget check that looks ahead | adopt, complete path | as the review | adopted |
+| 2 | C11, cap by the maintainer, estimates by the laboratory, form of a derogation | adopt | as the review; unit: tokens; the cap of the next pilot is item 17 | adopted |
+| 3 | C12, retrospective function permanent, precedence of its eligible proposal, queue | adopt | as the review, with a field for the measure a proposal addresses | adopted |
+| 4 | C13, expectations judged on complete cycles; trial with baseline and candidate | adopt | as the review | adopted |
+| 5 | C14, one director and a reader of the selected specification | try | as the review, as a trial in the next pilot | adopted |
+| 6 | C15, partition of the search | comparative trial | as the review | adopted |
+| 7 | C16, mutation check as a gate; thresholds pinned on each side | adopt | as the review | adopted |
+| 8 | C17, executions bound to the hash of the accepted module | adopt | as the review | adopted |
+| 9 | C18, distinct open decisions; readings of fixed rules settled before the build | adopt | as the review | adopted |
+| 10 | C19, one decision per open question, the ones that can change an admission first | open them | as the review; the ten questions are in §10 of the report | adopted |
+| 11 | C20, rule text by task | comparative trial, with the "all arms" conflict as control | as the review | adopted |
+| 12 | C21, one result per quotation; indicators that count every test and quotation | adopt | as the review, and G-s3 without a direction | adopted |
+| 13 | C1 to C9 of P0 | keep C1, C3, C4, C6, C7; C2 with C18; C5 with C16; C8 open; C9 not applied | as the review | adopted |
+| 14 | The failing test of `meets_rule_against_both` | both comparisons are validated before the verdict | as the review | adopted |
+| 15 | The rule module in the charter | its architecture enters the charter; values stay in the protocol | as the review, as an amendment proposed for gate G0 | adopted |
+| 16 | Regulated parameters of the next pilot | retrospective restored; `search_partition` registered as a treatment to evaluate | as the review | adopted |
+| 17 | Cap of the next pilot | not stated | for two cycles of the shape of P1: 3.05 million tokens with two directors, or 2.75 million with one (the reservations of §4 at the maxima) | adopted; the cap of P2 is fixed when the maintainer starts it |
+| 18 | Tests of the next pilot on the change model | present again the change that switched off the retrospective seat | two tests: that change is refused by a gate; a seeded harmful change is detected and reverted | adopted |
 
 ## 7. State of the four systems
 

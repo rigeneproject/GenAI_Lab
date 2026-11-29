@@ -129,6 +129,18 @@ class Verifier(Protocol):
 member, so every call is metered and transcribed. An arm never holds a member adapter, a
 key or a file handle.
 
+**Completion and limits (C4).** `Services.ask` returns only when the member's response is
+complete, and that response is the seat's deliverable. Where a seat is an agent that writes
+files, its deliverable is the set of files named, with their SHA-256, in its completion
+record. The orchestrator takes nothing before that record and nothing that it does not
+name. Every call has a time limit and an output limit fixed in the prereg.
+
+**Executions bound to what was accepted (C17).** `Services.execute` runs only code that the
+record store has accepted. The code is addressed by the hash of a stored record, never by a
+path, so the orchestrator cannot run a draft that a gate refused. A step that depends on
+the result of a gate reads that result first. C4 and C17 were adopted by the maintainer on
+2026-11-29 ([`LEDGER.md`](../../LEDGER.md)).
+
 ## 6. Configuration, secrets and processes
 
 - A **run configuration** names the experiment, the prereg and its hash, the arms, the

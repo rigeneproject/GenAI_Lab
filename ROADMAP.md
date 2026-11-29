@@ -58,14 +58,23 @@ no gate. Its report proposes twelve more corrections and lists the questions tha
 builds found open in the charter, the method and `PREREG-E0`:
 [`reports/REPORT-P1.md`](reports/REPORT-P1.md).
 
+On 2026-11-29 the maintainer decided on the corrections of both pilots
+([`reports/REVIEW-P1.md`](reports/REVIEW-P1.md) §6; ledger). The documents carry them, the
+procedure of the pilots is now a document of its own
+([`docs/engineering/06-laboratory-cycle.md`](docs/engineering/06-laboratory-cycle.md)), and
+a third pilot is planned and not started:
+[`reports/PILOT-P2-PLAN.md`](reports/PILOT-P2-PLAN.md).
+
 ## Decisions the maintainer makes
 
 | When | Decision | Where it is recorded |
 |---|---|---|
 | G0 | the seven values of charter §10; merge of the foundation branch | ledger |
 | G1 | `PREREG-E0` with its seven open points | `prereg/LOCK`, ledger |
-| After pilot P0 | accept, change or reject each correction C1–C9 of `REPORT-P0` | ledger |
-| After pilot P1 | accept, change or reject each correction C10–C21 of `REPORT-P1`; answer the questions of its §10; say whether the rule module enters the charter; fix the cap of a next pilot (decision sheet: [`reports/REVIEW-P1.md`](reports/REVIEW-P1.md) §6) | ledger; charter and `PREREG-E0` where a question is settled |
+| After pilot P0 | accept, change or reject each correction C1–C9 of `REPORT-P0` (decided on 2026-11-29) | ledger |
+| After pilot P1 | accept, change or reject each correction C10–C21 of `REPORT-P1` and say whether the rule module enters the charter (decided on 2026-11-29: decision sheet of [`reports/REVIEW-P1.md`](reports/REVIEW-P1.md) §6) | ledger |
+| Before pilot P2 | start it and fix its cap ([`reports/PILOT-P2-PLAN.md`](reports/PILOT-P2-PLAN.md) §7, §15) | ledger |
+| Before T1.5 and T1.6 close | answer questions Q1 to Q10 ([`docs/science/05-open-questions.md`](docs/science/05-open-questions.md)) | that file, ledger, and the text concerned |
 | Any time | a remote repository with the CI workflow installed from its template, so that R22 runs through pull requests | ledger |
 | Before phase 2 | members: which providers and models, remote or local | `PREREG-E1` |
 | Before phase 2 | the admission suite | `PREREG-E1` |

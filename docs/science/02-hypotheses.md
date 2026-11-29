@@ -99,3 +99,22 @@ Each needs a proposal (CHARTER.md Appendix A) and an experiment added by amendme
   fewer repeated defects across cycles.
 - **Literature-grounded critic:** a critic that must cite a retrieved source for each
   objection. Relevant only once a client project works on research questions.
+
+Four more come from pilot P1 and the maintainer's decision of 2026-11-29. They are tried
+in pilots first, which admit nothing; each still needs its proposal and its experiment.
+
+- **Regulated parameters with change rules** (charter §11): the parameters of a procedure
+  change between cycles by rule, from recorded outcomes. Hypothesis: more accepted builds
+  per token than the same procedure with fixed parameters. Null version: the same number of
+  changes, drawn at random inside the bounds.
+- **Rule reader:** one director selects, and a second seat reads only the selected
+  specification against the fixed rules. Hypothesis: it raises founded findings, each with
+  a verified quotation, that change a specification, stop a wrong build or settle an open
+  decision, where a second director added none in three cycles. First trial: pilot P2.
+- **Partition of the search:** each generator searches one part of the planned work.
+  Hypothesis: more distinct subjects among the proposals, with no fewer accepted builds. On
+  trial since the last change step of pilot P1.
+- **Rule text by task:** a deliberating seat receives every binding rule, and only the
+  governing sections of the tasks in scope. Hypothesis: a lower cost per seat with no rule
+  conflict missed. Control: the conflict between "two arms" and "all arms" that both
+  directors found in pilot P1 must still be found.

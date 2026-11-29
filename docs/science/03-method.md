@@ -117,7 +117,8 @@ A zero-width interval, results at floor or at ceiling, and harm are defined in t
 | Threat | Kind | Mitigation |
 |---|---|---|
 | Tasks seen in training | internal | date-tagged tasks after every cutoff (R14) |
-| Weak hidden tests accept wrong answers | construct | mutation score of the suite reported; families with weak tests excluded in the prereg |
+| Weak hidden tests accept wrong answers | construct | mutation check with mutants fixed before the hidden tests are seen; a mutant counts as rejected only if a test that passes on the reference fails on it; every threshold of a decision rule has a test case on each side; families with weak tests excluded in the prereg (C5, C16) |
+| The task does not tell the arms apart | construct | when every arm passes everything, the outcome reads "not distinguished by this task" (C5) |
 | Tuning on the held-out split | internal | hash-locked prereg, single run (R5), deviations labelled post-hoc (R8) |
 | Unequal budgets hidden in retries or caching | internal | accounting of §2; pre-flight check (R24); review item |
 | A provider changes a model during the experiment | internal | identifier checked on every call (R16) |
@@ -159,7 +160,9 @@ Every report (`reports/REPORT-E<n>.md`) contains: the prereg hash; one table wit
 arm, each difference with its interval, and the decision by the rule; spend per arm in
 currency and tokens; per-family results; the deviations section, even if empty; and the
 list of every run, including failed and interrupted ones. Negative and null results are
-reported in the same form as positive ones (R7).
+reported in the same form as positive ones (R7). Verification is reported as what the tests
+can tell apart, not as a count of passed tests: the mutants each test file rejects, those
+that survive, and why (C5, C16).
 
 **State of the four systems.** By the maintainer's instruction of 2026-11-29
 ([founding note](../founding-note.md), additions), the report of every development, pilots
@@ -172,4 +175,6 @@ before the run, and the values are computed from the records. A reading that dif
 the computed word is given beside it and marked as a reading. The first use is
 [`PILOT-P1-PLAN.md`](../../reports/PILOT-P1-PLAN.md) §14 and
 [`REPORT-P1.md`](../../reports/REPORT-P1.md) §6. Such an evaluation describes two points in
-time. It is not evidence for a hypothesis and admits nothing (R2, R18).
+time. It is not evidence for a hypothesis and admits nothing (R2, R18). An indicator on
+quotations counts every kind of quotation, and an indicator on builds counts a module only
+when no test is left failing and unsettled (C21).
