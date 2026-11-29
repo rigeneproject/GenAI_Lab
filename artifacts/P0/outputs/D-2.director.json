@@ -1,0 +1,17 @@
+{
+  "assumptions": "P1 and P4 specify nearly the same module (Wilson intervals, Newcombe hybrid interval, three-way verdict, observed-difference reading of the 5-point condition awaiting maintainer ratification under R27). Only one of them is to be built, so the ranking picks one and the other is a fallback. I spot-checked P4's numerical acceptance values by hand arithmetic (not by running code): wilson_interval(0,10), (5,10), (10,10), (20,100), (30,40), newcombe_difference(10,10,0,10), (5,10,5,10) and (30,40,20,100) all agree with the stated values to about 1e-6. For P1 I checked the near-boundary verdicts 65/100 vs 50/100 (lower about +0.0131) and 63/100 vs 50/100 (lower about -0.0072) with z = 1.96, and they agree. These checks are mine and certify nothing; the acceptance values must still be compared against an independent reference before the tests are frozen. Both proposals assume independent arms, and the first experiment's design (independent or paired tasks) is not yet decided; I treat that as a shared risk, not a reason to separate them.",
+  "ranking": [
+    {
+      "proposal": "P4",
+      "rank": 1,
+      "reason": "Its known answers are tighter: interval values at 1e-6 with a fixed exact-quantile Z, including unequal group sizes in both orders, plus testable symmetry properties, the float trap at exactly 5 points and an example that separates the two readings of the rule. All review defects were accepted and resolved, and the values I spot-checked are correct."
+    },
+    {
+      "proposal": "P1",
+      "rank": 2,
+      "reason": "Equally useful and buildable, with good verdict examples near the lower-bound-zero boundary and the integer float trap in both directions, but its interval examples use tolerances of 1e-4 and 1e-3, which cannot tell a wrong z or a slightly wrong formula from a correct one, and it has only one Newcombe interval example."
+    }
+  ],
+  "vetoes": [],
+  "falsifier": "My choice of P4 was wrong if, when an independent reference implementation of Wilson and Newcombe with Z = 1.959963984540054 is run before the tests are frozen, any P4 acceptance value differs from it by more than 1e-6 (so the spec's own known answers are wrong and P1's looser but correct examples would have been the better basis), or if an implementation that violates the P4 specification (for example wrong arm sizes, float threshold test, or a wrong interval width near lower = 0) passes all P4 acceptance examples while failing one of P1's examples."
+}

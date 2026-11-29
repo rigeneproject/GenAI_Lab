@@ -1,0 +1,98 @@
+{
+  "assumptions": "The charter rules R9, R17, R18 and the statistical rule are taken as quoted in the instruction. 'Record' means a Python dict with string fields 'claim', 'evidence', 'falsifier'. Both modules are checks of form and wording only; neither decides whether anything is true (R9 stays with the external deterministic verifier). Floats are compared with tolerance 1e-3 in acceptance tests unless stated. The word lists are a fixed, reviewable constant in the module; the maintainer may change them by editing the module.",
+  "proposals": [
+    {
+      "title": "Record linter for claim, evidence, falsifier",
+      "claim": "A pure function that checks one record exchanged between agents for form defects that let overclaiming, circular evidence and unfalsifiable statements pass: forbidden engineering-name words in the claim, a missing or vague falsifier, evidence that merely restates the claim. It lets the deterministic layer reject malformed records before any agent or reviewer relies on them.",
+      "serves": "Charter R17 and R18 (engineering names only, no claim of AGI, consciousness or emergence as a result), R26 (model output is untrusted input; deterministic code gates what enters the shared record), and the record format 'claim, evidence, falsifier' used in the pilot cycle.",
+      "specification": {
+        "module_name": "record_lint.py",
+        "functions": [
+          {
+            "signature": "def tokens(text: str) -> list[str]",
+            "behaviour": "Return the lower-case tokens of text: maximal runs of the characters a-z and 0-9 after lower-casing, in order of appearance, using Python str.lower(). Every other character (spaces, punctuation, hyphens, non-ASCII letters) is a separator. Empty or separator-only text gives []. Raises TypeError if text is not a str (bool, None, bytes, int are all invalid)."
+          },
+          {
+            "signature": "def lint_record(record: dict) -> list[str]",
+            "behaviour": "Check one record and return a sorted (ascending string order) list of unique issue codes; an empty list means no form defect was found, which does NOT mean the claim is true. Raises TypeError if record is not a dict, or if any of the keys 'claim', 'evidence', 'falsifier' is present with a value that is not a str. Extra keys are ignored. For each of the three keys: if the key is absent, or tokens(value) is [], the code 'MISSING_CLAIM', 'MISSING_EVIDENCE' or 'MISSING_FALSIFIER' is reported and no other check involving that field is run. Other checks: (1) 'OVERCLAIM' if tokens(claim) contains any of the whole tokens agi, consciousness, conscious, sentient, emergence, emergent, proves, proven, certainly (whole-token match only: 'again' and 'consciously' do not match; 'Emergent-behaviour' does, because the hyphen separates tokens); applied to the claim only. (2) 'EVIDENCE_EQUALS_CLAIM' if tokens(evidence) == tokens(claim) (both present). (3) 'FALSIFIER_TOO_SHORT' if the falsifier has fewer than 5 tokens. (4) 'FALSIFIER_NOT_OBSERVABLE' if the falsifier contains none of the tokens: if, when, unless, fails, fail, exceeds, below, above, fewer, more, less, differs, observed, observe, drops, rises. Checks (3) and (4) are independent, so a short falsifier without markers gets both codes."
+          }
+        ],
+        "acceptance_examples": [
+          {"call": "lint_record({'claim': 'The verifier rejects patch P7', 'evidence': 'Run 12 log shows 3 of 3 failing tests rejected', 'falsifier': 'If the verifier accepts any of the 3 failing patches the claim is false'})", "expected": "[]"},
+          {"call": "lint_record({'claim': 'This proves emergence in the collective', 'evidence': 'Run 4 scored 7 of 10 tasks', 'falsifier': 'If a single agent also scores 7 of 10 tasks the claim is false'})", "expected": "['OVERCLAIM']"},
+          {"call": "lint_record({'claim': 'The verifier is deterministic', 'evidence': 'the verifier is deterministic!', 'falsifier': 'If two runs on the same input give different verdicts the claim is false'})", "expected": "['EVIDENCE_EQUALS_CLAIM']"},
+          {"call": "lint_record({'claim': 'Budget meter stops runs', 'evidence': 'Log line 31 shows stop at cap', 'falsifier': 'It is wrong'})", "expected": "['FALSIFIER_NOT_OBSERVABLE', 'FALSIFIER_TOO_SHORT']"},
+          {"call": "lint_record({'claim': 'Budget meter stops runs', 'evidence': 'Log line 31 shows stop at cap'})", "expected": "['MISSING_FALSIFIER']"},
+          {"call": "lint_record({'claim': '   ', 'evidence': '', 'falsifier': 'If x then y fails to hold in run 2'})", "expected": "['MISSING_CLAIM', 'MISSING_EVIDENCE']"},
+          {"call": "lint_record({'claim': 'Agents agree again', 'evidence': 'Vote log 9 lists 3 votes', 'falsifier': 'If any vote differs in log 9 the claim is false'})", "expected": "[] (the token 'again' is not 'agi')"},
+          {"call": "lint_record({'claim': 'Emergent-behaviour seen', 'evidence': 'Log 2', 'falsifier': 'If log 2 is empty the claim is false'})", "expected": "['OVERCLAIM']"},
+          {"call": "lint_record('not a dict')", "expected": "TypeError"},
+          {"call": "lint_record({'claim': 5, 'evidence': 'a', 'falsifier': 'b'})", "expected": "TypeError"},
+          {"call": "tokens('Hello, World-42! Ünï')", "expected": "['hello', 'world', '42', 'n']"},
+          {"call": "tokens('')", "expected": "[]"},
+          {"call": "tokens(None)", "expected": "TypeError"}
+        ]
+      },
+      "estimated_lines": 55,
+      "risks": [
+        "Gaming: an agent can write a falsifier containing the word 'if' that still cannot be observed ('if the claim is wrong the claim is wrong'); the linter then passes it. The linter checks form, never meaning.",
+        "Evasion of the word list by synonyms ('self-aware', 'general intelligence', 'spontaneous order'); a clean result may be read as 'the claim is modest'.",
+        "False positives: legitimate negated use ('we make no claim of emergence') is flagged as OVERCLAIM, which could train agents to avoid honest hedging or push the maintainer to disable the check.",
+        "Evidence that is a paraphrase of the claim, not an exact token match, passes the circularity check.",
+        "English-only: records in another language pass every wording check; non-ASCII letters are treated as separators, so a word with an accent can be split into fragments.",
+        "Maintainers may treat an empty list as certification; the specification and docstring must say that it is not (R9)."
+      ],
+      "falsifier": "Take 20 or more records written by agents in the pilot and have the maintainer label each as acceptable or defective by hand before running the linter. If the linter misses more than half of the defects the maintainer found (unfalsifiable or circular records that pass), or flags more than a quarter of the records the maintainer judged acceptable, the project is not worth building in this form. It also fails if, over the same records, the maintainer finds the issue codes do not tell them what to fix."
+    },
+    {
+      "title": "Two-rate comparison verdict with the project statistical rule",
+      "claim": "A pure function that applies the project's rule 'X is better than Y when the 95 % interval of the difference excludes zero and the difference is at least 5 percentage points' to success counts of two independent groups, using a fixed closed-form interval, and returns one of three named verdicts. It removes the freedom to choose an interval, a threshold or a reading of 'at least' after the data are seen.",
+      "serves": "The statistical rule of the project and the planned first experiment (harness test: sandbox, verifier, budget meter, statistics), where collective and single-agent success rates are compared; also R9 (a deterministic procedure, not a model, decides).",
+      "specification": {
+        "module_name": "rate_verdict.py",
+        "functions": [
+          {
+            "signature": "def wilson_interval(successes: int, n: int) -> tuple[float, float]",
+            "behaviour": "Wilson score interval for a proportion with z = 1.96. With p = successes / n and z2 = z*z: centre = (p + z2/(2n)) / (1 + z2/n); half = z * sqrt(p(1-p)/n + z2/(4 n n)) / (1 + z2/n); return (max(0.0, centre-half), min(1.0, centre+half)). When successes == 0 the lower bound is exactly 0.0; when successes == n the upper bound is exactly 1.0. Raises TypeError if either argument is not an int or is a bool; raises ValueError if n < 1, successes < 0 or successes > n."
+          },
+          {
+            "signature": "def newcombe_interval(sx: int, nx: int, sy: int, ny: int) -> tuple[float, float]",
+            "behaviour": "Newcombe hybrid-score 95 % interval for the difference px - py of two independent proportions (px = sx/nx, py = sy/ny). Let (l1, u1) = wilson_interval(sx, nx) and (l2, u2) = wilson_interval(sy, ny); d = px - py; lower = d - sqrt((px - l1)^2 + (u2 - py)^2); upper = d + sqrt((u1 - px)^2 + (py - l2)^2). Return (lower, upper). Argument validation is that of wilson_interval for each pair; the errors propagate unchanged."
+          },
+          {
+            "signature": "def compare_rates(sx: int, nx: int, sy: int, ny: int) -> str",
+            "behaviour": "Return exactly one of the strings 'X_better', 'Y_better', 'not_established'. Let (lo, hi) = newcombe_interval(sx, nx, sy, ny). The size test uses integers only, never floats: define D = (sx*ny - sy*nx)*20 and P = nx*ny; the difference is at least 5 percentage points in favour of X when D >= P, and in favour of Y when -D >= P. Return 'X_better' if lo > 0 and D >= P; 'Y_better' if hi < 0 and -D >= P; otherwise 'not_established'. 'not_established' means the data do not support a claim of better; it must never be read as 'equal' or 'no difference'. Argument errors as in wilson_interval (TypeError for non-int or bool, ValueError for n < 1 or successes out of range)."
+          }
+        ],
+        "acceptance_examples": [
+          {"call": "compare_rates(90, 100, 50, 100)", "expected": "'X_better'"},
+          {"call": "compare_rates(50, 100, 90, 100)", "expected": "'Y_better'"},
+          {"call": "compare_rates(52, 100, 50, 100)", "expected": "'not_established'"},
+          {"call": "compare_rates(55, 100, 50, 100)", "expected": "'not_established' (difference is exactly 5 points but the interval includes zero)"},
+          {"call": "compare_rates(5500, 10000, 5000, 10000)", "expected": "'X_better' (difference exactly 0.05 counts; interval excludes zero)"},
+          {"call": "compare_rates(5499, 10000, 5000, 10000)", "expected": "'not_established' (difference 0.0499 is below 5 points)"},
+          {"call": "compare_rates(10, 10, 0, 10)", "expected": "'X_better'"},
+          {"call": "compare_rates(0, 5, 0, 5)", "expected": "'not_established'"},
+          {"call": "wilson_interval(5, 10)", "expected": "approximately (0.2366, 0.7634), tolerance 1e-3"},
+          {"call": "wilson_interval(0, 10)", "expected": "(0.0, approximately 0.2775)"},
+          {"call": "wilson_interval(10, 10)", "expected": "(approximately 0.7225, 1.0)"},
+          {"call": "newcombe_interval(10, 10, 0, 10)", "expected": "lower approximately 0.607, upper approximately 1.0 (upper = 1 + sqrt(0 + 0) where u1 = 1 and l2 = 0, so exactly 1.0), tolerance 1e-3"},
+          {"call": "compare_rates(5, 0, 3, 10)", "expected": "ValueError"},
+          {"call": "compare_rates(11, 10, 3, 10)", "expected": "ValueError"},
+          {"call": "compare_rates(-1, 10, 3, 10)", "expected": "ValueError"},
+          {"call": "compare_rates(3.0, 10, 3, 10)", "expected": "TypeError"},
+          {"call": "compare_rates(True, 10, 3, 10)", "expected": "TypeError"}
+        ]
+      },
+      "estimated_lines": 60,
+      "risks": [
+        "The interval assumes two independent groups of independent trials. If the same tasks are given to both arms, or tasks are correlated, the interval is wrong and the verdict can be too confident while all tests pass. The specification limits it to independent samples and says so.",
+        "The Newcombe interval is an approximation; at very small n it may be slightly too narrow or wide. A different but reasonable reading of 'the 95 % interval' (bootstrap, exact) can give another verdict near the boundary.",
+        "Reading 'not_established' as 'equal' (absence of evidence taken as evidence of absence), or 'X_better' as a general result when the experiment was a pilot with few trials.",
+        "Optional stopping and many comparisons: calling the function repeatedly on growing data, or on many metrics, and reporting the first 'X_better' inflates false positives. The function cannot see this.",
+        "Success must be defined before data are seen; the function accepts any counts, including those of a verifier that is itself wrong."
+      ],
+      "falsifier": "Run the function against a reference implementation of the Newcombe method (for example in a statistics package) on a grid of at least 200 count pairs including n between 5 and 10000. If the intervals differ from the reference by more than 1e-6, or any verdict differs from the verdict the maintainer derives by hand from the rule, the implementation fails. The project is not worth building if the first experiment's design compares the same tasks across arms (paired data), so that this independent-samples rule does not apply to it."
+    }
+  ]
+}

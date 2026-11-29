@@ -1,0 +1,90 @@
+{
+  "body": {
+    "reason": "The record format is not fixed by the charter, so every field rule (id, evidence type, length limit, extra keys, term list) would be a decision that belongs to the maintainer (R27), and the first planned experiment (the harness) does not exchange records, so building it now breaks R20. Its measurable quantity is form only (S1), and the reviewers show both false rejections (negated claims, records in the charter's own form) and false acceptances (vacuous falsifiers) that its tests cannot reveal (S5). It should be re-proposed only after the maintainer fixes the record format and a protocol that uses it exists.",
+    "responses": [
+      {
+        "decision": "accepted",
+        "defect": "P3-A-1",
+        "note": "The module checks form only and any non-empty falsifier passes, so calling it a gate against rule-breaking output overstates what it measures."
+      },
+      {
+        "decision": "accepted",
+        "defect": "P3-A-2",
+        "note": "R17/R18 forbid claiming AGI or emergence, not stating their absence, so a bare whole-word match rejects honest negative claims."
+      },
+      {
+        "decision": "accepted",
+        "defect": "P3-A-3",
+        "note": "'Emergency' does not contain 'emergence', so the example cannot tell whole-word matching from substring matching."
+      },
+      {
+        "decision": "accepted",
+        "defect": "P3-A-4",
+        "note": "The specification does not say whether empty and too_long are exclusive on one field, so two answers are compatible with it."
+      },
+      {
+        "decision": "accepted",
+        "defect": "P3-A-5",
+        "note": "Without Unicode normalisation, equal-looking records serialise to different strings, so the output is not canonical for text."
+      },
+      {
+        "decision": "accepted",
+        "defect": "P3-A-6",
+        "note": "Rendering str keys raw and other keys through repr lets the keys '1' and 1 collapse into one code after de-duplication."
+      },
+      {
+        "decision": "accepted",
+        "defect": "P3-A-7",
+        "note": "The id field, evidence as a list and the strict extra-key rule are my inventions, not charter decisions, and the harness experiment does not use records."
+      },
+      {
+        "decision": "accepted",
+        "defect": "P3-B-1",
+        "note": "A record of exactly claim, evidence and falsifier, the form the charter describes, is rejected by the specification."
+      },
+      {
+        "decision": "accepted",
+        "defect": "P3-B-2",
+        "note": "All valid examples use one-character fields, so an empty error list is easily misread as content validity."
+      },
+      {
+        "decision": "accepted",
+        "defect": "P3-B-3",
+        "note": "A lone surrogate passes validation and ensure_ascii=False emits it, so the canonical string can fail to encode as UTF-8."
+      },
+      {
+        "decision": "accepted",
+        "defect": "P3-B-4",
+        "note": "The term check misses trivial variants and ignores evidence and falsifier, which my own risks admitted but the specification did not address."
+      },
+      {
+        "decision": "accepted",
+        "defect": "P3-B-5",
+        "note": "The comparison is sensitive to internal whitespace and the rendering of non-str keys is ambiguous."
+      }
+    ],
+    "revises": "P3",
+    "withdrawn": true
+  },
+  "call": {
+    "draft": "G-S.reviser.json",
+    "model": "opus"
+  },
+  "claim": "The record format is not fixed by the charter, so every field rule (id, evidence type, length limit, extra keys, term list) would be a decision that belongs to the maintainer (R27), and the first planned experiment (the harness) does not exchange records, so building it now breaks R20. Its measurable quantity is form only (S1), and the reviewers show both false rejections (negated claims, records in the charter's own form) and false acceptances (vacuous falsifiers) that its tests cannot reveal (S5). It should be re-proposed only after the maintainer fixes the record format and a protocol that uses it exists.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "",
+  "hash": "cfc94c8ea88efc2260be56dcdb686e842190d215181b5ea98efb1907afa6be67",
+  "id": "P0/c1/revision-01",
+  "parents": [
+    "P0/c1/proposal-02",
+    "P0/c1/review-07",
+    "P0/c1/review-03"
+  ],
+  "schema_version": 0,
+  "seat": "G-S",
+  "seq": 38,
+  "status": "withdrawn",
+  "task_id": "P0",
+  "type": "revision"
+}

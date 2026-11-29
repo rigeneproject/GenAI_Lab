@@ -1,0 +1,37 @@
+{
+  "body": {
+    "ranking": [
+      {
+        "proposal": "P4",
+        "rank": 1,
+        "reason": "Its known answers are tighter: interval values at 1e-6 with a fixed exact-quantile Z, including unequal group sizes in both orders, plus testable symmetry properties, the float trap at exactly 5 points and an example that separates the two readings of the rule. All review defects were accepted and resolved, and the values I spot-checked are correct."
+      },
+      {
+        "proposal": "P1",
+        "rank": 2,
+        "reason": "Equally useful and buildable, with good verdict examples near the lower-bound-zero boundary and the integer float trap in both directions, but its interval examples use tolerances of 1e-4 and 1e-3, which cannot tell a wrong z or a slightly wrong formula from a correct one, and it has only one Newcombe interval example."
+      }
+    ],
+    "vetoes": []
+  },
+  "call": {
+    "draft": "D-2.director.json",
+    "model": "opus"
+  },
+  "claim": "first choice: P4",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "My choice of P4 was wrong if, when an independent reference implementation of Wilson and Newcombe with Z = 1.959963984540054 is run before the tests are frozen, any P4 acceptance value differs from it by more than 1e-6 (so the spec's own known answers are wrong and P1's looser but correct examples would have been the better basis), or if an implementation that violates the P4 specification (for example wrong arm sizes, float threshold test, or a wrong interval width near lower = 0) passes all P4 acceptance examples while failing one of P1's examples.",
+  "hash": "5410413cd5cdb3f4850351695e16e7f60f19b6e4cb8f54bc00db2cd51cea099e",
+  "id": "P0/c1/ranking-02",
+  "parents": [
+    "P0/c1/revision-03",
+    "P0/c1/revision-02"
+  ],
+  "schema_version": 0,
+  "seat": "D-2",
+  "seq": 55,
+  "status": "proposed",
+  "task_id": "P0",
+  "type": "ranking"
+}

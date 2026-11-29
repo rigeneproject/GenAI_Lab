@@ -24,7 +24,11 @@ If a requested task conflicts with a rule of the charter, stop and report the co
 
 - Charter 1.0-rc1 **proposed**, awaiting adoption by the maintainer (gate G0).
 - [`PREREG-E0`](prereg/PREREG-E0.md) **proposed**, awaiting approval (gate G1).
-- No element admitted. No experiment run. No model called. Nothing spent.
+- No element admitted. No experiment run. Nothing spent.
+- Exploratory pilot P0 run on 2026-11-29, outside the laboratory's code and outside the
+  sequence of gates: one cycle with 14 agent runs in the builder's cloud session. It admits
+  nothing. Its [report](reports/REPORT-P0.md) proposes nine corrections to the documents,
+  which await the maintainer.
 - No harness, runtime or protocol code yet (R1): the packages are empty.
 
 ## Documentation

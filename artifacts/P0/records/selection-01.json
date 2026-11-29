@@ -1,0 +1,48 @@
+{
+  "body": {
+    "rule": "a proposal vetoed by every director is excluded; the lowest sum of ranks wins; ties go to the better single rank, then to the lower identifier",
+    "selected": "P4",
+    "table": {
+      "P1": {
+        "best": 2,
+        "excluded": false,
+        "ranks": [
+          2,
+          2
+        ],
+        "sum": 4,
+        "vetoes": 0
+      },
+      "P4": {
+        "best": 1,
+        "excluded": false,
+        "ranks": [
+          1,
+          1
+        ],
+        "sum": 2,
+        "vetoes": 0
+      }
+    }
+  },
+  "call": {
+    "draft": "",
+    "model": "none"
+  },
+  "claim": "P4 is selected by the rule of the plan",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "applying the rule to the ranking records gives another proposal",
+  "hash": "a2fbe3915917ebfd1a7cde4000ff4186866545a10dd499c57f801cc2652c59c7",
+  "id": "P0/c1/selection-01",
+  "parents": [
+    "P0/c1/ranking-01",
+    "P0/c1/ranking-02"
+  ],
+  "schema_version": 0,
+  "seat": "orchestrator",
+  "seq": 59,
+  "status": "selected",
+  "task_id": "P0",
+  "type": "selection"
+}

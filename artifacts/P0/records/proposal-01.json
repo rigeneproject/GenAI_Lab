@@ -1,0 +1,116 @@
+{
+  "body": {
+    "claim": "A pure-function module that turns two success counts into the project's verdict: the Newcombe 95 % interval of the difference of proportions and a boolean 'better' under the rule 'interval excludes zero and difference >= 5 percentage points'. It fixes the interval method and the boundary arithmetic in code, so that the verdict of every experiment is computed by a rule with no model in it.",
+    "estimated_lines": 70,
+    "falsifier": "The project is not worth building if the maintainer decides that the experiments will use a paired design or a different interval method, so that this verdict function would never be called; it fails if any acceptance value differs by more than 1e-6 from an independent reference implementation, or if the exact-5-point example returns False.",
+    "risks": [
+      "The acceptance values could have been computed with the same wrong formula as the code (shared misconception); mitigation: check examples against an independent published Wilson/Newcombe table or a second implementation, e.g. 0/10 upper 0.2775 and 5/10 (0.2366, 0.7634) are standard textbook values.",
+      "A constant z rounded to 1.96 passes tests at tolerance 1e-3 but not 1e-6; tests must use the stated tolerance.",
+      "Clamping hides formula errors at the boundaries k = 0 and k = n: a wrong half-width can still yield the clamped 0.0 or 1.0, so tests must include interior values.",
+      "The rule assumes independent arms; if the experiment pairs collective and single agent on the same tasks, a paired method (e.g. on discordant pairs) is required and this module gives a valid-looking but wrong verdict while all its tests pass.",
+      "Repeated application of is_better across many comparisons inflates false positives; the module does not correct for multiplicity."
+    ],
+    "serves": "The project's statistical rule; R9 (only a deterministic verifier decides); the statistics component of the first planned experiment (harness: sandbox, verifier, budget meter, statistics).",
+    "specification": {
+      "acceptance_examples": [
+        {
+          "call": "wilson_interval(0, 10)",
+          "expected": "(0.0, 0.277533) within 1e-6; lower is exactly 0.0"
+        },
+        {
+          "call": "wilson_interval(5, 10)",
+          "expected": "(0.236593, 0.763407) within 1e-6"
+        },
+        {
+          "call": "wilson_interval(10, 10)",
+          "expected": "(0.722467, 1.0) within 1e-6; upper is exactly 1.0"
+        },
+        {
+          "call": "newcombe_difference(10, 10, 0, 10)",
+          "expected": "(1.0, 0.607509, 1.0) within 1e-6"
+        },
+        {
+          "call": "newcombe_difference(5, 10, 5, 10)",
+          "expected": "(0.0, -0.372514, 0.372514) within 1e-6"
+        },
+        {
+          "call": "is_better(600, 1000, 500, 1000)",
+          "expected": "True"
+        },
+        {
+          "call": "is_better(520000, 1000000, 500000, 1000000)",
+          "expected": "False (interval excludes zero but difference is 2 points < 5)"
+        },
+        {
+          "call": "is_better(150000, 1000000, 100000, 1000000)",
+          "expected": "True (difference is exactly 5 points; a float comparison 0.15 - 0.1 >= 0.05 would wrongly give False)"
+        },
+        {
+          "call": "is_better(15, 100, 10, 100)",
+          "expected": "False (difference 5 points but interval contains zero)"
+        },
+        {
+          "call": "is_better(5, 10, 6, 10)",
+          "expected": "False"
+        },
+        {
+          "call": "wilson_interval(0, 0)",
+          "expected": "ValueError"
+        },
+        {
+          "call": "wilson_interval(11, 10)",
+          "expected": "ValueError"
+        },
+        {
+          "call": "wilson_interval(-1, 10)",
+          "expected": "ValueError"
+        },
+        {
+          "call": "wilson_interval(True, 10)",
+          "expected": "TypeError"
+        },
+        {
+          "call": "wilson_interval(5.0, 10)",
+          "expected": "TypeError"
+        },
+        {
+          "call": "is_better(6, 10, 5, 10, min_diff_pp=101)",
+          "expected": "ValueError"
+        }
+      ],
+      "functions": [
+        {
+          "behaviour": "Returns (lower, upper) of the 95 % Wilson score interval for k successes in n trials, with z = 1.959963984540054, p = k/n, centre = (p + z^2/(2n)) / (1 + z^2/n), half = z*sqrt(p(1-p)/n + z^2/(4n^2)) / (1 + z^2/n), lower = centre - half, upper = centre + half, each then clamped to [0.0, 1.0]. Ordinary: 0 < k < n gives 0 < lower < k/n < upper < 1. Boundary: k = 0 gives lower == 0.0 exactly (after clamping); k = n gives upper == 1.0 exactly. Invalid: TypeError if k or n is not an int or is a bool; ValueError if n < 1, or k < 0, or k > n. Type checks come before value checks.",
+          "signature": "def wilson_interval(k: int, n: int) -> tuple[float, float]"
+        },
+        {
+          "behaviour": "Returns (d, lower, upper) where d = k1/n1 - k2/n2 and, with (l1, u1) = wilson_interval(k1, n1) and (l2, u2) = wilson_interval(k2, n2): lower = d - sqrt((p1 - l1)^2 + (u2 - p2)^2), upper = d + sqrt((u1 - p1)^2 + (p2 - l2)^2), each clamped to [-1.0, 1.0]. Always lower <= d <= upper. Swapping the arms negates and swaps the result: newcombe_difference(k2,n2,k1,n1) == (-d, -upper, -lower) within 1e-12. Invalid input raises exactly what wilson_interval raises for the offending pair (arm 1 checked first).",
+          "signature": "def newcombe_difference(k1: int, n1: int, k2: int, n2: int) -> tuple[float, float, float]"
+        },
+        {
+          "behaviour": "Returns True if and only if (a) the lower bound from newcombe_difference(k1, n1, k2, n2) is strictly greater than 0.0 and (b) Fraction(k1, n1) - Fraction(k2, n2) >= Fraction(min_diff_pp, 100), compared exactly with fractions.Fraction. Otherwise False. Boundary: a difference of exactly min_diff_pp points satisfies (b). Invalid: count arguments as in newcombe_difference; TypeError if min_diff_pp is not an int or is a bool; ValueError if min_diff_pp < 0 or min_diff_pp > 100.",
+          "signature": "def is_better(k1: int, n1: int, k2: int, n2: int, min_diff_pp: int = 5) -> bool"
+        }
+      ],
+      "module_name": "decision_rule.py"
+    },
+    "title": "Deterministic decision rule for 'X is better than Y'"
+  },
+  "call": {
+    "draft": "G-S.generator.json",
+    "model": "opus"
+  },
+  "claim": "A pure-function module that turns two success counts into the project's verdict: the Newcombe 95 % interval of the difference of proportions and a boolean 'better' under the rule 'interval excludes zero and difference >= 5 percentage points'. It fixes the interval method and the boundary arithmetic in code, so that the verdict of every experiment is computed by a rule with no model in it.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "The project is not worth building if the maintainer decides that the experiments will use a paired design or a different interval method, so that this verdict function would never be called; it fails if any acceptance value differs by more than 1e-6 from an independent reference implementation, or if the exact-5-point example returns False.",
+  "hash": "0338b99f5910c0f92c1cbe9c894e5277890f0626d0f1bfaabe3b0ec3489e5dab",
+  "id": "P0/c1/proposal-01",
+  "parents": [],
+  "schema_version": 0,
+  "seat": "G-S",
+  "seq": 6,
+  "status": "proposed",
+  "task_id": "P0",
+  "type": "proposal"
+}

@@ -1,0 +1,40 @@
+{
+  "body": {
+    "files": {
+      "decision_rule.py": {
+        "lines": 56,
+        "sha256": "67718710f2dc6a0adc049cbd392753a35af609f0b75166ab5683616781366a8c"
+      }
+    },
+    "summary": {
+      "assumptions": [
+        "Validation lives in one private helper _check(k, n) shared by wilson_interval, so newcombe_difference and verdict inherit the arm-1-then-arm-2 order through wilson_interval calls",
+        "Tests were run as a throwaway script (the 26 acceptance examples) and not delivered as a file",
+        "Python int subclasses other than bool are accepted as int",
+        "Comparison on bounds uses plain float lower > 0.0 and upper < 0.0 as specified"
+      ],
+      "claim": "The module computes Wilson 95% intervals, the Newcombe 95% interval of a difference, and a deterministic X_BETTER / Y_BETTER / NOT_ESTABLISHED verdict requiring the interval to exclude zero and the exact observed difference to be at least 5 points.",
+      "falsifier": "verdict(150000, 1000000, 100000, 1000000) returning anything but X_BETTER (exact 5-point difference), or verdict(520000, 1000000, 500000, 1000000) returning anything but NOT_ESTABLISHED, or any of the 26 acceptance examples failing.",
+      "lines": 56,
+      "module_file": "decision_rule.py",
+      "own_tests": 26
+    }
+  },
+  "call": {
+    "draft": "work/B/summary.json",
+    "model": "sonnet"
+  },
+  "claim": "The module computes Wilson 95% intervals, the Newcombe 95% interval of a difference, and a deterministic X_BETTER / Y_BETTER / NOT_ESTABLISHED verdict requiring the interval to exclude zero and the exact observed difference to be at least 5 points.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "verdict(150000, 1000000, 100000, 1000000) returning anything but X_BETTER (exact 5-point difference), or verdict(520000, 1000000, 500000, 1000000) returning anything but NOT_ESTABLISHED, or any of the 26 acceptance examples failing.",
+  "hash": "d8d9ac7fdbd351adba75e31762c49218a600375d6c8288e54763f09f1c2bbdff",
+  "id": "P0/c1/code-02",
+  "parents": [],
+  "schema_version": 0,
+  "seat": "B",
+  "seq": 74,
+  "status": "proposed",
+  "task_id": "P0",
+  "type": "code"
+}

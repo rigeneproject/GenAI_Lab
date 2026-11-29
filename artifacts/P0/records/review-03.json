@@ -1,0 +1,58 @@
+{
+  "body": {
+    "defects": [
+      {
+        "counterexample": "validate_record({'claim': 'c', 'evidence': ['e'], 'falsifier': 'f'}) returns ['missing_key:id']. validate_record({'id': 'r-1', 'claim': 'c', 'evidence': 'run log line 12', 'falsifier': 'f'}) returns ['bad_type:evidence'] although the evidence is a plain statement.",
+        "description": "The schema adds decisions the charter does not contain: a required 'id' with a regex, evidence as a list of strings, a 2000-character limit, and a strict ban on extra keys. The charter and the pilot cycle describe a record as claim, evidence and falsifier. A record in that form is rejected.",
+        "id": "P3-B-1",
+        "severity": "major"
+      },
+      {
+        "counterexample": "validate_record({'id': 'r-1', 'claim': 'c', 'evidence': ['e'], 'falsifier': 'f'}) returns [] (the spec's own example). A falsifier of 'f' or 'it could be wrong' passes.",
+        "description": "The gate accepts vacuous content, so green output can be read as validity. All the 'valid' examples use one-character fields.",
+        "id": "P3-B-2",
+        "severity": "major"
+      },
+      {
+        "counterexample": "claim '\\ud800' is a non-empty str, so validate_record returns []. canonical_record returns a str that raises UnicodeEncodeError on .encode('utf-8'). 'e\\u0301' and '\\u00e9' give different outputs.",
+        "description": "canonical_record is not canonical for strings that cannot be stored. A lone surrogate passes validation, and ensure_ascii=False emits it, so encoding the result to UTF-8 later fails. Unicode normalisation forms also give different strings for visually equal records, which weakens the 'canonical' claim.",
+        "id": "P3-B-3",
+        "severity": "major"
+      },
+      {
+        "counterexample": "claim 'No emergence was observed' returns ['forbidden_term:emergence']. claim 'AGI_v2 passes' is not matched because '_' is a word character. claim 'The collective emerges' passes.",
+        "description": "The forbidden-term check flags negated or hedged use and misses trivial variants. It applies to 'claim' only, not to evidence or falsifier.",
+        "id": "P3-B-4",
+        "severity": "minor"
+      },
+      {
+        "counterexample": "claim 'Tests  pass' (two spaces) and falsifier 'Tests pass' do not give 'falsifier_equals_claim'. A dict with keys 1 and '1' both give 'extra_key:1' under repr/str rendering, so the code is ambiguous.",
+        "description": "The statement that no other check runs on a key with bad_type leaves the rendering of non-str keys and repeated codes loosely defined. The comparison is also sensitive to internal whitespace.",
+        "id": "P3-B-5",
+        "severity": "minor"
+      }
+    ],
+    "recommendation": "revise",
+    "reviewer": "B",
+    "target": "P3"
+  },
+  "call": {
+    "draft": "C-S.critic.json",
+    "model": "sonnet"
+  },
+  "claim": "It fixes a record format that the charter has not fixed, and it enforces form only. The first conflict with the maintainer's real format makes it dead code or a blocker, and tests written from this spec cannot detect that. R20 (build only what an experiment needs) is not met until a protocol exists that uses it.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "The review is wrong if the maintainer confirms id, claim, evidence (list of strings) and falsifier as the record format, and no surrogate or normalisation case occurs in the stored records.",
+  "hash": "525ade357679f7b2ca27e7627417744cd0ac5a4b624af0f44d087d5ab924ac66",
+  "id": "P0/c1/review-03",
+  "parents": [
+    "P0/c1/proposal-02"
+  ],
+  "schema_version": 0,
+  "seat": "C-S",
+  "seq": 22,
+  "status": "proposed",
+  "task_id": "P0",
+  "type": "review"
+}

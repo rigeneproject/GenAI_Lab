@@ -1,0 +1,34 @@
+{
+  "body": {
+    "change": "In the review record, make the strongest objection a defect with its own identifier (the field exists already; add the id and a flag). In the revision record, require for every defect id, the flagged one included, a response in {accepted, rejected, deferred}, a reason, and for 'accepted' the exact text that changed in the specification (quoted before and after). A response 'accepted' with no changed text is invalid. Remove the unconstrained 'responses' count, which only reports totals.",
+    "evidence": [
+      "event 45",
+      "event 46",
+      "P0/c1/review-01",
+      "P0/c1/review-04",
+      "P0/c1/revision-02",
+      "P0/c1/revision-03"
+    ],
+    "expected_effect": "The central objection of each review gets a recorded answer tied to a change in the specification or to a stated reason for none. A reader can tell an answer from a blanket acceptance.",
+    "observation": "Authors accepted all 47 defects and rejected none. The strongest objection of a review carries no identifier, so the revision format required no response to it. The paired-data objection of reviewer B to P1 and P4 was answered only inside the risks and falsifier text of the revisions. The revisions of P1 and P4 accepted every item and ended as two specifications of the same module, so the review step did not discriminate between accepting and merely complying (S5).",
+    "test": "In the next run, check mechanically that every review's flagged defect id has a response, and that each 'accepted' response points to a changed passage. Report the share of rejected or deferred responses. A rate of 0 of N across all reviews again is a signal to inspect, not a pass.",
+    "title": "Give the strongest objection of each review an identifier and require an explicit response, including rejection with a reason"
+  },
+  "call": {
+    "draft": "R-S.retro.json",
+    "model": "sonnet"
+  },
+  "claim": "In the review record, make the strongest objection a defect with its own identifier (the field exists already; add the id and a flag). In the revision record, require for every defect id, the flagged one included, a response in {accepted, rejected, deferred}, a reason, and for 'accepted' the exact text that changed in the specification (quoted before and after). A response 'accepted' with no changed text is invalid. Remove the unconstrained 'responses' count, which only reports totals.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "Responses are filled with formulaic 'accepted' plus a cosmetic text change, with the same outcomes as in this run (no rejections, no change in rank or content), or authors drop the strongest objection into 'deferred' routinely. Then the format adds cost without information.",
+  "hash": "c878c561520f89047b5bc5a4673ae317b281526180fa9f59f2f360f159267a03",
+  "id": "P0/c1/retrospective-02",
+  "parents": [],
+  "schema_version": 0,
+  "seat": "R-S",
+  "seq": 108,
+  "status": "proposed",
+  "task_id": "P0",
+  "type": "retrospective"
+}

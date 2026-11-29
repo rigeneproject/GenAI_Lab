@@ -46,12 +46,18 @@ Phases 4 to 8 and the application track open only if E2 admits a protocol
 (charter §5.6). Cost classes are explained in
 [`docs/science/04-experiment-plan.md`](docs/science/04-experiment-plan.md).
 
+Pilot P0 (2026-11-29) ran outside this sequence, at the maintainer's request: one
+exploratory cycle with agents of a single provider, before the harness exists. It admits
+nothing and replaces no gate. Its report proposes corrections to the documents:
+[`reports/REPORT-P0.md`](reports/REPORT-P0.md).
+
 ## Decisions the maintainer makes
 
 | When | Decision | Where it is recorded |
 |---|---|---|
 | G0 | the seven values of charter §10; merge of the foundation branch | ledger |
 | G1 | `PREREG-E0` with its seven open points | `prereg/LOCK`, ledger |
+| After pilot P0 | accept, change or reject each correction C1–C9 of `REPORT-P0` | ledger |
 | Any time | a remote repository with the CI workflow installed from its template, so that R22 runs through pull requests | ledger |
 | Before phase 2 | members: which providers and models, remote or local | `PREREG-E1` |
 | Before phase 2 | the admission suite | `PREREG-E1` |

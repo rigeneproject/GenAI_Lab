@@ -1,0 +1,120 @@
+{
+  "body": {
+    "claim": "A pure function that applies the project's rule 'X is better than Y when the 95 % interval of the difference excludes zero and the difference is at least 5 percentage points' to success counts of two independent groups, using a fixed closed-form interval, and returns one of three named verdicts. It removes the freedom to choose an interval, a threshold or a reading of 'at least' after the data are seen.",
+    "estimated_lines": 60,
+    "falsifier": "Run the function against a reference implementation of the Newcombe method (for example in a statistics package) on a grid of at least 200 count pairs including n between 5 and 10000. If the intervals differ from the reference by more than 1e-6, or any verdict differs from the verdict the maintainer derives by hand from the rule, the implementation fails. The project is not worth building if the first experiment's design compares the same tasks across arms (paired data), so that this independent-samples rule does not apply to it.",
+    "risks": [
+      "The interval assumes two independent groups of independent trials. If the same tasks are given to both arms, or tasks are correlated, the interval is wrong and the verdict can be too confident while all tests pass. The specification limits it to independent samples and says so.",
+      "The Newcombe interval is an approximation; at very small n it may be slightly too narrow or wide. A different but reasonable reading of 'the 95 % interval' (bootstrap, exact) can give another verdict near the boundary.",
+      "Reading 'not_established' as 'equal' (absence of evidence taken as evidence of absence), or 'X_better' as a general result when the experiment was a pilot with few trials.",
+      "Optional stopping and many comparisons: calling the function repeatedly on growing data, or on many metrics, and reporting the first 'X_better' inflates false positives. The function cannot see this.",
+      "Success must be defined before data are seen; the function accepts any counts, including those of a verifier that is itself wrong."
+    ],
+    "serves": "The statistical rule of the project and the planned first experiment (harness test: sandbox, verifier, budget meter, statistics), where collective and single-agent success rates are compared; also R9 (a deterministic procedure, not a model, decides).",
+    "specification": {
+      "acceptance_examples": [
+        {
+          "call": "compare_rates(90, 100, 50, 100)",
+          "expected": "'X_better'"
+        },
+        {
+          "call": "compare_rates(50, 100, 90, 100)",
+          "expected": "'Y_better'"
+        },
+        {
+          "call": "compare_rates(52, 100, 50, 100)",
+          "expected": "'not_established'"
+        },
+        {
+          "call": "compare_rates(55, 100, 50, 100)",
+          "expected": "'not_established' (difference is exactly 5 points but the interval includes zero)"
+        },
+        {
+          "call": "compare_rates(5500, 10000, 5000, 10000)",
+          "expected": "'X_better' (difference exactly 0.05 counts; interval excludes zero)"
+        },
+        {
+          "call": "compare_rates(5499, 10000, 5000, 10000)",
+          "expected": "'not_established' (difference 0.0499 is below 5 points)"
+        },
+        {
+          "call": "compare_rates(10, 10, 0, 10)",
+          "expected": "'X_better'"
+        },
+        {
+          "call": "compare_rates(0, 5, 0, 5)",
+          "expected": "'not_established'"
+        },
+        {
+          "call": "wilson_interval(5, 10)",
+          "expected": "approximately (0.2366, 0.7634), tolerance 1e-3"
+        },
+        {
+          "call": "wilson_interval(0, 10)",
+          "expected": "(0.0, approximately 0.2775)"
+        },
+        {
+          "call": "wilson_interval(10, 10)",
+          "expected": "(approximately 0.7225, 1.0)"
+        },
+        {
+          "call": "newcombe_interval(10, 10, 0, 10)",
+          "expected": "lower approximately 0.607, upper approximately 1.0 (upper = 1 + sqrt(0 + 0) where u1 = 1 and l2 = 0, so exactly 1.0), tolerance 1e-3"
+        },
+        {
+          "call": "compare_rates(5, 0, 3, 10)",
+          "expected": "ValueError"
+        },
+        {
+          "call": "compare_rates(11, 10, 3, 10)",
+          "expected": "ValueError"
+        },
+        {
+          "call": "compare_rates(-1, 10, 3, 10)",
+          "expected": "ValueError"
+        },
+        {
+          "call": "compare_rates(3.0, 10, 3, 10)",
+          "expected": "TypeError"
+        },
+        {
+          "call": "compare_rates(True, 10, 3, 10)",
+          "expected": "TypeError"
+        }
+      ],
+      "functions": [
+        {
+          "behaviour": "Wilson score interval for a proportion with z = 1.96. With p = successes / n and z2 = z*z: centre = (p + z2/(2n)) / (1 + z2/n); half = z * sqrt(p(1-p)/n + z2/(4 n n)) / (1 + z2/n); return (max(0.0, centre-half), min(1.0, centre+half)). When successes == 0 the lower bound is exactly 0.0; when successes == n the upper bound is exactly 1.0. Raises TypeError if either argument is not an int or is a bool; raises ValueError if n < 1, successes < 0 or successes > n.",
+          "signature": "def wilson_interval(successes: int, n: int) -> tuple[float, float]"
+        },
+        {
+          "behaviour": "Newcombe hybrid-score 95 % interval for the difference px - py of two independent proportions (px = sx/nx, py = sy/ny). Let (l1, u1) = wilson_interval(sx, nx) and (l2, u2) = wilson_interval(sy, ny); d = px - py; lower = d - sqrt((px - l1)^2 + (u2 - py)^2); upper = d + sqrt((u1 - px)^2 + (py - l2)^2). Return (lower, upper). Argument validation is that of wilson_interval for each pair; the errors propagate unchanged.",
+          "signature": "def newcombe_interval(sx: int, nx: int, sy: int, ny: int) -> tuple[float, float]"
+        },
+        {
+          "behaviour": "Return exactly one of the strings 'X_better', 'Y_better', 'not_established'. Let (lo, hi) = newcombe_interval(sx, nx, sy, ny). The size test uses integers only, never floats: define D = (sx*ny - sy*nx)*20 and P = nx*ny; the difference is at least 5 percentage points in favour of X when D >= P, and in favour of Y when -D >= P. Return 'X_better' if lo > 0 and D >= P; 'Y_better' if hi < 0 and -D >= P; otherwise 'not_established'. 'not_established' means the data do not support a claim of better; it must never be read as 'equal' or 'no difference'. Argument errors as in wilson_interval (TypeError for non-int or bool, ValueError for n < 1 or successes out of range).",
+          "signature": "def compare_rates(sx: int, nx: int, sy: int, ny: int) -> str"
+        }
+      ],
+      "module_name": "rate_verdict.py"
+    },
+    "title": "Two-rate comparison verdict with the project statistical rule"
+  },
+  "call": {
+    "draft": "G-H.generator.json",
+    "model": "sonnet"
+  },
+  "claim": "A pure function that applies the project's rule 'X is better than Y when the 95 % interval of the difference excludes zero and the difference is at least 5 percentage points' to success counts of two independent groups, using a fixed closed-form interval, and returns one of three named verdicts. It removes the freedom to choose an interval, a threshold or a reading of 'at least' after the data are seen.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "Run the function against a reference implementation of the Newcombe method (for example in a statistics package) on a grid of at least 200 count pairs including n between 5 and 10000. If the intervals differ from the reference by more than 1e-6, or any verdict differs from the verdict the maintainer derives by hand from the rule, the implementation fails. The project is not worth building if the first experiment's design compares the same tasks across arms (paired data), so that this independent-samples rule does not apply to it.",
+  "hash": "cfbe164c8643c9591188131b0b18127ade0434d778ec32e8dce926350d85166d",
+  "id": "P0/c1/proposal-04",
+  "parents": [],
+  "schema_version": 0,
+  "seat": "G-H",
+  "seq": 10,
+  "status": "proposed",
+  "task_id": "P0",
+  "type": "proposal"
+}

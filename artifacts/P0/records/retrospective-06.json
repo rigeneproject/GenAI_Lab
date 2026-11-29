@@ -1,0 +1,41 @@
+{
+  "body": {
+    "change": "(1) Protocol: the mutation check becomes a planned step of the verification phase. It uses a fixed, seeded set of mutants written before the hidden tests are seen. It reports 'rejects m of n mutants; survivors: list with reason'. Every report of an execution in the outcome carries this figure beside the pass count. (2) Rule: a statement by a seat that it ran tests is not evidence. Only executions run by the orchestrator, with recorded file hashes, count, and claim records say so. (3) Protocol: every seat ends with an explicit completion record that names the sha256 of each deliverable. The orchestrator audits and runs only the files with those hashes. (4) Record format: every draft summary gets an 'assumptions' field. (5) Outcome record: when collective and reference both pass every test, the outcome says 'not distinguished by this task' and no comparison is drawn.",
+    "evidence": [
+      "event 78",
+      "event 89",
+      "event 91",
+      "event 92",
+      "event 93",
+      "event 97",
+      "event 100",
+      "P0/c1/execution-01",
+      "P0/c1/execution-05",
+      "P0/c1/execution-06",
+      "P0/c1/code-02",
+      "P0/c1/test-02",
+      "P0/c1/test-03"
+    ],
+    "expected_effect": "A reader of the outcome sees how much a green result is worth and which faults the tests cannot see. No audit runs on a file still being edited. No unverified self-report sits in the record next to verified executions.",
+    "observation": "The reported outcome was 74/74 and 29/29 on both modules. These numbers say nothing about whether the tests can tell a wrong module from a right one. Only the post-hoc mutation check, which was not in the plan, showed this: of 21 seeded faults, 18 were rejected by the hidden tests and 17 by the member tests, and 3 survivors were not observable. The two modules were near-identical transcriptions, so the run could not compare collective and reference at all. Seat B claimed it had run 26 tests, which the orchestrator could not confirm. The hidden tests were audited and run before V had finished, because the plan named no completion signal. V put assumptions in its claim text because the summary had no field for them. H4: pass counts and self-reported test runs are easy to trust too much. H5: the record did not state what the verification step does not show.",
+    "test": "In the next run, check that every execution in the outcome has a mutation figure and a survivor list. Check that no execution used a file without a matching completion hash, and that no claim of a test run lacks an execution identifier. Count orchestrator interventions of the kind in event 93. The change helps if that count is zero.",
+    "title": "Report verification as discrimination, not pass counts, and count only executions of record"
+  },
+  "call": {
+    "draft": "R-H.retro.json",
+    "model": "opus"
+  },
+  "claim": "(1) Protocol: the mutation check becomes a planned step of the verification phase. It uses a fixed, seeded set of mutants written before the hidden tests are seen. It reports 'rejects m of n mutants; survivors: list with reason'. Every report of an execution in the outcome carries this figure beside the pass count. (2) Rule: a statement by a seat that it ran tests is not evidence. Only executions run by the orchestrator, with recorded file hashes, count, and claim records say so. (3) Protocol: every seat ends with an explicit completion record that names the sha256 of each deliverable. The orchestrator audits and runs only the files with those hashes. (4) Record format: every draft summary gets an 'assumptions' field. (5) Outcome record: when collective and reference both pass every test, the outcome says 'not distinguished by this task' and no comparison is drawn.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "The change is useless if the planned mutants are so easy that every test file rejects all of them, so the figure never separates good tests from weak ones. It is harmful if seats start writing tests aimed at the known kinds of mutant rather than at the specification. That would show as a mutation score that stays high on the planned set but drops on a fresh set of mutants written independently.",
+  "hash": "1a640415b57e3ad42ce082689687a09b1918e8569bc01806e49ea655f909a5a4",
+  "id": "P0/c1/retrospective-06",
+  "parents": [],
+  "schema_version": 0,
+  "seat": "R-H",
+  "seq": 113,
+  "status": "proposed",
+  "task_id": "P0",
+  "type": "retrospective"
+}

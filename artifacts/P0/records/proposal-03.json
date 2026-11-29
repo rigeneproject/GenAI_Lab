@@ -1,0 +1,101 @@
+{
+  "body": {
+    "claim": "A pure function that checks one record exchanged between agents for form defects that let overclaiming, circular evidence and unfalsifiable statements pass: forbidden engineering-name words in the claim, a missing or vague falsifier, evidence that merely restates the claim. It lets the deterministic layer reject malformed records before any agent or reviewer relies on them.",
+    "estimated_lines": 55,
+    "falsifier": "Take 20 or more records written by agents in the pilot and have the maintainer label each as acceptable or defective by hand before running the linter. If the linter misses more than half of the defects the maintainer found (unfalsifiable or circular records that pass), or flags more than a quarter of the records the maintainer judged acceptable, the project is not worth building in this form. It also fails if, over the same records, the maintainer finds the issue codes do not tell them what to fix.",
+    "risks": [
+      "Gaming: an agent can write a falsifier containing the word 'if' that still cannot be observed ('if the claim is wrong the claim is wrong'); the linter then passes it. The linter checks form, never meaning.",
+      "Evasion of the word list by synonyms ('self-aware', 'general intelligence', 'spontaneous order'); a clean result may be read as 'the claim is modest'.",
+      "False positives: legitimate negated use ('we make no claim of emergence') is flagged as OVERCLAIM, which could train agents to avoid honest hedging or push the maintainer to disable the check.",
+      "Evidence that is a paraphrase of the claim, not an exact token match, passes the circularity check.",
+      "English-only: records in another language pass every wording check; non-ASCII letters are treated as separators, so a word with an accent can be split into fragments.",
+      "Maintainers may treat an empty list as certification; the specification and docstring must say that it is not (R9)."
+    ],
+    "serves": "Charter R17 and R18 (engineering names only, no claim of AGI, consciousness or emergence as a result), R26 (model output is untrusted input; deterministic code gates what enters the shared record), and the record format 'claim, evidence, falsifier' used in the pilot cycle.",
+    "specification": {
+      "acceptance_examples": [
+        {
+          "call": "lint_record({'claim': 'The verifier rejects patch P7', 'evidence': 'Run 12 log shows 3 of 3 failing tests rejected', 'falsifier': 'If the verifier accepts any of the 3 failing patches the claim is false'})",
+          "expected": "[]"
+        },
+        {
+          "call": "lint_record({'claim': 'This proves emergence in the collective', 'evidence': 'Run 4 scored 7 of 10 tasks', 'falsifier': 'If a single agent also scores 7 of 10 tasks the claim is false'})",
+          "expected": "['OVERCLAIM']"
+        },
+        {
+          "call": "lint_record({'claim': 'The verifier is deterministic', 'evidence': 'the verifier is deterministic!', 'falsifier': 'If two runs on the same input give different verdicts the claim is false'})",
+          "expected": "['EVIDENCE_EQUALS_CLAIM']"
+        },
+        {
+          "call": "lint_record({'claim': 'Budget meter stops runs', 'evidence': 'Log line 31 shows stop at cap', 'falsifier': 'It is wrong'})",
+          "expected": "['FALSIFIER_NOT_OBSERVABLE', 'FALSIFIER_TOO_SHORT']"
+        },
+        {
+          "call": "lint_record({'claim': 'Budget meter stops runs', 'evidence': 'Log line 31 shows stop at cap'})",
+          "expected": "['MISSING_FALSIFIER']"
+        },
+        {
+          "call": "lint_record({'claim': '   ', 'evidence': '', 'falsifier': 'If x then y fails to hold in run 2'})",
+          "expected": "['MISSING_CLAIM', 'MISSING_EVIDENCE']"
+        },
+        {
+          "call": "lint_record({'claim': 'Agents agree again', 'evidence': 'Vote log 9 lists 3 votes', 'falsifier': 'If any vote differs in log 9 the claim is false'})",
+          "expected": "[] (the token 'again' is not 'agi')"
+        },
+        {
+          "call": "lint_record({'claim': 'Emergent-behaviour seen', 'evidence': 'Log 2', 'falsifier': 'If log 2 is empty the claim is false'})",
+          "expected": "['OVERCLAIM']"
+        },
+        {
+          "call": "lint_record('not a dict')",
+          "expected": "TypeError"
+        },
+        {
+          "call": "lint_record({'claim': 5, 'evidence': 'a', 'falsifier': 'b'})",
+          "expected": "TypeError"
+        },
+        {
+          "call": "tokens('Hello, World-42! Ünï')",
+          "expected": "['hello', 'world', '42', 'n']"
+        },
+        {
+          "call": "tokens('')",
+          "expected": "[]"
+        },
+        {
+          "call": "tokens(None)",
+          "expected": "TypeError"
+        }
+      ],
+      "functions": [
+        {
+          "behaviour": "Return the lower-case tokens of text: maximal runs of the characters a-z and 0-9 after lower-casing, in order of appearance, using Python str.lower(). Every other character (spaces, punctuation, hyphens, non-ASCII letters) is a separator. Empty or separator-only text gives []. Raises TypeError if text is not a str (bool, None, bytes, int are all invalid).",
+          "signature": "def tokens(text: str) -> list[str]"
+        },
+        {
+          "behaviour": "Check one record and return a sorted (ascending string order) list of unique issue codes; an empty list means no form defect was found, which does NOT mean the claim is true. Raises TypeError if record is not a dict, or if any of the keys 'claim', 'evidence', 'falsifier' is present with a value that is not a str. Extra keys are ignored. For each of the three keys: if the key is absent, or tokens(value) is [], the code 'MISSING_CLAIM', 'MISSING_EVIDENCE' or 'MISSING_FALSIFIER' is reported and no other check involving that field is run. Other checks: (1) 'OVERCLAIM' if tokens(claim) contains any of the whole tokens agi, consciousness, conscious, sentient, emergence, emergent, proves, proven, certainly (whole-token match only: 'again' and 'consciously' do not match; 'Emergent-behaviour' does, because the hyphen separates tokens); applied to the claim only. (2) 'EVIDENCE_EQUALS_CLAIM' if tokens(evidence) == tokens(claim) (both present). (3) 'FALSIFIER_TOO_SHORT' if the falsifier has fewer than 5 tokens. (4) 'FALSIFIER_NOT_OBSERVABLE' if the falsifier contains none of the tokens: if, when, unless, fails, fail, exceeds, below, above, fewer, more, less, differs, observed, observe, drops, rises. Checks (3) and (4) are independent, so a short falsifier without markers gets both codes.",
+          "signature": "def lint_record(record: dict) -> list[str]"
+        }
+      ],
+      "module_name": "record_lint.py"
+    },
+    "title": "Record linter for claim, evidence, falsifier"
+  },
+  "call": {
+    "draft": "G-H.generator.json",
+    "model": "sonnet"
+  },
+  "claim": "A pure function that checks one record exchanged between agents for form defects that let overclaiming, circular evidence and unfalsifiable statements pass: forbidden engineering-name words in the claim, a missing or vague falsifier, evidence that merely restates the claim. It lets the deterministic layer reject malformed records before any agent or reviewer relies on them.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "Take 20 or more records written by agents in the pilot and have the maintainer label each as acceptable or defective by hand before running the linter. If the linter misses more than half of the defects the maintainer found (unfalsifiable or circular records that pass), or flags more than a quarter of the records the maintainer judged acceptable, the project is not worth building in this form. It also fails if, over the same records, the maintainer finds the issue codes do not tell them what to fix.",
+  "hash": "546cdab904581c70924aaa067c39c360f7263947917214c81db67f1a63e157d8",
+  "id": "P0/c1/proposal-03",
+  "parents": [],
+  "schema_version": 0,
+  "seat": "G-H",
+  "seq": 9,
+  "status": "proposed",
+  "task_id": "P0",
+  "type": "proposal"
+}

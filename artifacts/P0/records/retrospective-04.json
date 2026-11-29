@@ -1,0 +1,40 @@
+{
+  "body": {
+    "change": "(1) Protocol: a brief that cites or paraphrases a charter rule quotes, verbatim, every charter section that rule refers to or that applies it. A summary of a rule never replaces its text. (2) Record format: every proposal, review, revision and ranking gets a field 'open_decisions': a list of the assumptions the author says belong to the maintainer. (3) Protocol: before the selection step, the orchestrator collects these lists and gives them to the maintainer. For each item the maintainer records 'settled by charter section N', 'decided now: ...' or 'left open'. Selection takes only proposals with no item answered against them. If an item is settled against every proposal, the cycle ends with no selection, and that is a valid outcome.",
+    "evidence": [
+      "event 15",
+      "event 31",
+      "event 62",
+      "P0/c1/review-01",
+      "P0/c1/review-04",
+      "P0/c1/revision-02",
+      "P0/c1/revision-03",
+      "P0/c1/ranking-01",
+      "P0/c1/ranking-02",
+      "P0/c1/selection-01",
+      "P0/c1/execution-02",
+      "P0/c1/execution-03"
+    ],
+    "expected_effect": "A conflict between a proposal and the charter is found before the build, by the maintainer reading the text, rather than surviving as a falsifier clause next to green tests. In a run like this one, P1 and P4 would either be revised to a paired design or not selected.",
+    "observation": "The brief quoted the statistical rule but not the charter test that goes with it (a paired bootstrap over tasks, section 6). Both generators, working independently, proposed an independent-samples Newcombe rule. Reviewer C-S raised the paired-data objection without having the charter text. Both authors moved it into risks and falsifiers. Both directors called it an open decision of the maintainer, which the charter had already settled, and ranked P4 first. The orchestrator noticed the conflict at phase 1 and did not step in. The cycle then built, tested and passed (74/74, 29/29, on two modules) a module that the charter's own method contradicts. The tests could not catch this, because they were written from a specification that carried the same omission. H1: the agents agreed with each other because they shared one gap in their input, and in the record that agreement looked like independent confirmation. H3: the maintainer gets a green module whose use depends on a decision they had in fact already made.",
+    "test": "In the next run, count the items in 'open_decisions' that the maintainer marks 'settled by charter section N'. For each one, check in the record that no proposal built contradicts that section. Also count how many charter conflicts the orchestrator notes after selection. The change helps if this number is zero, where this run had one (event 15).",
+    "title": "Quote governing charter text verbatim in briefs and settle open decisions before selection"
+  },
+  "call": {
+    "draft": "R-H.retro.json",
+    "model": "opus"
+  },
+  "claim": "(1) Protocol: a brief that cites or paraphrases a charter rule quotes, verbatim, every charter section that rule refers to or that applies it. A summary of a rule never replaces its text. (2) Record format: every proposal, review, revision and ranking gets a field 'open_decisions': a list of the assumptions the author says belong to the maintainer. (3) Protocol: before the selection step, the orchestrator collects these lists and gives them to the maintainer. For each item the maintainer records 'settled by charter section N', 'decided now: ...' or 'left open'. Selection takes only proposals with no item answered against them. If an item is settled against every proposal, the cycle ends with no selection, and that is a valid outcome.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "The change is useless if a later run still builds a module that a charter section contradicts, even though that section was quoted in the brief. It is harmful if the maintainer's step turns into routine approval: most items answered without a section number or decision text, or the step adds more maintainer time than one cycle can bear (recorded seconds per run).",
+  "hash": "709f4c9231c211e221e5145d2581498fdd51f70e39b7cc9f22abd2c86f172a95",
+  "id": "P0/c1/retrospective-04",
+  "parents": [],
+  "schema_version": 0,
+  "seat": "R-H",
+  "seq": 111,
+  "status": "proposed",
+  "task_id": "P0",
+  "type": "retrospective"
+}

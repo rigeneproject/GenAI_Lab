@@ -1,0 +1,39 @@
+{
+  "body": {
+    "files": {
+      "decision_rule.py": {
+        "lines": 58,
+        "sha256": "5c51724ec2ad87a5cf6e02484055f16579ecc5872a5703cecac88f127d6bcd4b"
+      }
+    },
+    "summary": {
+      "assumptions": [
+        "Z*Z is computed as Z * Z and used for Z^2 in the Wilson formula",
+        "Validation in newcombe_difference and verdict is done by calling wilson_interval on arm 1 then arm 2, so arm 1 type and value checks all precede arm 2 checks",
+        "Subclasses of int other than bool are accepted as ints",
+        "verdict gets its float interval from newcombe_difference and tests the 5-point condition on the exact Fraction difference"
+      ],
+      "claim": "The module computes Wilson 95% intervals, the Newcombe 95% interval of a difference of two independent proportions, and a three-way verdict (X_BETTER, Y_BETTER, NOT_ESTABLISHED) requiring the interval to exclude zero and the exact observed difference to be at least 5 points.",
+      "falsifier": "Any of the 26 acceptance examples returning a different value or exception, especially verdict(150000, 1000000, 100000, 1000000) not returning 'X_BETTER', or a swap-of-arms or complement property failing beyond 1e-12.",
+      "lines": 58,
+      "module_file": "decision_rule.py"
+    }
+  },
+  "call": {
+    "draft": "work/K/summary.json",
+    "model": "sonnet"
+  },
+  "claim": "The module computes Wilson 95% intervals, the Newcombe 95% interval of a difference of two independent proportions, and a three-way verdict (X_BETTER, Y_BETTER, NOT_ESTABLISHED) requiring the interval to exclude zero and the exact observed difference to be at least 5 points.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "Any of the 26 acceptance examples returning a different value or exception, especially verdict(150000, 1000000, 100000, 1000000) not returning 'X_BETTER', or a swap-of-arms or complement property failing beyond 1e-12.",
+  "hash": "2382e2f6a9b3ef486cacd05fff42fecfaa41407c6daf2f7a62b58e5d0a9d36f0",
+  "id": "P0/c1/code-01",
+  "parents": [],
+  "schema_version": 0,
+  "seat": "K",
+  "seq": 70,
+  "status": "proposed",
+  "task_id": "P0",
+  "type": "code"
+}

@@ -6,8 +6,8 @@ written only for a task listed here
 ([coding standards](docs/engineering/05-coding-standards.md) §1).
 
 Status values: `todo`, `in progress`, `done`, `blocked`, `dropped`, and `waiting` for a gate
-that awaits the maintainer. A task is not started while something it depends on is not
-`done`. The structural tests check this file.
+or a decision that awaits the maintainer. A task is not started while something it depends
+on is not `done`. The structural tests check this file.
 
 ## Phase 0 — Foundation
 
@@ -22,6 +22,18 @@ that awaits the maintainer. A task is not started while something it depends on 
 | T0.7 | Add structural tests for the mechanical rules of the charter | T0.2, T0.3, T0.4, T0.5, T0.6 | ruff, black, mypy for Linux and Windows, and pytest pass; every check has a companion that fails on a violation | done |
 | G0 | The maintainer adopts the charter | T0.2, T0.3, T0.4, T0.5, T0.6, T0.7 | ledger line with the confirmed values of charter §10; foundation branch merged into `main` | waiting |
 | G1 | The maintainer approves `PREREG-E0` | G0 | its hash is in `prereg/LOCK` and in the ledger | waiting |
+
+## Pilot P0 — one exploratory cycle, outside the sequence of gates
+
+Requested by the maintainer on 2026-11-29. It admits nothing and replaces no gate (charter
+R2, R27). Plan, report and artifacts: [`reports/PILOT-P0-PLAN.md`](reports/PILOT-P0-PLAN.md),
+[`reports/REPORT-P0.md`](reports/REPORT-P0.md), [`artifacts/P0/`](artifacts/P0/README.md).
+
+| ID | Task | Depends on | Done when | Status |
+|---|---|---|---|---|
+| T0.8 | Run pilot P0 and report | T0.7 | the plan is fixed before the run; the report lists every agent run, every deviation and the corrections proposed; the artifacts are stored and their event chain verifies | done |
+| T0.9 | The maintainer decides on the corrections C1–C9 of `REPORT-P0` | T0.8 | a ledger line accepts, changes or rejects each correction | waiting |
+| T0.10 | Apply the accepted corrections to the documents | T0.9 | the documents named in `REPORT-P0` §6 carry the accepted changes and the checks pass | todo |
 
 ## Phase 1 — E0, harness soundness
 

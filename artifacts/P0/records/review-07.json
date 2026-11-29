@@ -1,0 +1,70 @@
+{
+  "body": {
+    "defects": [
+      {
+        "counterexample": "validate_record({'id': 'r-1', 'claim': 'c', 'evidence': ['e'], 'falsifier': 'f'}) gives [] (implied by the 'score' example, whose only error is extra_key). A record whose falsifier is 'it might be wrong' also gives [].",
+        "description": "The claim overstates what the gate does. It says 'rule-breaking model output is rejected before it is stored'. But any non-empty string is accepted as a falsifier, and the only content check on the falsifier is exact equality with the claim, a failure that agents rarely produce. As specified, the module does almost nothing against the epistemic risk the record format exists for (H1: unfalsifiable statements).",
+        "id": "P3-A-1",
+        "severity": "major"
+      },
+      {
+        "counterexample": "claim 'No emergence was observed in run 4' gives ['forbidden_term:emergence'].",
+        "description": "H1: forbidden_term fires on any mention in the claim, including negation. R17 and R18 forbid claiming AGI or emergence as a result, not stating their absence. Unlike the sibling proposal, this one does not list the risk.",
+        "id": "P3-A-2",
+        "severity": "major"
+      },
+      {
+        "counterexample": "An implementation using 'agi' in claim.lower() passes 'Emergency stop works' but wrongly flags claim 'Agile process works' as forbidden_term:agi. No acceptance example catches this.",
+        "description": "The acceptance example meant to test whole-word matching does not discriminate. 'emergence' is not a substring of 'Emergency', which reads e-m-e-r-g-e-n-c-y, so a naive substring implementation also passes it.",
+        "id": "P3-A-3",
+        "severity": "minor"
+      },
+      {
+        "counterexample": "claim ' ' * 2001 is empty after strip and has more than 2000 characters, so the result is ['empty:claim'] or ['empty:claim', 'too_long:claim'].",
+        "description": "The spec does not say whether 'empty:<k>' and 'too_long:<k>' are exclusive for the same field.",
+        "id": "P3-A-4",
+        "severity": "minor"
+      },
+      {
+        "counterexample": "claim 'café' and claim 'café' look identical but give different canonical_record outputs.",
+        "description": "The canonical form is not canonical for text. There is no Unicode normalisation, so the same visible claim yields different stored strings and different hashes, which weakens the promise of 'a single gate'.",
+        "id": "P3-A-5",
+        "severity": "minor"
+      },
+      {
+        "counterexample": "validate_record({'id': 'r-1', 'claim': 'c', 'evidence': ['e'], 'falsifier': 'f', '1': 0, 1: 0}) gives ['extra_key:1'] once for two distinct keys.",
+        "description": "The rendering of extra_key codes can collide: str keys appear raw and non-str keys appear through repr, so two different extra keys can produce one code after de-duplication.",
+        "id": "P3-A-6",
+        "severity": "minor"
+      },
+      {
+        "counterexample": "A record that adds a 'role' field gives ['extra_key:role'], even if the maintainer later decides that role is required.",
+        "description": "The record format is assumed rather than given. The proposal invents an id field and evidence as a list, which conflicts with the sibling record proposal (evidence as a str) and is not fixed by the charter. The strict extra_key rule makes every future field addition a breaking change. The first planned experiment (the harness) does not need records, so the R20 value to it is not shown.",
+        "id": "P3-A-7",
+        "severity": "minor"
+      }
+    ],
+    "recommendation": "revise",
+    "reviewer": "A",
+    "target": "P3"
+  },
+  "call": {
+    "draft": "C-H.critic.json",
+    "model": "opus"
+  },
+  "claim": "It is presented as the gate that keeps rule-breaking output out of the shared record. But it accepts any one-character falsifier and wrongly rejects honest negative claims about emergence, so its main effect is schema hygiene for a schema the laboratory has not yet decided.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "This review is wrong if the maintainer has already fixed the record schema to exactly id, claim, evidence (list of str) and falsifier, and the project explicitly scopes this module to form-only checking with the claim sentence corrected. The schema objection and the overclaim objection would then fall away.",
+  "hash": "6233ead3fb40720e45da2bbf705080fecceeb687e74c42bc4d0b5bef74721782",
+  "id": "P0/c1/review-07",
+  "parents": [
+    "P0/c1/proposal-02"
+  ],
+  "schema_version": 0,
+  "seat": "C-H",
+  "seq": 27,
+  "status": "proposed",
+  "task_id": "P0",
+  "type": "review"
+}

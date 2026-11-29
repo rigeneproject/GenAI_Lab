@@ -1,0 +1,36 @@
+{
+  "body": {
+    "change": "Define the deliverable of a test author as a final message that contains the sha256 of each deliverable file. The orchestrator takes files only after that message and refuses a file whose hash differs. Add one field 'test_file_sha256' to every execution record, written by the deterministic runner, not copied from a member. The audit record cites the same hash.",
+    "evidence": [
+      "event 93",
+      "event 97",
+      "P0/c1/test-02",
+      "P0/c1/test-03",
+      "P0/c1/execution-02",
+      "P0/c1/execution-03",
+      "P0/c1/execution-05",
+      "P0/c1/execution-06"
+    ],
+    "expected_effect": "No audit or execution is made on a file that the author may still change. A later edit is visible as a hash mismatch, with no rerun by hand. Each execution record identifies the exact file it ran (R9, R26: the record is written by deterministic code).",
+    "observation": "The orchestrator took, audited and ran the hidden tests before seat V had reported completion. V then edited test_hidden.py (three assertions added). The audited file (a106af5c...) was not the file of record (c5c73f46...), so audit, two executions and a mutation check had to be repeated by hand. The plan named no completion signal. The digest also shows that the execution records do not state which file hash they ran, so the link between a result and a file rests on the orchestrator's notes.",
+    "test": "In the next run, check that every execution record has a hash that equals the hash in the author's final message and in the audit record, and that the number of repeated executions caused by a changed file is zero.",
+    "title": "Define a completion signal for the author of hidden tests and bind every execution to a recorded file hash"
+  },
+  "call": {
+    "draft": "R-S.retro.json",
+    "model": "sonnet"
+  },
+  "claim": "Define the deliverable of a test author as a final message that contains the sha256 of each deliverable file. The orchestrator takes files only after that message and refuses a file whose hash differs. Add one field 'test_file_sha256' to every execution record, written by the deterministic runner, not copied from a member. The audit record cites the same hash.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "A run in which the hash field exists but audits and executions are still repeated because files changed after the final message (the signal is not respected), or in which no repeated execution would have occurred anyway across several runs, so that the field costs a line per record and prevents nothing.",
+  "hash": "7775471e9026043c49f492e8cda0c8448a2b6701d9807a9b86c9a456a232f3c7",
+  "id": "P0/c1/retrospective-03",
+  "parents": [],
+  "schema_version": 0,
+  "seat": "R-S",
+  "seq": 109,
+  "status": "proposed",
+  "task_id": "P0",
+  "type": "retrospective"
+}
