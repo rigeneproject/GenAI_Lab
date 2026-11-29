@@ -48,6 +48,7 @@ artifacts: [`reports/PILOT-P1-PLAN.md`](reports/PILOT-P1-PLAN.md),
 | T0.11 | Run pilot P1 and report | T0.8 | the plan is fixed before the run; the report lists every agent run, every deviation, the state of the four systems after each cycle and the corrections proposed; the artifacts are stored and their event chain verifies | done |
 | T0.12 | The maintainer decides on the corrections C10–C21 of `REPORT-P1` and answers the questions of its §10 | T0.11 | a ledger line accepts, changes or rejects each correction and records each answer | waiting |
 | T0.13 | Apply the accepted corrections and the answers to the documents | T0.12 | the charter, the method, `PREREG-E0` and the cycle protocol carry the accepted changes and the checks pass | todo |
+| T0.14 | Record the external review of `REPORT-P1` and replay on the stored records the corrections it puts first | T0.11 | the review is stored as received; its statements are checked against the records; the replay uses no model and leaves `artifacts/P1` unchanged; a decision sheet for T0.12 lists every item ([`reports/REVIEW-P1.md`](reports/REVIEW-P1.md)) | done |
 
 ## Phase 1 — E0, harness soundness
 

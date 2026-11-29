@@ -35,6 +35,9 @@ If a requested task conflicts with a rule of the charter, stop and report the co
   regulated parameters and the change rules acted, and the run as a whole did not meet the
   criterion for "runs". Its [report](reports/REPORT-P1.md) proposes twelve more corrections
   and lists the questions that its two builds left open for the maintainer.
+- A first reading of that report by someone other than its author is on record, checked
+  against the records, with a [decision sheet](reports/REVIEW-P1.md) for the maintainer. No
+  correction has been decided.
 - No harness, runtime or protocol code yet (R1): the packages are empty.
 
 ## Documentation
