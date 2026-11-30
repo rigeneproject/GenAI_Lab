@@ -1,0 +1,173 @@
+{
+  "part A, this repository": {
+    "A1 superadditivity check, first comparison negative, third arm invalid": "False",
+    "A2 compare on 3 tasks with 1 run each": {
+      "label": "admit",
+      "observed": 0.8,
+      "lower": 0.6,
+      "upper": 1.0
+    },
+    "A3 evaluate.py": {
+      "lines where E-s2 is the constant 6": [
+        131
+      ],
+      "lines where no hidden test gives 0 defects": [
+        92
+      ]
+    },
+    "A4 lab.py": {
+      "add_record saves the counter at line": [
+        144
+      ],
+      "writes the record file at line": [
+        166
+      ],
+      "appends the event at line": [
+        167
+      ],
+      "verify loops over the records": true,
+      "verify loops over the record events": false
+    },
+    "A5 circular dependency, problems reported at 5cbfbf3": [],
+    "A6 P2 plan": {
+      "allocation per cycle": 1525000,
+      "reserved": 1517628,
+      "margin": 7372,
+      "margin percent": 0.48
+    },
+    "A7 P1 tokens": {
+      "spent": 2370510,
+      "cap": 2300000,
+      "over": 70510,
+      "over percent": 3.07
+    },
+    "A8 manifests": {
+      "P0": {
+        "entries": 136,
+        "matching": 136,
+        "manifest_hash_in_ledger": true
+      },
+      "P1": {
+        "entries": 233,
+        "matching": 233,
+        "manifest_hash_in_ledger": true
+      },
+      "P1-review": {
+        "entries": 5,
+        "matching": 5,
+        "manifest_hash_in_ledger": true
+      }
+    }
+  },
+  "part B, GenAI Lab_GPT": {
+    "B1 unit tests": [
+      "Ran 25 tests in 0.817s",
+      "",
+      "OK"
+    ],
+    "B2 e02 scores recomputed equal the stored ones": true,
+    "B2 e03 scores recomputed equal the stored ones": true,
+    "B4 what a seat is shown": {
+      "earlier reviews each reviewer reads": [
+        0,
+        1,
+        2
+      ],
+      "candidate in the tester's context": "median(values)",
+      "phases the tester reads": [
+        "council",
+        "debug",
+        "implement",
+        "proposal",
+        "review"
+      ],
+      "council vote in the evaluator's context": true
+    },
+    "B10 calls used, cap 16": 16,
+    "B4 tester's cases passed with tolerance 1,000,000": {
+      "median(values)": true,
+      "min(values)": true,
+      "0*median(values)": true
+    },
+    "B3 after one failed cycle": {
+      "first cycle": "failed",
+      "exit codes of the next two starts": [
+        1,
+        1
+      ],
+      "cycle folders": 1
+    },
+    "B5 research track, two starts": {
+      "exit codes": [
+        0,
+        0
+      ],
+      "decision of the first": "revise",
+      "output of the second": "",
+      "cycle folders": 1
+    },
+    "B6 lines where the regulated file is merged over the fixed one": [
+      46
+    ],
+    "B9 evidence/ is ignored by git": true,
+    "B7 E03": {
+      "sheets": 18,
+      "sheets whose report_id is the id of the proposal": 18,
+      "sheets faithful when report_id is set aside": 6,
+      "cases of those sheets": [
+        "C19",
+        "C23"
+      ],
+      "correct votes among those sheets": 0,
+      "correct individual votes of 18, by arm": {
+        "scheda": 5,
+        "citazione": 2
+      },
+      "confidence values": {
+        "95": 23,
+        "90": 5,
+        "80": 4,
+        "0.05": 1,
+        "85": 3
+      }
+    },
+    "B8 E02": {
+      "ballots": 48,
+      "ballots that name the id of the measurement": 0,
+      "ballots with confidence 95": 42,
+      "longest rationale in words, limit asked 40": 108
+    },
+    "B11 E01 with a real model, from the dossier outside git": {
+      "candidate": "mean(values)",
+      "gain": 0.0,
+      "tester's cases": [
+        {
+          "expected": 50.0,
+          "actual": 50.0,
+          "tolerance": 10.0,
+          "passed": true
+        },
+        {
+          "expected": 50.0,
+          "actual": 55.0,
+          "tolerance": 10.0,
+          "passed": true
+        },
+        {
+          "expected": 50.0,
+          "actual": 60.0,
+          "tolerance": 10.0,
+          "passed": true
+        }
+      ],
+      "votes to adopt": 3,
+      "aggregate confidence of the council, shown to the evaluators": 86.66666666666667,
+      "confidence of each evaluator": [
+        86.66666666666667,
+        90,
+        86.66666666666667
+      ],
+      "decision of the cycle": "retain"
+    }
+  }
+}

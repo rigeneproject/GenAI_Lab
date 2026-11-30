@@ -52,7 +52,21 @@ artifacts: [`reports/PILOT-P1-PLAN.md`](reports/PILOT-P1-PLAN.md),
 | T0.15 | Write the plan of pilot P2 | T0.13 | the plan carries the decisions of the sheet that concern the next pilot, with budget, controls and the reading of each outcome ([`reports/PILOT-P2-PLAN.md`](reports/PILOT-P2-PLAN.md)) | done |
 | T0.16 | The maintainer starts pilot P2 and fixes its cap | T0.15 | a ledger line with the cap; the plan is fixed at that moment | waiting |
 | T0.17 | Run pilot P2 and report | T0.16 | every negative control passes before the first agent; the report lists every agent run, the state of each cycle, every deviation and the state of the four systems | todo |
-| T0.18 | The maintainer answers questions Q1 to Q10 | T0.13 | each answer is in [`docs/science/05-open-questions.md`](docs/science/05-open-questions.md) and in the ledger, and the text concerned is amended | waiting |
+| T0.18 | The maintainer answers questions Q1 to Q10 and Q12 | T0.13 | each answer is in [`docs/science/05-open-questions.md`](docs/science/05-open-questions.md) and in the ledger, and the text concerned is amended | waiting |
+
+## Review of the parallel laboratory — outside the sequence of gates
+
+Requested by the maintainer on 2026-11-30: a reading of GenAI Lab_GPT, a laboratory with
+the same purpose built by a builder of another provider, which in turn reviewed this
+repository. It admits nothing and replaces no gate (charter R2, R27). Record, checks and
+decision sheet: [`reports/REVIEW-GPT-LAB.md`](reports/REVIEW-GPT-LAB.md),
+[`artifacts/GPT-LAB-review/`](artifacts/GPT-LAB-review/README.md).
+
+| ID | Task | Depends on | Done when | Status |
+|---|---|---|---|---|
+| T0.19 | Record the reading of GenAI Lab_GPT and check on the records the review of this repository written there | T0.13 | the texts received are stored as received; every statement that can be checked is recomputed by a script that uses no model; a decision sheet lists every item | done |
+| T0.20 | The maintainer decides on the items of the decision sheet | T0.19 | a ledger line records the decision | done |
+| T0.21 | Apply the items to the documents and to the structural tests | T0.20 | the documents named in the sheet carry the items; the check of this register refuses a dependency cycle and has a companion test; nothing under `lab/`, `evals/`, `core/` or `candidates/` changes; the checks pass | done |
 
 ## Phase 1 — E0, harness soundness
 

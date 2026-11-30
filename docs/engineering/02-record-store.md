@@ -2,7 +2,9 @@
 
 Status: specifying. Built for E2, not before ([`CHARTER.md`](../../CHARTER.md) R1). The
 schema carries corrections C2, C3, C6 and C7 of pilot P0 and C18 and C21 of pilot P1,
-adopted by the maintainer on 2026-11-29 ([`LEDGER.md`](../../LEDGER.md)).
+adopted by the maintainer on 2026-11-29 ([`LEDGER.md`](../../LEDGER.md)), and item G2 of the
+review of a parallel laboratory, applied on his instruction of 2026-11-30
+([`REVIEW-GPT-LAB.md`](../../reports/REVIEW-GPT-LAB.md) §6).
 
 ## 1. Purpose
 
@@ -106,6 +108,27 @@ never served.
 of event, the record id, the hash of the previous line and the hash of this one. The chain
 makes any later edit detectable: recomputing it must reproduce the last hash, which is
 stored in the artifact of the run. Reviewers run this check (charter Appendix C).
+
+**One unit, one writer (G2).** A record and the event that logs it are one unit of the
+store, although they are two writes.
+
+- The record file is written under a temporary name, flushed to disk and renamed to its
+  final name; then its event is appended. No identifier comes from a counter saved before
+  the record exists: a sequence number is derived from the log.
+- Before the first write of a session, and in the reviewers' check, the store is reconciled
+  in both directions: every record file has exactly one event that carries its hash, and
+  every event of a write has exactly one record file. A record without its event, or an
+  event without its record, is an orphan.
+- An orphan stops the writer. Nothing further is written, the run is reported as
+  interrupted with the orphan named, and it is repaired or closed only by an intervention
+  that is itself logged ([`06-laboratory-cycle.md`](06-laboratory-cycle.md) §6).
+- A run directory has one writer at a time. The writer holds a lock of the operating
+  system for as long as its process lives, on Linux and on Windows.
+
+The tooling of pilot P1 saved a counter, then wrote the record, then appended the event,
+and its check read the store in one direction only
+([`REVIEW-GPT-LAB.md`](../../reports/REVIEW-GPT-LAB.md) §4, statement 4). No run was
+lost to it. The rule is written here before the store is built.
 
 ## 6. Layout on disk
 

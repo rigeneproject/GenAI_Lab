@@ -5,7 +5,10 @@ that the maintainer adopted on 2026-11-29 ([`LEDGER.md`](../../LEDGER.md);
 [`REVIEW-P1.md`](../../reports/REVIEW-P1.md) §6). It is exploratory: a run of it admits
 nothing ([`CHARTER.md`](../../CHARTER.md) R2) and none of its parts is an admitted element.
 The architecture of its rule module is in the charter, §11. Its values are fixed in the
-plan of each run. The correction behind a rule is named in brackets.
+plan of each run. The correction behind a rule is named in brackets. Those marked G come
+from the review of a parallel laboratory and were applied on the maintainer's instruction
+of 2026-11-30
+([`REVIEW-GPT-LAB.md`](../../reports/REVIEW-GPT-LAB.md) §6).
 
 ## 1. Purpose
 
@@ -116,7 +119,9 @@ Records follow [`02-record-store.md`](02-record-store.md), with the types of §3
 - **The orchestrator.** Its commands pass the same gates as the seats' deliverables. A
   command that depends on the result of a gate is not issued together with it. Its working
   state is written to disk at every step and read after every pause. Its interventions and
-  its deviations are logged as such and counted (C17).
+  its deviations are logged as such and counted (C17). A record and its event are written,
+  and reconciled before the first write after a pause, as
+  [`02-record-store.md`](02-record-store.md) §5 says (G2).
 - **Where code runs.** Code written by a member runs only in a disposable environment, with
   limits, and never on the maintainer's machine.
 
@@ -180,6 +185,14 @@ The retrospective function is permanent (C12). The seat that serves it may chang
 another seat receives its mandate, the record of the earlier cycles and the queue of
 proposals.
 
+**A parameter that is a rule (G9).** No plan has so far declared a regulated parameter that
+is itself a rule of decision, such as the way the judgements of several seats are combined.
+If a plan declares one, its values are expressions of a closed grammar fixed in the plan,
+which the tooling parses and never executes as code. Each candidate value is checked
+against the invariants of the plan before any seat judges it: over every input that the
+rule can receive in the run, it leaves unchanged the outcomes that a fixed rule prescribes.
+A value that fails is refused, like a value outside its bounds.
+
 ## 10. Change step
 
 The tooling computes it from recorded outcomes. No model takes part.
@@ -233,6 +246,14 @@ deviation; the state of the four systems, with indicators fixed in the plan. An 
 on quotations counts every kind of quotation, and a cycle counts as built only when its
 module was accepted (C21). The diversity of a proposal phase is measured as the share of
 distinct planned tasks among its proposals (C8).
+
+An indicator whose measure was not produced in the cycle is reported as "not assessable",
+with what was missing. It is never reported as zero and never read as an improvement. A
+safeguard is counted three times: as declared in the plan, as exercised in the cycle (a
+refusal that it made, or its negative control, is in the records) and as derogated. Every
+evaluation names its term of comparison: the cycle before, a control on the same task, or a
+criterion fixed in the plan (G3). Where seats decide against a key, the report gives the
+score of each constant policy beside theirs (G10).
 
 ## 13. What is still on trial
 
