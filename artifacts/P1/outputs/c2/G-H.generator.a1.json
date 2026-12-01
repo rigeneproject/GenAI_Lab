@@ -1,0 +1,201 @@
+{
+  "assumptions": "Cycle 1 built the module for T1.5, so by RUN-10 neither proposal serves T1.5. P4 of cycle 1 (a scanner of report text) was withdrawn for lying outside the component list of PREREG-E0 2, so neither proposal reads report text or scans words. Both proposals only check numbers or labels that the orchestrator's own harness has already produced; they call no model and decide nothing about correctness of a task (R9). I assume that '92.5-97.5 %' and '74-86 %' in V9 are inclusive ranges and that 'at most 4 %' includes exactly 4 %; this is listed as an open decision. I assume the counts and verdict labels are supplied by the orchestrator's code (RUN-7), not typed by a seat. Both modules use integer arithmetic only, so no floating-point rounding can move a count across a bound. The simulation count of 2,000 is taken from V9(b) and is enforced, not a free parameter.",
+  "proposals": [
+    {
+      "title": "V9 simulation acceptance verdict (integer bounds)",
+      "task": "T1.6",
+      "target": {
+        "rule": "PREREG-E0 4 (V9 b and c)",
+        "quote": "the rule is met in at most 4 % of cases at a true difference of 0 and in 74–86 % of cases at 10 points"
+      },
+      "claim": "A pure function that turns the counts of the 2,000 simulated experiments per condition into the pass or fail of V9(b) and V9(c), using exact integer comparisons against the bounds written in PREREG-E0. It removes a place where a reader could round a percentage in a favourable direction when judging the statistics module.",
+      "serves": "T1.6 (statistics module, V9) and the acceptance run T1.9: the simulation code counts, for each true difference of 0, 5 and 10 points, how often the 95 % interval covered the true difference and how often the rule of CHARTER 6 was met; this module is then the single place that compares those counts with the bounds. It does not compute the interval and does not run the simulation, so the bootstrap itself is still tested by the maintainer-approved statistics code and by the reviewer (R6).",
+      "rule_refs": [
+        {
+          "rule": "PREREG-E0 4 (V9 b)",
+          "quote": "the interval covers the true difference in 92.5–97.5 % of cases"
+        },
+        {
+          "rule": "METHOD 6 6.1",
+          "quote": "The random generator of the bootstrap is seeded with a value fixed in the prereg"
+        },
+        {
+          "rule": "R9",
+          "quote": "External verification only."
+        },
+        {
+          "rule": "RUN-7",
+          "quote": "Only an execution made by the orchestrator is a test result"
+        }
+      ],
+      "open_decisions": [
+        "Whether the bounds 92.5 %, 97.5 %, 74 %, 86 % and 4 % are inclusive. PREREG-E0 4 does not say; this proposal assumes inclusive (a count exactly on a bound passes) and the maintainer may change it.",
+        "Whether V9(b) coverage at a true difference of 5 points is judged with the same 92.5-97.5 % range as at 0 and 10 points. The text lists the three conditions in one sentence, so the proposal applies the range to all three.",
+        "What is done when a condition has fewer or more than 2,000 simulated experiments. The text fixes 2,000; the proposal treats any other number as invalid input, but the maintainer may prefer to report it as a deviation under R8."
+      ],
+      "specification": {
+        "module_name": "v9_simulation_verdict.py",
+        "functions": [
+          {
+            "signature": "def v9_simulation_verdict(n_sims: int, covered: dict[int, int], rule_met: dict[int, int]) -> dict[str, bool]",
+            "behaviour": "n_sims must be exactly 2000. covered and rule_met are dicts whose keys are exactly {0, 5, 10} (the true difference in percentage points) and whose values are integer counts k with 0 <= k <= n_sims: covered[d] is the number of simulated experiments in which the 95 % interval covered the true difference d, rule_met[d] the number in which the rule 'X > Y' of CHARTER 6 was met. Returns a dict with exactly these keys: 'coverage_0', 'coverage_5', 'coverage_10' (True when 925 * n_sims <= 1000 * covered[d] <= 975 * n_sims, so 92.5 % and 97.5 % pass); 'false_admission_0' (True when 100 * rule_met[0] <= 4 * n_sims, so 4 % passes); 'power_10' (True when 74 * n_sims <= 100 * rule_met[10] <= 86 * n_sims, so 74 % and 86 % pass); and 'all_pass' (True only when all five other values are True). rule_met[5] is required in the input but is not judged, because PREREG-E0 gives no bound for it; it is reported nowhere in the output. All comparisons use integers only. Errors: TypeError if n_sims is not an int, if covered or rule_met is not a dict, or if any count is not an int (bool is rejected); ValueError if n_sims != 2000, if either dict's key set is not exactly {0, 5, 10}, or if any count is negative or above n_sims. The function does not modify its arguments and returns the same result for the same input."
+          },
+          {
+            "signature": "def failed_checks(verdict: dict[str, bool]) -> list[str]",
+            "behaviour": "Takes a dict returned by v9_simulation_verdict and returns the sorted list of keys other than 'all_pass' whose value is False; an empty list when all are True. Errors: TypeError if verdict is not a dict; ValueError if its key set is not exactly {'coverage_0', 'coverage_5', 'coverage_10', 'false_admission_0', 'power_10', 'all_pass'}, if any value is not a bool, or if 'all_pass' is inconsistent with the other five values (True while one is False, or False while all are True)."
+          }
+        ],
+        "acceptance_examples": [
+          {
+            "call": "v9_simulation_verdict(2000, {0: 1900, 5: 1900, 10: 1900}, {0: 40, 5: 600, 10: 1600})",
+            "expected": "{'coverage_0': True, 'coverage_5': True, 'coverage_10': True, 'false_admission_0': True, 'power_10': True, 'all_pass': True}"
+          },
+          {
+            "call": "v9_simulation_verdict(2000, {0: 1850, 5: 1950, 10: 1900}, {0: 80, 5: 0, 10: 1480})",
+            "expected": "all True: 1850 is exactly 92.5 %, 1950 exactly 97.5 %, 80 exactly 4 %, 1480 exactly 74 %"
+          },
+          {
+            "call": "v9_simulation_verdict(2000, {0: 1849, 5: 1900, 10: 1900}, {0: 40, 5: 600, 10: 1600})",
+            "expected": "'coverage_0' False (1849 is below 92.5 %), the other four True, 'all_pass' False"
+          },
+          {
+            "call": "v9_simulation_verdict(2000, {0: 1900, 5: 1951, 10: 1900}, {0: 81, 5: 600, 10: 1720})",
+            "expected": "'coverage_5' False (1951 is above 97.5 %), 'false_admission_0' False (81 is above 4 %), 'coverage_0', 'coverage_10' and 'power_10' True (1720 is exactly 86 %), 'all_pass' False"
+          },
+          {
+            "call": "v9_simulation_verdict(2000, {0: 1900, 5: 1900, 10: 1900}, {0: 0, 5: 0, 10: 1721})",
+            "expected": "'power_10' False (1721 is above 86 %: too many admissions at 10 points is also a failure of V9(c) as written), the other four True, 'all_pass' False"
+          },
+          {
+            "call": "v9_simulation_verdict(1999, {0: 1900, 5: 1900, 10: 1900}, {0: 40, 5: 600, 10: 1600})",
+            "expected": "ValueError (n_sims must be 2000)"
+          },
+          {
+            "call": "v9_simulation_verdict(2000, {0: 1900, 10: 1900}, {0: 40, 5: 600, 10: 1600})",
+            "expected": "ValueError (covered lacks key 5)"
+          },
+          {
+            "call": "v9_simulation_verdict(2000, {0: 1900, 5: 1900, 10: 2001}, {0: 40, 5: 600, 10: 1600})",
+            "expected": "ValueError (count above n_sims)"
+          },
+          {
+            "call": "v9_simulation_verdict(2000, {0: 1900.0, 5: 1900, 10: 1900}, {0: 40, 5: 600, 10: 1600})",
+            "expected": "TypeError (a float count)"
+          },
+          {
+            "call": "failed_checks({'coverage_0': False, 'coverage_5': True, 'coverage_10': True, 'false_admission_0': False, 'power_10': True, 'all_pass': False})",
+            "expected": "['coverage_0', 'false_admission_0']"
+          },
+          {
+            "call": "failed_checks({'coverage_0': True, 'coverage_5': True, 'coverage_10': True, 'false_admission_0': True, 'power_10': True, 'all_pass': False})",
+            "expected": "ValueError ('all_pass' inconsistent with the other values)"
+          }
+        ]
+      },
+      "estimated_lines": 70,
+      "risks": [
+        "The tests can pass while the real statistics module is wrong: this module only compares counts with bounds and says nothing about whether the counts came from a correct bootstrap or a correct simulation (H5). A reader may take 'all_pass' as proof that the statistics are sound (H4); the specification must state in the module docstring that it checks only the V9(b) and V9(c) bounds and not the five hand-computed cases of V9(a).",
+        "The inclusive-bound assumption may differ from the maintainer's intention; an off-by-one count at a bound would then pass here and fail in the maintainer's reading. This is why it is an open decision and why the boundary examples are in the acceptance examples.",
+        "The two-sided power bound (74-86 %) makes a result with too much power fail; some readers may regard that as odd, but it is what the quoted text states. The module follows the text and does not interpret it.",
+        "The key set {0, 5, 10} is taken from the conditions in V9(b); if the maintainer adds a condition, the module is wrong until changed."
+      ],
+      "falsifier": "If the statistics code written for T1.6 already makes this comparison inline in fewer than ten lines that the reviewer judges equally clear, the module adds nothing. It also fails if the maintainer's reading of 'at most 4 %' or the ranges is not inclusive, or if two readers given only the specification disagree on the result for any of the boundary examples above."
+    },
+    {
+      "title": "Two-execution comparison of verdicts and categories",
+      "task": "T1.8",
+      "target": {
+        "rule": "PREREG-E0 4 (V4)",
+        "quote": "the two executions give the same verdict and category for every submission of V1, V2, V3, V5 and V6"
+      },
+      "claim": "A pure function that compares the list of (submission, verdict, category) records of two independent executions and lists exactly which submissions differ. It makes the V4 determinism check a fixed, testable procedure, and it refuses to call two executions equal when they did not judge the same set of submissions.",
+      "serves": "T1.8 (runner and artifact writer) and T1.9 (acceptance run with two independent executions): the runner stores for each execution the verdict and category of each submission; the orchestrator passes the two lists to this module and writes its result into REPORT-E0. A difference names the submission, so the maintainer and the reviewer can look at that one case instead of a general failure.",
+      "rule_refs": [
+        {
+          "rule": "PREREG-E0 4",
+          "quote": "separate processes, fresh temporary"
+        },
+        {
+          "rule": "PREREG-E0 2",
+          "quote": "Nothing else is built."
+        },
+        {
+          "rule": "R7",
+          "quote": "All outcomes are recorded."
+        },
+        {
+          "rule": "RUN-7",
+          "quote": "Only an execution made by the orchestrator is a test result"
+        }
+      ],
+      "open_decisions": [
+        "The names of the verdict and category labels are not fixed by the quoted text (V2 uses 'wrong answer' and 'passed'; V5 speaks of 'that limit's category'). The module treats labels as opaque non-empty strings and compares them for equality only; the maintainer fixes the vocabulary elsewhere.",
+        "Whether a submission that appears in one execution and not in the other is a determinism failure or an invalid comparison. The text does not say; the proposal treats it as invalid input (ValueError) so that it cannot be hidden inside a pass, and the maintainer may prefer to count it as a difference.",
+        "How a verdict that depends on timing (V5, close to a limit) is handled if it differs between executions. The text requires the same verdict and category for V5 submissions, so the module reports any difference as a difference and does not excuse it."
+      ],
+      "specification": {
+        "module_name": "execution_comparison.py",
+        "functions": [
+          {
+            "signature": "def compare_executions(first: list[tuple[str, str, str]], second: list[tuple[str, str, str]]) -> dict[str, object]",
+            "behaviour": "Each execution is a list of triples (submission_id, verdict, category), all three non-empty strings. Order within a list is irrelevant. Returns a dict with exactly these keys: 'identical' (bool, True when no submission differs), 'compared' (int, the number of submissions in each execution), 'differences' (list of submission_id strings, sorted in ascending string order, of those whose verdict or category is not equal between the two executions; comparison is exact string equality, case-sensitive, no trimming). Errors: TypeError if first or second is not a list, or an element is not a tuple of length 3; TypeError if any of the three fields is not a str; ValueError if any field is an empty string; ValueError if either list is empty (determinism cannot be shown on zero submissions); ValueError if a submission_id occurs twice within one list; ValueError if the two lists do not contain exactly the same set of submission_ids. The inputs are not modified."
+          },
+          {
+            "signature": "def category_counts(execution: list[tuple[str, str, str]]) -> dict[str, int]",
+            "behaviour": "Returns, for one execution, the number of submissions per (verdict) label, as a dict whose keys are the verdict strings found and whose values are positive counts adding up to the length of the list. Validation of the list is the same as for one argument of compare_executions (TypeError and ValueError cases there, including the empty list and duplicate ids). It does not judge whether the counts are the right ones; it only supports the report of V1 and V2 where 'every reference solution is judged passed: 100 %' is read off the counts."
+          }
+        ],
+        "acceptance_examples": [
+          {
+            "call": "compare_executions([('s1', 'passed', 'none'), ('s2', 'wrong answer', 'none')], [('s2', 'wrong answer', 'none'), ('s1', 'passed', 'none')])",
+            "expected": "{'identical': True, 'compared': 2, 'differences': []}"
+          },
+          {
+            "call": "compare_executions([('s1', 'passed', 'none'), ('s2', 'not passed', 'timeout')], [('s1', 'passed', 'none'), ('s2', 'not passed', 'memory')])",
+            "expected": "{'identical': False, 'compared': 2, 'differences': ['s2']}  (same verdict, different category)"
+          },
+          {
+            "call": "compare_executions([('b', 'passed', 'none'), ('a', 'passed', 'none')], [('b', 'wrong answer', 'none'), ('a', 'wrong answer', 'none')])",
+            "expected": "{'identical': False, 'compared': 2, 'differences': ['a', 'b']}  (sorted)"
+          },
+          {
+            "call": "compare_executions([('s1', 'passed', 'none')], [('s1', 'Passed', 'none')])",
+            "expected": "{'identical': False, 'compared': 1, 'differences': ['s1']}  (case-sensitive)"
+          },
+          {
+            "call": "compare_executions([], [])",
+            "expected": "ValueError (empty executions)"
+          },
+          {
+            "call": "compare_executions([('s1', 'passed', 'none')], [('s2', 'passed', 'none')])",
+            "expected": "ValueError (different sets of submissions)"
+          },
+          {
+            "call": "compare_executions([('s1', 'passed', 'none'), ('s1', 'passed', 'none')], [('s1', 'passed', 'none'), ('s1', 'passed', 'none')])",
+            "expected": "ValueError (duplicate submission_id)"
+          },
+          {
+            "call": "compare_executions([('s1', 'passed', '')], [('s1', 'passed', 'none')])",
+            "expected": "ValueError (empty category)"
+          },
+          {
+            "call": "compare_executions([('s1', 'passed', None)], [('s1', 'passed', 'none')])",
+            "expected": "TypeError (category is not a str)"
+          },
+          {
+            "call": "category_counts([('s1', 'passed', 'none'), ('s2', 'passed', 'none'), ('s3', 'wrong answer', 'none')])",
+            "expected": "{'passed': 2, 'wrong answer': 1}"
+          }
+        ]
+      },
+      "estimated_lines": 65,
+      "risks": [
+        "Two executions that agree on a wrong verdict pass V4: determinism is not correctness, and a reader who sees 'identical: True' may think the verifier is right (H4, H5). The docstring and the report line built from the result must say that V1, V2, V3, V5 and V6 decide correctness and V4 only equality.",
+        "Because labels are opaque, an execution that reports 'passed' for every submission, including the wrong ones, gives identical: True twice. Only V1 and V2 catch that; the module cannot.",
+        "A harness that reads the first execution's output and copies it as the second would give identical: True. The module cannot tell separate processes from a copy; the separation is the orchestrator's duty under PREREG-E0 4, and the reviewer's probes (V7) are the check.",
+        "Sorting by string order may differ from the order a reader expects (for example 's10' before 's2'); the tests fix the order explicitly."
+      ],
+      "falsifier": "If the runner of T1.8 already stores a content hash of each execution's verdict table and the maintainer accepts hash equality as the V4 check, this module adds only the names of the differing submissions and may not be worth building. It also fails if a reviewer builds two executions that differ in some submission's verdict or category and the module reports 'identical': True."
+    }
+  ]
+}

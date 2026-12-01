@@ -1,0 +1,41 @@
+{
+  "assumptions": "Open decisions that are duplicates of another listed identifier are given the same status as the original. A decision is marked settled only where a quoted clause fixes the value or the procedure itself; where the text fixes a goal but not the mechanism (percentile definition, resampling draw order, label strings, seed derivation, label vocabulary), it is marked open. Whether a module that compares two executions belongs to the 'runner and artifact writer' of PREREG-E0 2 is a classification the quoted text does not make, so it is open. I checked the example values of P1 by hand where feasible (percentile_interval on 41 and 2,000 points, task_differences, observed_difference, the 10-task and 200-task examples) and found them consistent with the specification. I did not verify the 150-line limit, which can only be measured on the built module.",
+  "conflicts": [
+    {"id": "P1-B-RC1", "status": "resolved", "note": "The 1e-9 tolerance is gone and compare() tests observed_exact >= Fraction(1, 20) on an exact Fraction, which matches 'at least 5 percentage points'; examples sit at exactly 5 points (admit) and 4.5 points (below_threshold)."},
+    {"id": "P4-A-RC1", "status": "resolved", "note": "The revised compare_executions returns a roster id present in one execution and absent from the other as a difference with identical False, instead of raising, which follows V4."},
+    {"id": "P4-A-RC2", "status": "resolved", "note": "The missing-submission choice is no longer listed as open and the specification follows V4, so the text is followed as RUN-12 requires."},
+    {"id": "P4-B-RC1", "status": "resolved", "note": "Same defect as P4-A-RC1: the revised specification reports a submission absent from one execution as a V4 failure that is returned and recorded, not an exception."}
+  ],
+  "new_findings": [],
+  "decisions": [
+    {"id": "P1-OD-1", "status": "open", "rule": "", "quote": ""},
+    {"id": "P1-OD-2", "status": "open", "rule": "", "quote": ""},
+    {"id": "P1-OD-3", "status": "open", "rule": "", "quote": ""},
+    {"id": "P1-OD-4", "status": "open", "rule": "", "quote": ""},
+    {"id": "P1-OD-5", "status": "open", "rule": "", "quote": ""},
+    {"id": "P1-OD-6", "status": "open", "rule": "", "quote": ""},
+    {"id": "P1-OD-7", "status": "open", "rule": "", "quote": ""},
+    {"id": "P1-OD-8", "status": "settled", "rule": "CHARTER 6", "quote": "is ≥ 5 percentage points absolute"},
+    {"id": "P1-OD-9", "status": "open", "rule": "", "quote": ""},
+    {"id": "P1-OD-10", "status": "settled", "rule": "CHARTER 6", "quote": "is ≥ 5 percentage points absolute"},
+    {"id": "P1-OD-11", "status": "open", "rule": "", "quote": ""},
+    {"id": "P1-OD-12", "status": "settled", "rule": "CHARTER 6", "quote": "is ≥ 5 percentage points absolute"},
+    {"id": "P1-OD-13", "status": "open", "rule": "", "quote": ""},
+    {"id": "P1-OD-14", "status": "open", "rule": "", "quote": ""},
+    {"id": "P1-OD-15", "status": "open", "rule": "", "quote": ""},
+    {"id": "P4-OD-1", "status": "open", "rule": "", "quote": ""},
+    {"id": "P4-OD-2", "status": "open", "rule": "", "quote": ""},
+    {"id": "P4-OD-3", "status": "open", "rule": "", "quote": ""},
+    {"id": "P4-OD-4", "status": "open", "rule": "", "quote": ""},
+    {"id": "P4-OD-5", "status": "open", "rule": "", "quote": ""},
+    {"id": "P4-OD-6", "status": "settled", "rule": "PREREG-E0 4", "quote": "the two executions give the same verdict and category for every submission of V1, V2, V3, V5 and V6"},
+    {"id": "P4-OD-7", "status": "open", "rule": "", "quote": ""},
+    {"id": "P4-OD-8", "status": "open", "rule": "", "quote": ""}
+  ],
+  "ranking": [
+    {"proposal": "P1", "rank": 1, "reason": "It implements a component PREREG-E0 2 lists by name (statistics), follows METHOD 6.1 and CHARTER 6 closely, and its specification pins exact values and boundary cases so hidden tests with known answers are possible; its many open decisions are disclosed and do not block a build that follows the stated defaults. The 150-line limit is the main build risk."},
+    {"proposal": "P4", "rank": 2, "reason": "It is small (about 75 lines), fully testable by known answers and follows V4 after revision, but its value for T1.8 and T1.9 is modest and whether it is a component of the runner or an extra item under 'Nothing else is built' is left open, as it was for the withdrawn P4 of cycle 1."}
+  ],
+  "vetoes": [],
+  "falsifier": "Choosing P1 first was wrong if the built module exceeds 150 lines or needs a helper that breaks RUN-4, or if the tester's tests and the hidden tests, both written from the specification alone, disagree on exact interval values or on the label at the 5-point boundary. That would show the specification does not determine the resampling order or the percentile definition well enough, and that the smaller P4 should have gone first."
+}

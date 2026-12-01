@@ -1,0 +1,423 @@
+{
+  "built": [
+    {
+      "cycle": 1,
+      "module": "budget_meter.py",
+      "sha256": "aa5195e4959b9002db747d28a5532bbeb920a8f6d78423cd6cb2646b0dcf56bf",
+      "task": "T1.5",
+      "title": "Budget meter: call charge, pre-flight check and usage recording"
+    },
+    {
+      "cycle": 2,
+      "module": "paired_bootstrap.py",
+      "sha256": "2d6ec8d0fc70219e73b2af1321faf307bff438ec612a1768893534ad648fa749",
+      "task": "T1.6",
+      "title": "Paired bootstrap interval and comparison label (METHOD 6.1)"
+    }
+  ],
+  "counters": {
+    "1": {
+      "code": 1,
+      "execution": 2,
+      "proposal": 4,
+      "ranking": 2,
+      "retrospective": 3,
+      "review": 8,
+      "revision": 4,
+      "selection": 1,
+      "specification": 1,
+      "test": 2
+    },
+    "2": {
+      "code": 1,
+      "execution": 4,
+      "proposal": 4,
+      "ranking": 2,
+      "review": 8,
+      "revision": 4,
+      "selection": 1,
+      "specification": 1,
+      "test": 2
+    }
+  },
+  "labels": {
+    "1": {
+      "P1": "P1/c1/proposal-04",
+      "P2": "P1/c1/proposal-01",
+      "P3": "P1/c1/proposal-03",
+      "P4": "P1/c1/proposal-02"
+    },
+    "2": {
+      "P1": "P1/c2/proposal-01",
+      "P2": "P1/c2/proposal-02",
+      "P3": "P1/c2/proposal-03",
+      "P4": "P1/c2/proposal-04"
+    }
+  },
+  "ods": {
+    "1": {
+      "P1": [
+        {
+          "from": "author",
+          "id": "P1-OD-1",
+          "text": "Unit of the run and experiment caps when the charge unit is total tokens: METHOD 2 makes caps 'in currency' while a local member makes the unit tokens. The module compares all three limits in the same unit as the charge; the maintainer decides how currency caps apply in a token-unit experiment."
+        },
+        {
+          "from": "author",
+          "id": "P1-OD-2",
+          "text": "The values of the per-task budget, run cap and experiment cap, and the price table, are fixed in each prereg; the module takes them as arguments and fixes none."
+        },
+        {
+          "from": "author",
+          "id": "P1-OD-3",
+          "text": "Whether a stopped meter (usage above bound) stops only the task or the whole run: PREREG-E0 V8(d) says 'stops the run'; the module keeps the stopped flag across new_task and new_run, so a stopped meter blocks the next run too until the maintainer builds a new state with make_state."
+        },
+        {
+          "from": "author",
+          "id": "P1-OD-4",
+          "text": "Order of the refusal reasons when several apply: V8(b) requires each of the three refusals but fixes no precedence. The module reports stop_flag, then stopped, then task_budget, then run_cap, then experiment_cap."
+        },
+        {
+          "from": "author",
+          "id": "P1-OD-5",
+          "text": "Reading of 'reported usage exceeds its bound' in V8(d): the module compares the aggregate charge in the budget unit with the bound, not the input and output token counts separately."
+        },
+        {
+          "from": "reviewer A",
+          "id": "P1-OD-6",
+          "text": "Unit of the run and experiment caps when the charge unit is total tokens (listed by the proposal)."
+        },
+        {
+          "from": "reviewer A",
+          "id": "P1-OD-7",
+          "text": "Whether a stopped meter stops only the task or the whole run (listed by the proposal)."
+        },
+        {
+          "from": "reviewer A",
+          "id": "P1-OD-8",
+          "text": "Order in which the three caps are reported when several are exceeded: V8(b) requires each of the three refusals but fixes no precedence. The module silently fixes task_budget, then run_cap, then experiment_cap, and also fixes stop_flag before stopped."
+        },
+        {
+          "from": "reviewer A",
+          "id": "P1-OD-9",
+          "text": "When run_spent resets. The text defines run and experiment caps but no run boundary, and the module has no function for it."
+        },
+        {
+          "from": "reviewer B",
+          "id": "P1-OD-10",
+          "text": "The module compares reported usage with the bound as an aggregate charge in the budget unit, not per token component. V8(d) leaves this reading open, and the proposal does not list it as a decision."
+        }
+      ],
+      "P2": [
+        {
+          "from": "author",
+          "id": "P2-OD-1",
+          "text": "Percentile convention for the 2.5th and 97.5th percentiles: the text does not say whether to interpolate or to take an order statistic. The module assumes the nearest-rank order statistic (see the specification); the maintainer may choose another and V9(b) coverage depends on the choice."
+        },
+        {
+          "from": "author",
+          "id": "P2-OD-2",
+          "text": "Precedence between outcomes when more than one applies. The module assumes: deterministic, then harm, then admit, then below_threshold, then includes_zero; a zero-width interval below 0 is therefore labelled deterministic and its sign is visible only through 'diff'."
+        },
+        {
+          "from": "author",
+          "id": "P2-OD-3",
+          "text": "Floor and ceiling are tested on all arms of the experiment by experiment_range_flag and not by the two-arm function. The module assumes that 'ceiling' means every arm above 95 %, as 'floor' is stated for all arms, and that a score is a fraction of tasks solved."
+        },
+        {
+          "from": "author",
+          "id": "P2-OD-4",
+          "text": "Exact decimal reading of scores (Fraction(str(v))) and exact comparison with 1/20 and 19/20, with no tolerance; the maintainer may prefer another reading of floating-point scores."
+        },
+        {
+          "from": "author",
+          "id": "P2-OD-5",
+          "text": "The resampling procedure: rng.randrange(n) once per index, in order, with integer sums. The text fixes only that the generator is seeded; every reported interval (R23) depends on this procedure and a change of it changes every interval."
+        },
+        {
+          "from": "author",
+          "id": "P2-OD-6",
+          "text": "The number of resamples is fixed at 2,000 in decide_comparison; bootstrap_interval accepts other values from 41, for tests only."
+        },
+        {
+          "from": "author",
+          "id": "P2-OD-7",
+          "text": "How the V9 simulations are run in reasonable time; the module makes no claim about speed."
+        },
+        {
+          "from": "author",
+          "id": "P2-OD-8",
+          "text": "The label vocabulary beyond the five names of V9(a), in particular the dict keys and the values 'floor', 'ceiling' and 'none' of experiment_range_flag."
+        },
+        {
+          "from": "author",
+          "id": "P2-OD-9",
+          "text": "Whether n below 200 tasks is an error or only flagged. The charter fixes 'never fewer than 200 tasks' for held-out experiments but V9 and calibration use other sizes; the module flags with n_below_200 and does not refuse."
+        },
+        {
+          "from": "reviewer A",
+          "id": "P2-OD-10",
+          "text": "Percentile convention (listed by the proposal)."
+        },
+        {
+          "from": "reviewer A",
+          "id": "P2-OD-11",
+          "text": "Precedence between outcomes (listed by the proposal)."
+        },
+        {
+          "from": "reviewer A",
+          "id": "P2-OD-12",
+          "text": "Meaning of ceiling, all arms or any arm (listed by the proposal)."
+        },
+        {
+          "from": "reviewer A",
+          "id": "P2-OD-13",
+          "text": "Whether the floor and ceiling test belongs to a two-arm function at all, or to the experiment-level report."
+        },
+        {
+          "from": "reviewer A",
+          "id": "P2-OD-14",
+          "text": "The resampling procedure itself (rng.randrange per index, draw order, fsum). The text fixes only that the generator is seeded; the module fixes the procedure silently, and reproducibility of reported intervals (R23) depends on it."
+        },
+        {
+          "from": "reviewer A",
+          "id": "P2-OD-15",
+          "text": "The label vocabulary beyond the five names of V9(a), in particular 'uninformative' and the dict keys, is the module's own."
+        },
+        {
+          "from": "reviewer B",
+          "id": "P2-OD-16",
+          "text": "That the floor and ceiling test uses only the means of the two compared arms. This is not listed; the listed decision covers only 'all arms' against 'any arm' for the ceiling."
+        },
+        {
+          "from": "reviewer B",
+          "id": "P2-OD-17",
+          "text": "That the number of resamples can be changed from the fixed 2,000 through a parameter."
+        }
+      ],
+      "P3": [
+        {
+          "from": "author",
+          "id": "P3-OD-1",
+          "text": "Percentile definition: the text fixes the 2.5th and 97.5th percentiles but not how they are computed on 2,000 values. The proposal uses nearest-rank (the 50th and 1950th smallest resampled means); linear interpolation is the alternative. The maintainer confirms one before V9 is run."
+        },
+        {
+          "from": "author",
+          "id": "P3-OD-2",
+          "text": "Resampling procedure: the text fixes only that the generator is seeded. The proposal draws each resample with rng.choices(range(n), k=n) and orders the resamples as drawn; this procedure decides every reported interval and is confirmed by the maintainer."
+        },
+        {
+          "from": "author",
+          "id": "P3-OD-3",
+          "text": "Zero-width interval below 0: the module labels it 'deterministic', as CHARTER 6 says, and reports entirely_below_zero True beside it; the maintainer decides whether such a result is also recorded as harm."
+        },
+        {
+          "from": "author",
+          "id": "P3-OD-4",
+          "text": "Whether ceiling '(> 95 %)' means all arms or any arm: compare takes a required argument ceiling_rule ('all' or 'any') with no default, so the module does not settle it."
+        },
+        {
+          "from": "author",
+          "id": "P3-OD-5",
+          "text": "The bootstrap seed of each real experiment is fixed in its prereg; the module takes it as an argument and fixes no value."
+        },
+        {
+          "from": "author",
+          "id": "P3-OD-6",
+          "text": "Whether the minimum of 2 runs per task and arm and of 200 tasks is enforced here or by the runner: the module returns n_tasks and min_runs and enforces neither."
+        },
+        {
+          "from": "reviewer A",
+          "id": "P3-OD-7",
+          "text": "Percentile definition (listed by the proposal)."
+        },
+        {
+          "from": "reviewer A",
+          "id": "P3-OD-8",
+          "text": "Precedence of 'deterministic' over 'harm' (listed by the proposal)."
+        },
+        {
+          "from": "reviewer A",
+          "id": "P3-OD-9",
+          "text": "Whether ceiling means all arms or any arm (listed by the proposal as not implemented)."
+        },
+        {
+          "from": "reviewer A",
+          "id": "P3-OD-10",
+          "text": "The resampling procedure (rng.randrange per index in order, nearest-rank indices 49 and 1949). The text fixes only that the generator is seeded; the procedure decides every reported interval and is chosen silently."
+        },
+        {
+          "from": "reviewer A",
+          "id": "P3-OD-11",
+          "text": "Whether runs may differ in number between arms for a task, and whether the minimum of 2 runs is enforced here or by the runner."
+        },
+        {
+          "from": "reviewer B",
+          "id": "P3-OD-12",
+          "text": "That compare() reports a decision for floor and ceiling comparisons without marking them uninformative. The proposal defers the ceiling definition but silently settles that floor and ceiling do not affect the returned decision."
+        }
+      ]
+    },
+    "2": {
+      "P1": [
+        {
+          "from": "author",
+          "id": "P1-OD-1",
+          "text": "Percentile definition for the 2.5th and 97.5th percentiles of 2,000 resampled means. The texts do not fix one. Default proposed: linear interpolation between closest ranks, position h = (B - 1) * p on the sorted means."
+        },
+        {
+          "from": "author",
+          "id": "P1-OD-2",
+          "text": "Whether a zero-width interval lying below 0 should also be reported as harm. CHARTER 6 labels it 'deterministic'. The module returns 'deterministic' and leaves the sign visible in 'observed'."
+        },
+        {
+          "from": "author",
+          "id": "P1-OD-3",
+          "text": "Whether the module should reject tasks with fewer than 2 runs (CHARTER 6 requires at least 2 independent runs per task and arm in an experiment). Default proposed: it does not reject them, because V9 simulates one outcome per task. The prereg check belongs to the caller."
+        },
+        {
+          "from": "author",
+          "id": "P1-OD-4",
+          "text": "Reading of the ceiling clause of CHARTER 6: the module reads 'ceiling (> 95 %)' as every arm > 0.95, by parallel with 'in all arms' after 'floor'; the other reading is any arm > 0.95. The maintainer chooses."
+        },
+        {
+          "from": "author",
+          "id": "P1-OD-5",
+          "text": "Label names: the texts name no labels except 'deterministic'. The module uses 'admit', 'interval_includes_zero', 'below_threshold', 'deterministic' and 'harm' after the words of PREREG-E0 4 V9 (a), with the CHARTER 6 word 'deterministic' for the V9 (a) outcome 'zero width'."
+        },
+        {
+          "from": "author",
+          "id": "P1-OD-6",
+          "text": "Resampling method: METHOD 6.1 says only 'Resample tasks with replacement'. The module fixes rng.randrange(n) called n times per resample, resamples drawn in sequence, and task ids in ascending sorted order for the mapping of index to task. A faster method (for example drawing counts for binary differences) would change exact interval values and the run time of V9."
+        },
+        {
+          "from": "author",
+          "id": "P1-OD-7",
+          "text": "Seeds: the module takes one seed per call. How the 2,000 simulated experiments of V9 (b) and (c) derive their bootstrap seeds from 20261129, which PREREG-E0 5 fixes only as the seed of the simulations, is decided by the maintainer and implemented by the caller. meets_rule_against_both uses the same seed, and so the same resampled indices, for D against B and D against C; whether separate seeds are wanted is also the maintainer's choice."
+        },
+        {
+          "from": "author",
+          "id": "P1-OD-8",
+          "text": "Threshold: the 5-point rule is applied exactly to observed_exact with no tolerance. Whether any tolerance is wanted for scores that are not 0 or 1 is left to the maintainer; the module sets none."
+        },
+        {
+          "from": "reviewer A",
+          "id": "P1-OD-9",
+          "text": "Reading the ceiling clause of CHARTER 6 as 'every arm > 0.95' rather than 'any arm > 0.95'."
+        },
+        {
+          "from": "reviewer A",
+          "id": "P1-OD-10",
+          "text": "The 1e-9 tolerance at the 5-point threshold of CHARTER 6."
+        },
+        {
+          "from": "reviewer A",
+          "id": "P1-OD-11",
+          "text": "Using the same seed, and therefore the same resampled indices, for the D-vs-B and D-vs-C comparisons in superadditive(), and how the bootstrap seeds of the 2,000 simulated experiments of V9 are derived from 20261129. PREREG-E0 5 fixes only the seed of the simulations."
+        },
+        {
+          "from": "reviewer B",
+          "id": "P1-OD-12",
+          "text": "The tolerance of 1e-9 at the 5-point threshold."
+        },
+        {
+          "from": "reviewer B",
+          "id": "P1-OD-13",
+          "text": "The names of the five labels (the texts name none apart from 'deterministic')."
+        },
+        {
+          "from": "reviewer B",
+          "id": "P1-OD-14",
+          "text": "The resampling method (randrange once per draw, n draws per resample, B resamples in sequence) and the sorting of task ids that fixes which index maps to which task: METHOD 6.1 says only 'Resample tasks with replacement'."
+        },
+        {
+          "from": "reviewer B",
+          "id": "P1-OD-15",
+          "text": "How a per-experiment seed is derived from 20261129 in V9(b) and V9(c), and the use of the same seed for both comparisons in superadditive()."
+        }
+      ],
+      "P4": [
+        {
+          "from": "author",
+          "id": "P4-OD-1",
+          "text": "The names of the verdict and category labels are not fixed by the quoted text (V2 says 'judged wrong answer', V3 says 'not passed, with the expected category', V5 says 'that limit's category'). The module treats labels as opaque strings and compares them for equality only; the examples use verdict 'passed' or 'not passed' and a category such as 'wrong answer', 'timeout' or 'memory', with the empty string for no category, and the maintainer fixes the vocabulary elsewhere."
+        },
+        {
+          "from": "author",
+          "id": "P4-OD-2",
+          "text": "Where the roster of expected submission ids comes from. The module requires it as an argument and cannot check that it was fixed before the executions; the orchestrator is to take it from the fixed list of fixtures and probes, and the reviewer checks this (V7)."
+        },
+        {
+          "from": "author",
+          "id": "P4-OD-3",
+          "text": "Whether a submission_id that occurs twice within one execution is invalid input or a V4 difference. The text does not say; the module raises ValueError, because two records for one id make the comparison ambiguous, and the maintainer may prefer to count it as a difference."
+        },
+        {
+          "from": "author",
+          "id": "P4-OD-4",
+          "text": "Whether this module belongs to the runner of T1.8 or to the acceptance report of T1.9, since PREREG-E0 2 ends 'Nothing else is built.' The module is stated to be part of the runner and artifact writer, and the maintainer may rule otherwise."
+        },
+        {
+          "from": "reviewer B",
+          "id": "P4-OD-5",
+          "text": "The vocabulary of verdict and category labels and the sentinel 'none' for a passed submission (the proposal lists the vocabulary but not the sentinel)."
+        },
+        {
+          "from": "reviewer B",
+          "id": "P4-OD-6",
+          "text": "Whether a mismatch of the set of submissions is a difference (the proposal lists it, but see the rule conflict)."
+        },
+        {
+          "from": "reviewer B",
+          "id": "P4-OD-7",
+          "text": "Whether the function belongs to the runner of T1.8 or to the acceptance report of T1.9, since PREREG-E0 2 lists 'runner and artifact writer' and ends 'Nothing else is built.'"
+        },
+        {
+          "from": "reviewer B",
+          "id": "P4-OD-8",
+          "text": "Where the roster of expected submission ids comes from."
+        }
+      ]
+    }
+  },
+  "prompts": 24,
+  "regulation": {
+    "1": "a3acaf82555d7af2e4b03c33f4210c7de103017555c45d67bfe374b13a3506ae",
+    "2": "91a3a9b72c5fdf5c4a9e39bb7945cdbed83238b0c6ecb81fe25ccbd21e930de8",
+    "3": "2c346e5b29abfca4e9244d7d5f8f5c2d2f429279fa1c4c68a13759583c117322"
+  },
+  "reviewers": {
+    "1": {
+      "C-H": "B",
+      "C-S": "A"
+    },
+    "2": {
+      "C-H": "A",
+      "C-S": "B"
+    }
+  },
+  "rules": {
+    "change-rules.json": "f8e7767abc2083fc1858589a9ff8137a591803281bca6c37a33682913d7f64e9",
+    "enforcement.json": "489e9007fb925ae0c0c7244be832a81ee7a211a02a31ddc1d8fd162fca9f0b5f",
+    "fixed-rules-build.md": "d208cc56becdd08258047dd5d6ef05a0f032e851907558bcd880811cb8ae321e",
+    "fixed-rules.md": "8f523701b2ede028613094ac90907efc5352c4c6d770c5379b80e8162d5a72aa",
+    "run-rules.md": "625ff216222fd931ebbb1c3785d6921391540deacd4c8ac5578cc7eef34800ba",
+    "sections.json": "813bcce5d63c1c2331ef48993e3021e48ce1176ede34e5d91f5996b95fdcea81"
+  },
+  "selected": {
+    "1": {
+      "label": "P1",
+      "module": "budget_meter.py",
+      "outcome": "built and verified: budget_meter.py for task T1.5; the tester's tests pass 121 of 121 at the first execution; the hidden tests pass 30 of 30; of 40 mechanical mutants the tester's tests reject 38 and the hidden tests 35",
+      "task": "T1.5",
+      "title": "Budget meter: call charge, pre-flight check and usage recording"
+    },
+    "2": {
+      "label": "P1",
+      "module": "paired_bootstrap.py",
+      "outcome": "built, with one failure left open: paired_bootstrap.py for task T1.6; the coder's first module was refused by the module gate (154 lines) and restated once (147 lines); the tester's tests pass 102 of 103 on it; the debugger was refused by the budget rule (RUN-11), so the failing test was neither corrected nor set aside; the hidden tests pass 30 of 30; of 40 mechanical mutants the tester's tests reject 36 and the hidden tests 35 (corrected count)",
+      "task": "T1.6",
+      "title": "Paired bootstrap interval and comparison label (METHOD 6.1)"
+    }
+  }
+}

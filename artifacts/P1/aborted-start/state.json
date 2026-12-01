@@ -1,0 +1,20 @@
+{
+  "built": [],
+  "counters": {},
+  "labels": {},
+  "ods": {},
+  "prompts": 2,
+  "regulation": {
+    "1": "a3acaf82555d7af2e4b03c33f4210c7de103017555c45d67bfe374b13a3506ae"
+  },
+  "reviewers": {},
+  "rules": {
+    "change-rules.json": "f8e7767abc2083fc1858589a9ff8137a591803281bca6c37a33682913d7f64e9",
+    "enforcement.json": "489e9007fb925ae0c0c7244be832a81ee7a211a02a31ddc1d8fd162fca9f0b5f",
+    "fixed-rules-build.md": "d208cc56becdd08258047dd5d6ef05a0f032e851907558bcd880811cb8ae321e",
+    "fixed-rules.md": "8f523701b2ede028613094ac90907efc5352c4c6d770c5379b80e8162d5a72aa",
+    "run-rules.md": "625ff216222fd931ebbb1c3785d6921391540deacd4c8ac5578cc7eef34800ba",
+    "sections.json": "813bcce5d63c1c2331ef48993e3021e48ce1176ede34e5d91f5996b95fdcea81"
+  },
+  "selected": {}
+}

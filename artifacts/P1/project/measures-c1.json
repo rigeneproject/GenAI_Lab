@@ -1,0 +1,276 @@
+{
+ "cycle": 1,
+ "regulation": {
+  "proposals_per_generator": 2,
+  "search_partition": "off",
+  "directors": 2,
+  "retrospective": "on",
+  "tester_traceability": "off",
+  "debug_rounds_max": 2,
+  "hidden_tests_max": 30
+ },
+ "drafts_first_attempt": 12,
+ "drafts_valid_first_attempt": 12,
+ "drafts_invalid": [],
+ "refusals": [
+  {
+   "ref": "c1/V.verifier.a1",
+   "reason": "budget: 1062584 tokens in the cycle and 1062584 in the run (RUN-11)"
+  },
+  {
+   "ref": "c1/R.retro.a1",
+   "reason": "optional seat skipped: 1142599 tokens is 80 % of the cycle budget or more"
+  }
+ ],
+ "proposals": 4,
+ "proposal_tasks": [
+  "T1.6",
+  "T1.9",
+  "T1.6",
+  "T1.5"
+ ],
+ "distinct_targets_share": 0.75,
+ "tasks_shared_by_generators": [
+  "T1.6"
+ ],
+ "quotes_found": {
+  "targets": "4 of 4",
+  "conflicts": "2 of 3",
+  "findings": "2 of 2",
+  "settlements": "22 of 22"
+ },
+ "defects": 46,
+ "defects_by_severity": {
+  "blocking": 1,
+  "major": 14,
+  "minor": 31
+ },
+ "defects_with_counterexample": 43,
+ "rule_conflicts": 3,
+ "rule_conflicts_verified": 2,
+ "withdrawn": 1,
+ "responses": {
+  "changed_spec": 29,
+  "disclosed_only": 6,
+  "rejected": 2
+ },
+ "responses_unverified": 1,
+ "strongest_answered": "6 of 6",
+ "strongest_by_decision": {
+  "changed_spec": 6,
+  "disclosed_only": 0,
+  "rejected": 0
+ },
+ "first_choices": [
+  "P1",
+  "P1"
+ ],
+ "directors_agree": true,
+ "vetoes": 0,
+ "conflicts_standing": 0,
+ "director_new_findings": 24,
+ "decisions": {
+  "settled_verified": 22,
+  "settled_unverified": 0,
+  "open": 56
+ },
+ "selected": "P1",
+ "open_decisions_of_selected": [
+  {
+   "from": "author",
+   "id": "P1-OD-1",
+   "settled_by_quotation": false,
+   "text": "Unit of the run and experiment caps when the charge unit is total tokens: METHOD 2 makes caps 'in currency' while a local member makes the unit tokens. The module compares all three limits in the same unit as the charge; the maintainer decides how currency caps apply in a token-unit experiment."
+  },
+  {
+   "from": "author",
+   "id": "P1-OD-4",
+   "settled_by_quotation": false,
+   "text": "Order of the refusal reasons when several apply: V8(b) requires each of the three refusals but fixes no precedence. The module reports stop_flag, then stopped, then task_budget, then run_cap, then experiment_cap."
+  },
+  {
+   "from": "author",
+   "id": "P1-OD-5",
+   "settled_by_quotation": false,
+   "text": "Reading of 'reported usage exceeds its bound' in V8(d): the module compares the aggregate charge in the budget unit with the bound, not the input and output token counts separately."
+  },
+  {
+   "from": "reviewer A",
+   "id": "P1-OD-6",
+   "settled_by_quotation": false,
+   "text": "Unit of the run and experiment caps when the charge unit is total tokens (listed by the proposal)."
+  },
+  {
+   "from": "reviewer A",
+   "id": "P1-OD-8",
+   "settled_by_quotation": false,
+   "text": "Order in which the three caps are reported when several are exceeded: V8(b) requires each of the three refusals but fixes no precedence. The module silently fixes task_budget, then run_cap, then experiment_cap, and also fixes stop_flag before stopped."
+  },
+  {
+   "from": "reviewer B",
+   "id": "P1-OD-10",
+   "settled_by_quotation": false,
+   "text": "The module compares reported usage with the bound as an aggregate charge in the budget unit, not per token component. V8(d) leaves this reading open, and the proposal does not list it as a decision."
+  }
+ ],
+ "executions": {
+  "member-r0": {
+   "total": 121,
+   "passed": 121,
+   "failed": 0,
+   "error": 0,
+   "returncode": 0,
+   "module_sha256": "aa5195e4959b9002db747d28a5532bbeb920a8f6d78423cd6cb2646b0dcf56bf",
+   "tests_sha256": "11f02699870634d6b5889e89a60c8e376c993c97e8f61b4035a242705edcc902",
+   "deselected": []
+  },
+  "hidden": {
+   "total": 30,
+   "passed": 30,
+   "failed": 0,
+   "error": 0,
+   "returncode": 0,
+   "module_sha256": "aa5195e4959b9002db747d28a5532bbeb920a8f6d78423cd6cb2646b0dcf56bf",
+   "tests_sha256": "e6e3897e1eb2576d2471a7a75edc26c2fc99998b26918a08645d6966a3dad054",
+   "deselected": []
+  }
+ },
+ "debug_rounds": 0,
+ "mutation": {
+  "mutants": 40,
+  "killed": {
+   "member": 38,
+   "hidden": 35
+  },
+  "scores": {
+   "member": 0.95,
+   "hidden": 0.875
+  }
+ },
+ "mutation_gap": -0.075,
+ "agent_runs": 12,
+ "cycle_tokens": 1230026,
+ "agent_seconds": 1619,
+ "over_time_limit": [],
+ "phase_seconds": {
+  "1": 295,
+  "2": 293,
+  "3": 285,
+  "4": 212,
+  "5": 1,
+  "6": 134,
+  "7": 154,
+  "8": 84,
+  "9": 0
+ },
+ "usage": [
+  {
+   "ref": "c1/G-H.generator.a1",
+   "seq": 8,
+   "agent": "a5a2da518b9f22dc8",
+   "model": "sonnet",
+   "ms": 118287,
+   "tokens": 91175,
+   "tools": 2
+  },
+  {
+   "ref": "c1/G-S.generator.a1",
+   "seq": 12,
+   "agent": "acff605e663ebc9c6",
+   "model": "opus",
+   "ms": 158205,
+   "tokens": 92512,
+   "tools": 2
+  },
+  {
+   "ref": "c1/C-H.critic.a1",
+   "seq": 22,
+   "agent": "aa29cc76cec98bd06",
+   "model": "opus",
+   "ms": 170478,
+   "tokens": 109398,
+   "tools": 3
+  },
+  {
+   "ref": "c1/C-S.critic.a1",
+   "seq": 28,
+   "agent": "a90eef71ade02d90a",
+   "model": "sonnet",
+   "ms": 216056,
+   "tokens": 121211,
+   "tools": 3
+  },
+  {
+   "ref": "c1/G-H.reviser.a1",
+   "seq": 38,
+   "agent": "a5e9888b8e762eba8",
+   "model": "sonnet",
+   "ms": 158582,
+   "tokens": 113441,
+   "tools": 3
+  },
+  {
+   "ref": "c1/G-S.reviser.a1",
+   "seq": 39,
+   "agent": "a707d140bb3bfa0cf",
+   "model": "opus",
+   "ms": 244183,
+   "tokens": 121519,
+   "tools": 3
+  },
+  {
+   "ref": "c1/D-2.director.a1",
+   "seq": 52,
+   "agent": "a95adc6bbb6456a46",
+   "model": "opus",
+   "ms": 108551,
+   "tokens": 125692,
+   "tools": 4
+  },
+  {
+   "ref": "c1/D-1.director.a1",
+   "seq": 55,
+   "agent": "a29e6b5d8552b3660",
+   "model": "sonnet",
+   "ms": 155607,
+   "tokens": 137452,
+   "tools": 4
+  },
+  {
+   "ref": "c1/K.coder.a1",
+   "seq": 67,
+   "agent": "a559e9e5d7440851d",
+   "model": "sonnet",
+   "ms": 29241,
+   "tokens": 71268,
+   "tools": 3
+  },
+  {
+   "ref": "c1/T.tester.a1",
+   "seq": 68,
+   "agent": "a011cb88f939accae",
+   "model": "opus",
+   "ms": 97565,
+   "tokens": 78916,
+   "tools": 3
+  },
+  {
+   "ref": "c1/V.verifier.a1",
+   "seq": 83,
+   "agent": "a42249d5273daae8c",
+   "model": "opus",
+   "ms": 104454,
+   "tokens": 80015,
+   "tools": 4
+  },
+  {
+   "ref": "c1/R.retro.a1",
+   "seq": 93,
+   "agent": "a135143656ab3a383",
+   "model": "opus",
+   "ms": 58511,
+   "tokens": 87427,
+   "tools": 2
+  }
+ ]
+}

@@ -1,0 +1,339 @@
+{
+ "cycle": 2,
+ "regulation": {
+  "proposals_per_generator": 2,
+  "search_partition": "off",
+  "directors": 2,
+  "retrospective": "off",
+  "tester_traceability": "off",
+  "debug_rounds_max": 2,
+  "hidden_tests_max": 30
+ },
+ "drafts_first_attempt": 11,
+ "drafts_valid_first_attempt": 10,
+ "drafts_invalid": [
+  "c2/K.coder.a1"
+ ],
+ "refusals": [
+  {
+   "ref": "c2/K.coder.a2",
+   "reason": "budget: 982567 tokens in the cycle and 2212593 in the run (RUN-11)"
+  },
+  {
+   "ref": "c2/X.debugger.a1",
+   "reason": "budget: 1057957 tokens in the cycle and 2287983 in the run (RUN-11)"
+  },
+  {
+   "ref": "c2/X.debugger.a1",
+   "reason": "budget: 1057957 tokens in the cycle and 2287983 in the run (RUN-11)"
+  }
+ ],
+ "proposals": 4,
+ "proposal_tasks": [
+  "T1.6",
+  "T1.8",
+  "T1.6",
+  "T1.8"
+ ],
+ "distinct_targets_share": 0.5,
+ "tasks_shared_by_generators": [
+  "T1.6",
+  "T1.8"
+ ],
+ "quotes_found": {
+  "targets": "4 of 4",
+  "conflicts": "5 of 5",
+  "findings": "0 of 0",
+  "settlements": "8 of 8"
+ },
+ "defects": 39,
+ "defects_by_severity": {
+  "blocking": 0,
+  "major": 18,
+  "minor": 21
+ },
+ "defects_with_counterexample": 39,
+ "rule_conflicts": 5,
+ "rule_conflicts_verified": 5,
+ "withdrawn": 2,
+ "responses": {
+  "changed_spec": 22,
+  "disclosed_only": 3
+ },
+ "responses_unverified": 0,
+ "strongest_answered": "4 of 4",
+ "strongest_by_decision": {
+  "changed_spec": 4,
+  "disclosed_only": 0,
+  "rejected": 0
+ },
+ "first_choices": [
+  "P1",
+  "P1"
+ ],
+ "directors_agree": true,
+ "vetoes": 0,
+ "conflicts_standing": 0,
+ "director_new_findings": 8,
+ "decisions": {
+  "settled_verified": 8,
+  "settled_unverified": 0,
+  "open": 38
+ },
+ "selected": "P1",
+ "open_decisions_of_selected": [
+  {
+   "from": "author",
+   "id": "P1-OD-1",
+   "settled_by_quotation": false,
+   "text": "Percentile definition for the 2.5th and 97.5th percentiles of 2,000 resampled means. The texts do not fix one. Default proposed: linear interpolation between closest ranks, position h = (B - 1) * p on the sorted means."
+  },
+  {
+   "from": "author",
+   "id": "P1-OD-2",
+   "settled_by_quotation": false,
+   "text": "Whether a zero-width interval lying below 0 should also be reported as harm. CHARTER 6 labels it 'deterministic'. The module returns 'deterministic' and leaves the sign visible in 'observed'."
+  },
+  {
+   "from": "author",
+   "id": "P1-OD-3",
+   "settled_by_quotation": false,
+   "text": "Whether the module should reject tasks with fewer than 2 runs (CHARTER 6 requires at least 2 independent runs per task and arm in an experiment). Default proposed: it does not reject them, because V9 simulates one outcome per task. The prereg check belongs to the caller."
+  },
+  {
+   "from": "author",
+   "id": "P1-OD-4",
+   "settled_by_quotation": false,
+   "text": "Reading of the ceiling clause of CHARTER 6: the module reads 'ceiling (> 95 %)' as every arm > 0.95, by parallel with 'in all arms' after 'floor'; the other reading is any arm > 0.95. The maintainer chooses."
+  },
+  {
+   "from": "author",
+   "id": "P1-OD-5",
+   "settled_by_quotation": false,
+   "text": "Label names: the texts name no labels except 'deterministic'. The module uses 'admit', 'interval_includes_zero', 'below_threshold', 'deterministic' and 'harm' after the words of PREREG-E0 4 V9 (a), with the CHARTER 6 word 'deterministic' for the V9 (a) outcome 'zero width'."
+  },
+  {
+   "from": "author",
+   "id": "P1-OD-6",
+   "settled_by_quotation": false,
+   "text": "Resampling method: METHOD 6.1 says only 'Resample tasks with replacement'. The module fixes rng.randrange(n) called n times per resample, resamples drawn in sequence, and task ids in ascending sorted order for the mapping of index to task. A faster method (for example drawing counts for binary differences) would change exact interval values and the run time of V9."
+  },
+  {
+   "from": "author",
+   "id": "P1-OD-7",
+   "settled_by_quotation": false,
+   "text": "Seeds: the module takes one seed per call. How the 2,000 simulated experiments of V9 (b) and (c) derive their bootstrap seeds from 20261129, which PREREG-E0 5 fixes only as the seed of the simulations, is decided by the maintainer and implemented by the caller. meets_rule_against_both uses the same seed, and so the same resampled indices, for D against B and D against C; whether separate seeds are wanted is also the maintainer's choice."
+  },
+  {
+   "from": "reviewer A",
+   "id": "P1-OD-9",
+   "settled_by_quotation": false,
+   "text": "Reading the ceiling clause of CHARTER 6 as 'every arm > 0.95' rather than 'any arm > 0.95'."
+  },
+  {
+   "from": "reviewer A",
+   "id": "P1-OD-11",
+   "settled_by_quotation": false,
+   "text": "Using the same seed, and therefore the same resampled indices, for the D-vs-B and D-vs-C comparisons in superadditive(), and how the bootstrap seeds of the 2,000 simulated experiments of V9 are derived from 20261129. PREREG-E0 5 fixes only the seed of the simulations."
+  },
+  {
+   "from": "reviewer B",
+   "id": "P1-OD-13",
+   "settled_by_quotation": false,
+   "text": "The names of the five labels (the texts name none apart from 'deterministic')."
+  },
+  {
+   "from": "reviewer B",
+   "id": "P1-OD-14",
+   "settled_by_quotation": false,
+   "text": "The resampling method (randrange once per draw, n draws per resample, B resamples in sequence) and the sorting of task ids that fixes which index maps to which task: METHOD 6.1 says only 'Resample tasks with replacement'."
+  },
+  {
+   "from": "reviewer B",
+   "id": "P1-OD-15",
+   "settled_by_quotation": false,
+   "text": "How a per-experiment seed is derived from 20261129 in V9(b) and V9(c), and the use of the same seed for both comparisons in superadditive()."
+  }
+ ],
+ "executions": {
+  "member-r0": {
+   "total": 103,
+   "passed": 102,
+   "failed": 1,
+   "error": 0,
+   "returncode": 1,
+   "module_sha256": "2b92e9a054b70ddcbcbaa2feb95310049a30ac1c6482163ba8365d104f9be29b",
+   "tests_sha256": "727358ef0a5a733f0db4ec0a6edd49e9c869a1d29e1a8684e4892c4b78e89326",
+   "deselected": []
+  },
+  "member-r0b": {
+   "total": 103,
+   "passed": 102,
+   "failed": 1,
+   "error": 0,
+   "returncode": 1,
+   "module_sha256": "2d6ec8d0fc70219e73b2af1321faf307bff438ec612a1768893534ad648fa749",
+   "tests_sha256": "727358ef0a5a733f0db4ec0a6edd49e9c869a1d29e1a8684e4892c4b78e89326",
+   "deselected": []
+  },
+  "hidden": {
+   "total": 30,
+   "passed": 30,
+   "failed": 0,
+   "error": 0,
+   "returncode": 0,
+   "module_sha256": "2d6ec8d0fc70219e73b2af1321faf307bff438ec612a1768893534ad648fa749",
+   "tests_sha256": "79ae42083c257fe47c998993a9788a20535f034a0faa39c50967cf79a15f6ce6",
+   "deselected": []
+  },
+  "member-baseline-for-mutants": {
+   "total": 102,
+   "passed": 102,
+   "failed": 0,
+   "error": 0,
+   "returncode": 0,
+   "module_sha256": "2d6ec8d0fc70219e73b2af1321faf307bff438ec612a1768893534ad648fa749",
+   "tests_sha256": "727358ef0a5a733f0db4ec0a6edd49e9c869a1d29e1a8684e4892c4b78e89326",
+   "deselected": [
+    "test_meets_rule_errors_propagate"
+   ]
+  }
+ },
+ "debug_rounds": 0,
+ "mutation": {
+  "mutants": 40,
+  "killed": {
+   "member": 36,
+   "hidden": 35
+  },
+  "scores": {
+   "member": 0.9,
+   "hidden": 0.875
+  }
+ },
+ "mutation_gap": -0.025,
+ "agent_runs": 12,
+ "cycle_tokens": 1140484,
+ "agent_seconds": 1268,
+ "over_time_limit": [],
+ "phase_seconds": {
+  "1": 134,
+  "2": 284,
+  "3": 221,
+  "4": 90,
+  "5": 0,
+  "6": 248,
+  "7": 360,
+  "9": 12
+ },
+ "usage": [
+  {
+   "ref": "c2/G-S.generator.a1",
+   "seq": 110,
+   "agent": "a1b4563c79e5be587",
+   "model": "opus",
+   "ms": 116358,
+   "tokens": 88199,
+   "tools": 2
+  },
+  {
+   "ref": "c2/G-H.generator.a1",
+   "seq": 111,
+   "agent": "af9a81e4890283709",
+   "model": "sonnet",
+   "ms": 66445,
+   "tokens": 84926,
+   "tools": 2
+  },
+  {
+   "ref": "c2/C-H.critic.a1",
+   "seq": 123,
+   "agent": "aa8cd31e9f1ada379",
+   "model": "opus",
+   "ms": 152331,
+   "tokens": 105512,
+   "tools": 3
+  },
+  {
+   "ref": "c2/C-S.critic.a1",
+   "seq": 124,
+   "agent": "a447b0c41e40d74ca",
+   "model": "sonnet",
+   "ms": 224244,
+   "tokens": 119694,
+   "tools": 3
+  },
+  {
+   "ref": "c2/G-H.reviser.a1",
+   "seq": 139,
+   "agent": "acadabc2ad79c89e4",
+   "model": "sonnet",
+   "ms": 94099,
+   "tokens": 103205,
+   "tools": 3
+  },
+  {
+   "ref": "c2/G-S.reviser.a1",
+   "seq": 143,
+   "agent": "a0f7750be6b49ff3e",
+   "model": "opus",
+   "ms": 176986,
+   "tokens": 110793,
+   "tools": 3
+  },
+  {
+   "ref": "c2/D-1.director.a1",
+   "seq": 153,
+   "agent": "a7b6c0cf1ca1c7049",
+   "model": "sonnet",
+   "ms": 69045,
+   "tokens": 110369,
+   "tools": 3
+  },
+  {
+   "ref": "c2/D-2.director.a1",
+   "seq": 154,
+   "agent": "a95c84f9ea4285742",
+   "model": "opus",
+   "ms": 66009,
+   "tokens": 107630,
+   "tools": 3
+  },
+  {
+   "ref": "c2/K.coder.a1",
+   "seq": 167,
+   "agent": "a5763ceb3235e30b0",
+   "model": "sonnet",
+   "ms": 24806,
+   "tokens": 71318,
+   "tools": 3
+  },
+  {
+   "ref": "c2/T.tester.a1",
+   "seq": 168,
+   "agent": "ad666c67283fc1bd1",
+   "model": "opus",
+   "ms": 113642,
+   "tokens": 80921,
+   "tools": 3
+  },
+  {
+   "ref": "c2/K.coder.a2",
+   "seq": 177,
+   "agent": "adf0bd57582d519e4",
+   "model": "sonnet",
+   "ms": 29739,
+   "tokens": 75390,
+   "tools": 3
+  },
+  {
+   "ref": "c2/V.verifier.a1",
+   "seq": 188,
+   "agent": "ad1e6e79f284e4b8a",
+   "model": "opus",
+   "ms": 135226,
+   "tokens": 82527,
+   "tools": 6
+  }
+ ]
+}

@@ -32,8 +32,27 @@ R2, R27). Plan, report and artifacts: [`reports/PILOT-P0-PLAN.md`](reports/PILOT
 | ID | Task | Depends on | Done when | Status |
 |---|---|---|---|---|
 | T0.8 | Run pilot P0 and report | T0.7 | the plan is fixed before the run; the report lists every agent run, every deviation and the corrections proposed; the artifacts are stored and their event chain verifies | done |
-| T0.9 | The maintainer decides on the corrections C1–C9 of `REPORT-P0` | T0.8 | a ledger line accepts, changes or rejects each correction | waiting |
-| T0.10 | Apply the accepted corrections to the documents | T0.9 | the documents named in `REPORT-P0` §6 carry the accepted changes and the checks pass | todo |
+| T0.9 | The maintainer decides on the corrections C1–C9 of `REPORT-P0` | T0.8 | a ledger line accepts, changes or rejects each correction | done |
+| T0.10 | Apply the accepted corrections to the documents | T0.9 | the documents named in `REPORT-P0` §6 carry the accepted changes and the checks pass | done |
+
+## Pilot P1 — two exploratory cycles under a rule module, outside the sequence of gates
+
+Requested by the maintainer on 2026-11-29, with a rule module (fixed rules, regulated
+parameters, change rules) and an evaluation of the state of four systems after every
+development. It admits nothing and replaces no gate (charter R2, R27). Plan, report and
+artifacts: [`reports/PILOT-P1-PLAN.md`](reports/PILOT-P1-PLAN.md),
+[`reports/REPORT-P1.md`](reports/REPORT-P1.md), [`artifacts/P1/`](artifacts/P1/README.md).
+
+| ID | Task | Depends on | Done when | Status |
+|---|---|---|---|---|
+| T0.11 | Run pilot P1 and report | T0.8 | the plan is fixed before the run; the report lists every agent run, every deviation, the state of the four systems after each cycle and the corrections proposed; the artifacts are stored and their event chain verifies | done |
+| T0.12 | The maintainer decides on the corrections C10–C21 of `REPORT-P1` and on how the questions of its §10 are handled | T0.11 | a ledger line accepts, changes or rejects each correction; the questions are opened one by one (T0.18) | done |
+| T0.13 | Apply the accepted corrections and the answers to the documents | T0.12 | the charter, the method, `PREREG-E0` and the cycle protocol carry the accepted changes and the checks pass | done |
+| T0.14 | Record the external review of `REPORT-P1` and replay on the stored records the corrections it puts first | T0.11 | the review is stored as received; its statements are checked against the records; the replay uses no model and leaves `artifacts/P1` unchanged; a decision sheet for T0.12 lists every item ([`reports/REVIEW-P1.md`](reports/REVIEW-P1.md)) | done |
+| T0.15 | Write the plan of pilot P2 | T0.13 | the plan carries the decisions of the sheet that concern the next pilot, with budget, controls and the reading of each outcome ([`reports/PILOT-P2-PLAN.md`](reports/PILOT-P2-PLAN.md)) | done |
+| T0.16 | The maintainer starts pilot P2 and fixes its cap | T0.15 | a ledger line with the cap; the plan is fixed at that moment | waiting |
+| T0.17 | Run pilot P2 and report | T0.16 | every negative control passes before the first agent; the report lists every agent run, the state of each cycle, every deviation and the state of the four systems | todo |
+| T0.18 | The maintainer answers questions Q1 to Q10 | T0.13 | each answer is in [`docs/science/05-open-questions.md`](docs/science/05-open-questions.md) and in the ledger, and the text concerned is amended | waiting |
 
 ## Phase 1 — E0, harness soundness
 

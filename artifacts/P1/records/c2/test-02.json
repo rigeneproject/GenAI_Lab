@@ -1,0 +1,47 @@
+{
+  "assumptions": "",
+  "body": {
+    "file": "test_hidden.py",
+    "lines": 357,
+    "path": "work/c2/V.verifier.a1/test_hidden.py",
+    "role": "verifier",
+    "sha256": "79ae42083c257fe47c998993a9788a20535f034a0faa39c50967cf79a15f6ce6",
+    "summary": {
+      "acceptance_examples_covered": "1-35, several grouped per test so the count stays within 15-30",
+      "claim": "Passing establishes that the module reproduces every acceptance example of the specification, the exact sorted-order and mean arithmetic of task_differences and observed_difference (returning a Fraction), the generator-call protocol and draw order of resample_means, the interpolation formula of percentile_interval without modifying its input, the composition and determinism of bootstrap_interval with RESAMPLES = 2000, the five-label rule order of compare including the exact 1/20 threshold, the both-arms rule of meets_rule_against_both, and the stated ValueError/TypeError cases of every function.",
+      "falsifier": "A percentile_interval that silently accepts infinite means, a task_differences that accepts non-string or mixed-type task ids, or a compare that skips the bootstrap entirely and labels from observed_exact plus a normal-approximation interval that happens to give the same five labels on the tested inputs (the tests check bootstrap_interval's composition directly but compare's lower/upper only through signs and labels) would all pass these tests.",
+      "gaps": [
+        "Which error type the functions raise when scores_x/scores_y are not dicts, run lists are not lists, or task ids are not strings or are not mutually sortable",
+        "Whether percentile_interval rejects infinite or non-numeric means (only empty and NaN are specified)",
+        "Whether degenerate_level treats an infinite rate or int rates 0 and 1 in any special way beyond the [0, 1] check (ints are assumed numeric; not tested)",
+        "Whether bootstrap_interval treats 0.0 and -0.0, or 1 and 1.0, as 'all values equal' (only the float() return type for int input is tested)",
+        "Whether compare validates the seed before or after the score validation, and which error is raised when both are wrong",
+        "The order of checks in resample_means when several arguments are invalid at once (tests give exactly one fault per call)",
+        "Whether 'does not draw from the generator' in the all-equal case is observable; it is not tested",
+        "Whether resample_means returns float for all-int diffs (only values, not types, are compared)",
+        "Assumption: in examples 24-30 the task ids, which the spec does not name, follow the 't000'..'t199' pattern of example 22 (4 digits for 1000 tasks); the stated labels hold with near certainty under any id order, but the exact interval depends on the order",
+        "Assumption: example 8 is checked within 1e-9 rather than by exact equality, since (B - 1) * p is computed in floating point"
+      ],
+      "test_count": 30,
+      "test_file": "test_hidden.py"
+    },
+    "test_functions": 30
+  },
+  "call": {
+    "draft": "work/c2/V.verifier.a1/summary.json",
+    "model": "opus"
+  },
+  "claim": "Passing establishes that the module reproduces every acceptance example of the specification, the exact sorted-order and mean arithmetic of task_differences and observed_difference (returning a Fraction), the generator-call protocol and draw order of resample_means, the interpolation formula of percentile_interval without modifying its input, the composition and determinism of bootstrap_interval with RESAMPLES = 2000, the five-label rule order of compare including the exact 1/20 threshold, the both-arms rule of meets_rule_against_both, and the stated ValueError/TypeError cases of every function.",
+  "cycle": 2,
+  "evidence": [],
+  "falsifier": "A percentile_interval that silently accepts infinite means, a task_differences that accepts non-string or mixed-type task ids, or a compare that skips the bootstrap entirely and labels from observed_exact plus a normal-approximation interval that happens to give the same five labels on the tested inputs (the tests check bootstrap_interval's composition directly but compare's lower/upper only through signs and labels) would all pass these tests.",
+  "hash": "f3b225dd52099d4867775c82a0ec9412e43795e70f0759dd531aef87c18b7855",
+  "id": "P1/c2/test-02",
+  "parents": [],
+  "schema_version": 1,
+  "seat": "V",
+  "seq": 189,
+  "status": "proposed",
+  "task_id": "P1",
+  "type": "test"
+}

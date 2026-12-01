@@ -1,0 +1,249 @@
+{
+  "assumptions": "Cites for changed_spec are taken from the revised behaviours, claim or risks and contain words absent from the earlier version. Acceptance examples state results compared with ==. In P1 the reference to R11 is dropped from rule_refs because the module does not implement it (P1-B-5); every other quotation of the fixed rules is unchanged. In P3 the label 'admit' is kept because PREREG-E0 V9(a) names that decision. rng.choices(range(n), k=n) is assumed to draw floor(random() * n) per index, as in Python 3.12, which is the interpreter fixed in PREREG-E0 5.",
+  "revisions": [
+    {
+      "revises": "P1",
+      "withdrawn": false,
+      "responses": [
+        {"id": "P1-A-1", "decision": "changed_spec", "cite": "record compares the charge with the pending_bound stored by preflight; the caller does not pass the bound again", "note": "preflight now stores the approved bound in the state and record takes only the charge, so the counterexample now gives stopped=True."},
+        {"id": "P1-A-2", "decision": "changed_spec", "cite": "returns a new state with task_spent and run_spent reset to 0 and experiment_spent, the three limits and stopped unchanged", "note": "A new function new_run gives the missing run boundary."},
+        {"id": "P1-A-3", "decision": "changed_spec", "cite": "so '1/0', '1_0', ' 1 ' and '-1' raise ValueError", "note": "Accepted string forms are now closed by re.fullmatch, so a string that is not accepted raises ValueError and never ZeroDivisionError."},
+        {"id": "P1-A-4", "decision": "changed_spec", "cite": "Expected values in the examples are compared with ==, never by repr.", "note": "The comparison is now stated, so a repr-based hidden test is out of specification."},
+        {"id": "P1-A-5", "decision": "changed_spec", "cite": "Arguments are checked in signature order, and for each argument its type before its value, so the first failing argument decides which error is raised.", "note": "Bool is now a TypeError for every amount, and the order of checks is fixed."},
+        {"id": "P1-A-6", "decision": "changed_spec", "cite": "a call refused by preflight is never sent and is never recorded", "note": "record now raises ValueError without an approved call, so a call that preflight refused cannot be charged."},
+        {"id": "P1-A-7", "decision": "disclosed_only", "cite": "The estimate of 140 lines is close to the 150-line limit of RUN-4", "note": "The estimate is raised to 140 and the risk is stated."},
+        {"id": "P1-B-1", "decision": "changed_spec", "cite": "Starts the next run of the same experiment", "note": "new_run resets run_spent and keeps experiment_spent, and the text says that stopped carries over."},
+        {"id": "P1-B-2", "decision": "changed_spec", "cite": "The comparison is of aggregate charges in the budget unit, not of input and output token counts separately.", "note": "The reading of V8(d) is now stated and listed as an open decision."},
+        {"id": "P1-B-3", "decision": "changed_spec", "cite": "Raises ValueError if state.pending_bound is None (no approved call)", "note": "Only calls that were sent are recorded, so the V8(a) totals have one meaning."},
+        {"id": "P1-B-4", "decision": "disclosed_only", "cite": "MeterState records no unit, so a limit in currency compared with a charge in tokens raises no error", "note": "The unit of the caps is an open decision for the maintainer, so the module does not fix it."},
+        {"id": "P1-B-5", "decision": "disclosed_only", "cite": "It does not mark a task as failed (R11); the runner does that when preflight refuses a call.", "note": "R11 is removed from rule_refs and the claim now states what the module leaves out."},
+        {"id": "P1-B-6", "decision": "changed_spec", "cite": "or if a price is a bool, a float or a Decimal", "note": "Decimal is now closed as a TypeError."}
+      ],
+      "title": "Budget meter: call charge, pre-flight check and usage recording",
+      "task": "T1.5",
+      "target": {
+        "rule": "R24",
+        "quote": "Every call passes a pre-flight check against the remaining task, run and experiment caps; a call that could exceed a cap is not sent."
+      },
+      "claim": "A pure module that computes the charge of a call in the prereg's unit (priced cost or total tokens), decides before each call whether it may be sent against the task budget, run cap, experiment cap and stop flag, remembers the bound of the approved call, and records reported usage against that bound, stopping the meter when usage exceeds it. It has explicit task and run boundaries. It is the arithmetic and decision core of the budget meter that V8 tests, with no I/O, so the stub member and the real adapters can share it. It does not mark a task as failed (R11); the runner does that when preflight refuses a call.",
+      "serves": "T1.5 builds the budget meter, member interface and stub member. The member interface calls call_charge to compute a bound, preflight before sending, and record after the response, and calls new_task and new_run at the boundaries. V8(a) replays a scripted sequence through preflight and record and compares totals. V8(b) checks the three refusal reasons, V8(c) the stop flag and V8(d) the stop after usage above the bound.",
+      "rule_refs": [
+        {"rule": "METHOD 2", "quote": "The cost of a call is `input_tokens × price_in + output_tokens × price_out`"},
+        {"rule": "METHOD 2", "quote": "If any member of the experiment is local, a call has no list price and the unit is total tokens instead."},
+        {"rule": "METHOD 2", "quote": "Every call made for the task: retries, refused and truncated calls included, at the usage the provider reports."},
+        {"rule": "METHOD 2", "quote": "Discounts for cached input are ignored, so that no arm gains from the order in which calls happen to be made."},
+        {"rule": "METHOD 2", "quote": "An arm that would exceed it cannot make the call (R24) and answers with what it has."},
+        {"rule": "R25", "quote": "A run has a fixed number of cycles and a fixed budget, is started by the maintainer, and checks a stop flag before every call."},
+        {"rule": "PREREG-E0 4", "quote": "totals over a scripted sequence of stub calls equal the hand-computed totals exactly"},
+        {"rule": "PREREG-E0 4", "quote": "with the stop flag present no call is sent"},
+        {"rule": "PREREG-E0 4", "quote": "a response whose reported usage exceeds its bound stops the run"}
+      ],
+      "open_decisions": [
+        "Unit of the run and experiment caps when the charge unit is total tokens: METHOD 2 makes caps 'in currency' while a local member makes the unit tokens. The module compares all three limits in the same unit as the charge; the maintainer decides how currency caps apply in a token-unit experiment.",
+        "The values of the per-task budget, run cap and experiment cap, and the price table, are fixed in each prereg; the module takes them as arguments and fixes none.",
+        "Whether a stopped meter (usage above bound) stops only the task or the whole run: PREREG-E0 V8(d) says 'stops the run'; the module keeps the stopped flag across new_task and new_run, so a stopped meter blocks the next run too until the maintainer builds a new state with make_state.",
+        "Order of the refusal reasons when several apply: V8(b) requires each of the three refusals but fixes no precedence. The module reports stop_flag, then stopped, then task_budget, then run_cap, then experiment_cap.",
+        "Reading of 'reported usage exceeds its bound' in V8(d): the module compares the aggregate charge in the budget unit with the bound, not the input and output token counts separately."
+      ],
+      "specification": {
+        "module_name": "budget_meter.py",
+        "functions": [
+          {
+            "signature": "def call_charge(unit: str, input_tokens: int, output_tokens: int, price_in: Fraction | int | str | None = None, price_out: Fraction | int | str | None = None) -> Fraction",
+            "behaviour": "unit 'cost': returns input_tokens * price_in + output_tokens * price_out exactly, with per-token prices converted to Fraction. unit 'tokens': returns Fraction(input_tokens + output_tokens). Cached-input discounts are not modelled: every input token is charged at price_in. Used both for the bound (with the maximum output tokens) and for the charge (with reported usage). Arguments are checked in signature order, and for each argument its type before its value, so the first failing argument decides which error is raised. Raises ValueError if unit is not 'cost' or 'tokens'; if unit is 'cost' and a price is None; if unit is 'tokens' and a price is given; if a token count or a price is negative; or if a price string is not of an accepted form. A string is accepted only if re.fullmatch finds one of the forms digits, digits.digits or digits/digits with a non-zero denominator, so '1/0', '1_0', ' 1 ' and '-1' raise ValueError. Raises TypeError if a token count is not an int or is a bool, or if a price is a bool, a float or a Decimal."
+          },
+          {
+            "signature": "def make_state(task_budget: Fraction | int | str, run_cap: Fraction | int | str, experiment_cap: Fraction | int | str) -> MeterState",
+            "behaviour": "Returns a frozen dataclass MeterState(task_budget, run_cap, experiment_cap, task_spent=0, run_spent=0, experiment_spent=0, stopped=False, pending_bound=None), all amounts as Fraction. Every limit follows the amount rules of call_charge for prices: int, Fraction or a string of an accepted form; bool, float and Decimal raise TypeError; a negative value or a string not of an accepted form raises ValueError. Limits are checked in signature order. Expected values in the examples are compared with ==, never by repr."
+          },
+          {
+            "signature": "def preflight(state: MeterState, bound: Fraction | int, stop_flag: bool) -> tuple[str, MeterState]",
+            "behaviour": "Returns (reason, new_state). reason is 'send' if the call may be sent, otherwise the first applicable reason in this order: 'stop_flag' if stop_flag is True; 'stopped' if state.stopped; 'task_budget' if task_spent + bound > task_budget; 'run_cap' if run_spent + bound > run_cap; 'experiment_cap' if experiment_spent + bound > experiment_cap. A bound that brings spending exactly to a limit is sent. On 'send', new_state is state with pending_bound set to bound; on any other reason, new_state equals state and nothing is pending, because a call refused by preflight is never sent and is never recorded. Raises TypeError if bound is not an int or Fraction (bool, float and Decimal included) or stop_flag is not a bool; ValueError if bound is negative; ValueError if state.pending_bound is not None, because the previous approved call has not been recorded. The input state is not modified."
+          },
+          {
+            "signature": "def record(state: MeterState, charge: Fraction | int) -> MeterState",
+            "behaviour": "Records the reported usage of the one call that preflight approved. Returns a new state with charge added to task_spent, run_spent and experiment_spent (a sent call counts at reported usage even if the provider refused or truncated it), and pending_bound reset to None. record compares the charge with the pending_bound stored by preflight; the caller does not pass the bound again. If charge > pending_bound the returned state has stopped=True; otherwise stopped is unchanged. The comparison is of aggregate charges in the budget unit, not of input and output token counts separately. Raises ValueError if state.pending_bound is None (no approved call) or charge is negative; TypeError if charge is not an int or Fraction (bool, float and Decimal included). The input state is not modified."
+          },
+          {
+            "signature": "def new_task(state: MeterState) -> MeterState",
+            "behaviour": "Returns a new state with task_spent reset to 0 and every other field unchanged, including run_spent, experiment_spent and stopped. Raises ValueError if state.pending_bound is not None."
+          },
+          {
+            "signature": "def new_run(state: MeterState) -> MeterState",
+            "behaviour": "Starts the next run of the same experiment: returns a new state with task_spent and run_spent reset to 0 and experiment_spent, the three limits and stopped unchanged. Raises ValueError if state.pending_bound is not None."
+          }
+        ],
+        "acceptance_examples": [
+          {"call": "call_charge('cost', 1000, 500, '0.000003', '0.000015')", "expected": "== Fraction(21, 2000)"},
+          {"call": "call_charge('tokens', 1000, 500)", "expected": "== Fraction(1500)"},
+          {"call": "call_charge('cost', 0, 0, '0.1', '0.2')", "expected": "== Fraction(0)"},
+          {"call": "call_charge('cost', 2, 0, '3/4', '1')", "expected": "== Fraction(3, 2)"},
+          {"call": "call_charge('cost', 1000, 500)", "expected": "ValueError"},
+          {"call": "call_charge('tokens', 10, 5, '0.1', '0.1')", "expected": "ValueError"},
+          {"call": "call_charge('euros', 10, 5, '0.1', '0.1')", "expected": "ValueError"},
+          {"call": "call_charge('cost', -1, 0, '1', '1')", "expected": "ValueError"},
+          {"call": "call_charge('cost', -1, 0, 0.5, '1')", "expected": "ValueError (input_tokens is checked before price_in)"},
+          {"call": "call_charge('cost', 1, 0, 0.5, '1')", "expected": "TypeError"},
+          {"call": "call_charge('cost', 1, 0, Decimal('0.1'), '1')", "expected": "TypeError"},
+          {"call": "call_charge('tokens', True, 0)", "expected": "TypeError"},
+          {"call": "call_charge('cost', 1, 1, '1_0', '1')", "expected": "ValueError"},
+          {"call": "call_charge('cost', 1, 1, '1/0', '1')", "expected": "ValueError"},
+          {"call": "make_state('1', 10, 100)", "expected": "== MeterState(Fraction(1), Fraction(10), Fraction(100), Fraction(0), Fraction(0), Fraction(0), False, None)"},
+          {"call": "make_state(-1, 10, 100)", "expected": "ValueError"},
+          {"call": "make_state('1/0', 10, 100)", "expected": "ValueError"},
+          {"call": "make_state(True, 10, 100)", "expected": "TypeError"},
+          {"call": "r, s = preflight(make_state(1, 10, 100), Fraction(1), False); (r, s.pending_bound)", "expected": "== ('send', Fraction(1)) (bound exactly equal to the task budget)"},
+          {"call": "preflight(make_state(1, 10, 100), Fraction(3, 2), False)", "expected": "== ('task_budget', make_state(1, 10, 100))"},
+          {"call": "preflight(MeterState(Fraction(5), Fraction(10), Fraction(100), Fraction(0), Fraction(9), Fraction(9), False, None), Fraction(2), False)[0]", "expected": "== 'run_cap'"},
+          {"call": "preflight(MeterState(Fraction(5), Fraction(10), Fraction(100), Fraction(0), Fraction(0), Fraction(99), False, None), Fraction(2), False)[0]", "expected": "== 'experiment_cap'"},
+          {"call": "preflight(make_state(1, 10, 100), Fraction(0), True)[0]", "expected": "== 'stop_flag'"},
+          {"call": "preflight(make_state(1, 10, 100), Fraction(-1), False)", "expected": "ValueError"},
+          {"call": "preflight(make_state(1, 10, 100), True, False)", "expected": "TypeError"},
+          {"call": "s = preflight(make_state(1, 10, 100), Fraction(1, 2), False)[1]; preflight(s, Fraction(1, 4), False)", "expected": "ValueError (the approved call has not been recorded)"},
+          {"call": "r = record(preflight(make_state(1, 10, 100), Fraction(1, 2), False)[1], Fraction(1, 4)); (r.task_spent, r.run_spent, r.experiment_spent, r.stopped, r.pending_bound)", "expected": "== (Fraction(1, 4), Fraction(1, 4), Fraction(1, 4), False, None)"},
+          {"call": "s = record(preflight(make_state(1, 10, 100), Fraction(1, 4), False)[1], Fraction(1, 2)); (s.stopped, preflight(s, 0, False)[0])", "expected": "== (True, 'stopped')"},
+          {"call": "record(preflight(make_state(1, 10, 100), Fraction(1), False)[1], Fraction(5)).stopped", "expected": "== True"},
+          {"call": "record(make_state(1, 10, 100), Fraction(1, 4))", "expected": "ValueError (no approved call)"},
+          {"call": "record(preflight(make_state(1, 10, 100), 1, False)[1], -1)", "expected": "ValueError"},
+          {"call": "s = make_state(1, 10, 100); s = record(preflight(s, Fraction(3, 10), False)[1], Fraction(3, 10)); s = record(preflight(s, Fraction(7, 10), False)[1], Fraction(7, 10)); (s.task_spent, s.run_spent)", "expected": "== (Fraction(1), Fraction(1))"},
+          {"call": "s = new_task(record(preflight(make_state(1, 10, 100), 1, False)[1], Fraction(1, 2))); (s.task_spent, s.run_spent, s.experiment_spent)", "expected": "== (Fraction(0), Fraction(1, 2), Fraction(1, 2))"},
+          {"call": "s = record(preflight(make_state(10, 10, 100), Fraction(8), False)[1], Fraction(8)); t = new_run(s); (t.task_spent, t.run_spent, t.experiment_spent, preflight(t, Fraction(3), False)[0], preflight(new_task(s), Fraction(3), False)[0])", "expected": "== (Fraction(0), Fraction(0), Fraction(8), 'send', 'run_cap')"},
+          {"call": "new_task(preflight(make_state(1, 10, 100), Fraction(1, 2), False)[1])", "expected": "ValueError"},
+          {"call": "new_run(preflight(make_state(1, 10, 100), Fraction(1, 2), False)[1])", "expected": "ValueError"}
+        ]
+      },
+      "estimated_lines": 140,
+      "risks": [
+        "Tests that only use small integer amounts pass even if the module converts prices through float; a test with prices such as '0.000003' and an exact Fraction expectation is needed.",
+        "Equality at a cap: if the implementation uses >= instead of >, every example with a strictly smaller or larger bound still passes; only the 'bound exactly equal' example catches it.",
+        "The module trusts the caller to pass output tokens that include billed reasoning tokens and the maximum output tokens for the bound; if the member interface passes a smaller bound, every pre-flight passes and the cap can be overrun by up to one call, which only an integration test detects.",
+        "MeterState records no unit, so a limit in currency compared with a charge in tokens raises no error; the tests pass because they use one unit throughout.",
+        "The 'no call after refusal' half of V8(b) is a property of the stub member: the module raises on record without an approved call, but cannot stop a caller from sending a call it never submitted to preflight.",
+        "The estimate of 140 lines is close to the 150-line limit of RUN-4; if a draft exceeds it, the type and sign checks are shared through one amount-checking helper rather than dropping a behaviour."
+      ],
+      "falsifier": "The project fails if a hand-computed scripted sequence (V8(a)) gives totals that differ from the module's in any digit, if any of the three over-cap bounds or the stop flag yields 'send', if a charge above the pending bound leaves stopped False, or if record accepts a call that preflight did not approve; it is not worth building if the member interface of T1.5 turns out to need state that cannot be expressed as a pure transition on MeterState."
+    },
+    {
+      "revises": "P3",
+      "withdrawn": false,
+      "responses": [
+        {"id": "P3-A-1", "decision": "changed_spec", "cite": "compute the integer sum of a at those indices", "note": "Resample means are now integer sums over a common denominator, with the cost stated as a risk measured in E0."},
+        {"id": "P3-A-2", "decision": "changed_spec", "cite": "Returns True only if both have decision 'admit' and informative True.", "note": "compare now flags floor and ceiling, and superadditive refuses an uninformative comparison."},
+        {"id": "P3-A-3", "decision": "changed_spec", "cite": "True even when the decision is 'deterministic', so harm is never hidden behind that label", "note": "The label follows the charter's 'reported as deterministic', and the result now carries entirely_below_zero so the harm is recorded."},
+        {"id": "P3-A-4", "decision": "changed_spec", "cite": "'n_tasks' (number of tasks), 'min_runs' (smallest number of runs of any task in either arm)", "note": "The sample is now returned so the caller can check the CHARTER 6 minimum. It is not enforced here because V9 and the hand cases use other sizes."},
+        {"id": "P3-A-5", "decision": "rejected", "cite": "", "note": "A percentile bootstrap interval need not contain the observed mean (skewed resample distributions), and CHARTER 6 tests the interval and the observed difference as two separate conditions, so a containment check would raise on valid compare() outputs."},
+        {"id": "P3-A-6", "decision": "disclosed_only", "cite": "superadditive cannot check the direction of the comparisons it receives", "note": "Results carry no arm names, so the direction is stated as a risk for the caller."},
+        {"id": "P3-A-7", "decision": "changed_spec", "cite": "or if an element is a bool, a float or not an int or Fraction", "note": "Bool is now a TypeError in bootstrap_interval and in decide."},
+        {"id": "P3-B-1", "decision": "changed_spec", "cite": "'scope' is 'floor' if mean_x < 1/20 and mean_y < 1/20", "note": "compare now returns both arm means and a floor or ceiling scope. The ceiling reading is a required argument, so the open decision is not settled silently."},
+        {"id": "P3-B-2", "decision": "rejected", "cite": "", "note": "In the counterexample the interval excludes 0 but the observed difference is below 5 points, and 'below_threshold' is exactly what the two-condition rule of CHARTER 6 gives. An observed value outside a percentile interval is possible with real data, so it is not a calling error."},
+        {"id": "P3-B-3", "decision": "disclosed_only", "cite": "the label 'admit' means only that the statistical rule of CHARTER 6 is met; admission of an element also needs R2's review and is never granted by this module", "note": "The label is kept because PREREG-E0 V9(a) names 'admit', and the direction limit is stated in the same risk."},
+        {"id": "P3-B-4", "decision": "changed_spec", "cite": "Integer sums replace Fraction additions; the result is the same exact value.", "note": "The exact mean is now computed from integer numerators, which is the fix the reviewer names."}
+      ],
+      "title": "Paired bootstrap interval and admission decision rule",
+      "task": "T1.6",
+      "target": {
+        "rule": "CHARTER 6",
+        "quote": "paired bootstrap over tasks (runs averaged within task), 2,000 resamples, 95 % percentile interval"
+      },
+      "claim": "A pure module that turns per-task run outcomes of two arms into the paired differences, the seeded 2,000-resample percentile interval and one of the five decisions of the charter (admit, includes zero, below threshold, deterministic, harm). The result also reports the arm means, the sample size, whether the comparison is at floor or ceiling, and whether the interval lies entirely below 0. A superadditivity check accepts only two informative 'admit' results. It is the core of T1.6 and the object that V9 tests. Its arithmetic is exact, so the 5-point threshold and the zero-width case are decided without rounding error.",
+      "serves": "T1.6 builds the statistics module. V9(a) runs the five hand-computed cases through decide(), and V9(b)-(c) call compare() on 2,000 simulated experiments per condition with the seed 20261129. Later reports call compare() for D vs B and D vs C and pass both results to superadditive().",
+      "rule_refs": [
+        {"rule": "METHOD 6", "quote": "Resample tasks with replacement 2,000 times, keeping each task's paired scores together; the 2.5th and 97.5th percentiles of the resampled means give the 95 % interval."},
+        {"rule": "CHARTER 6", "quote": "the interval of the difference excludes 0"},
+        {"rule": "CHARTER 6", "quote": "the difference is ≥ 5 percentage points absolute"},
+        {"rule": "CHARTER 6", "quote": "a zero-width interval is reported as \"deterministic\" and cannot admit an element."},
+        {"rule": "CHARTER 6", "quote": "the interval of the difference lies entirely below 0, overall or on any preregistered family."},
+        {"rule": "CHARTER 6", "quote": "Results at floor (< 5 % solved in all arms) or ceiling (> 95 %) are uninformative."},
+        {"rule": "CHARTER 6", "quote": "D > B and D > C, each by the rule above."},
+        {"rule": "METHOD 6", "quote": "The random generator of the bootstrap is seeded with a value fixed in the prereg, and the statistics code is validated on synthetic data in E0 before it sees real results."},
+        {"rule": "PREREG-E0 4", "quote": "five hand-computed cases give the expected decision: admit, interval includes zero, below threshold, zero width, harm"},
+        {"rule": "RUN-4", "quote": "Randomness is allowed only through `random.Random(seed)` with a seed passed as an argument."}
+      ],
+      "open_decisions": [
+        "Percentile definition: the text fixes the 2.5th and 97.5th percentiles but not how they are computed on 2,000 values. The proposal uses nearest-rank (the 50th and 1950th smallest resampled means); linear interpolation is the alternative. The maintainer confirms one before V9 is run.",
+        "Resampling procedure: the text fixes only that the generator is seeded. The proposal draws each resample with rng.choices(range(n), k=n) and orders the resamples as drawn; this procedure decides every reported interval and is confirmed by the maintainer.",
+        "Zero-width interval below 0: the module labels it 'deterministic', as CHARTER 6 says, and reports entirely_below_zero True beside it; the maintainer decides whether such a result is also recorded as harm.",
+        "Whether ceiling '(> 95 %)' means all arms or any arm: compare takes a required argument ceiling_rule ('all' or 'any') with no default, so the module does not settle it.",
+        "The bootstrap seed of each real experiment is fixed in its prereg; the module takes it as an argument and fixes no value.",
+        "Whether the minimum of 2 runs per task and arm and of 200 tasks is enforced here or by the runner: the module returns n_tasks and min_runs and enforces neither."
+      ],
+      "specification": {
+        "module_name": "paired_bootstrap.py",
+        "functions": [
+          {
+            "signature": "def task_scores(runs: Sequence[Sequence[int]]) -> list[Fraction]",
+            "behaviour": "runs[t] is the list of run outcomes of task t in one arm, each 0 (not solved) or 1 (solved). Returns, in task order, the mean over runs of each task as an exact Fraction. Raises ValueError if runs is empty, if any task has no run, or if an outcome is an int other than 0 or 1. Raises TypeError if an outcome is not an int (for example 1.0 or '1'); bool values True and False are accepted as 1 and 0."
+          },
+          {
+            "signature": "def paired_differences(x_runs: Sequence[Sequence[int]], y_runs: Sequence[Sequence[int]]) -> list[Fraction]",
+            "behaviour": "Applies task_scores to both arms and returns d_t = score_x[t] - score_y[t] for every task, in task order. The two arms may have different numbers of runs for the same task. Raises ValueError if the two arms have different numbers of tasks; propagates the errors of task_scores."
+          },
+          {
+            "signature": "def bootstrap_interval(diffs: Sequence[Fraction], seed: int) -> tuple[Fraction, Fraction]",
+            "behaviour": "Let n = len(diffs) and rng = random.Random(seed). Let L be the least common multiple of the denominators of diffs (math.lcm) and a[i] = diffs[i] * L, an int. For each of exactly 2,000 resamples, in order, draw idx = rng.choices(range(n), k=n) and compute the integer sum of a at those indices; the exact mean of that resample is the sum divided by n * L. Integer sums replace Fraction additions; the result is the same exact value. Sort the 2,000 sums ascending and return (Fraction(sums[49], n * L), Fraction(sums[1949], n * L)) (nearest rank: ranks ceil(0.025*2000)=50 and ceil(0.975*2000)=1950). The same diffs and seed always give the same result; lower <= upper; both lie between min(diffs) and max(diffs). If all diffs are equal to c the result is (c, c). Accepts int or Fraction elements. Raises ValueError if diffs is empty. Raises TypeError if seed is not an int or is a bool, or if an element is a bool, a float or not an int or Fraction."
+          },
+          {
+            "signature": "def decide(observed: Fraction, lower: Fraction, upper: Fraction) -> str",
+            "behaviour": "Returns exactly one label, checked in this order: 'deterministic' if lower == upper; 'harm' if upper < 0; 'includes_zero' if lower <= 0 <= upper; 'below_threshold' if lower > 0 and observed < Fraction(1, 20); otherwise 'admit' (lower > 0 and observed >= 1/20, inclusive). The interval decides whether 0 is excluded and observed decides the 5-point threshold; observed is not required to lie inside [lower, upper]. Raises ValueError if lower > upper. Raises TypeError if any argument is a bool, a float or not an int or Fraction."
+          },
+          {
+            "signature": "def compare(x_runs: Sequence[Sequence[int]], y_runs: Sequence[Sequence[int]], seed: int, ceiling_rule: str) -> dict",
+            "behaviour": "Computes diffs = paired_differences(x_runs, y_runs), observed = exact mean of diffs, (lower, upper) = bootstrap_interval(diffs, seed), and mean_x and mean_y = exact means of task_scores of each arm. Returns a dict with exactly these keys: 'observed', 'lower', 'upper', 'decision' (= decide(observed, lower, upper)), 'entirely_below_zero' (upper < 0, True even when the decision is 'deterministic', so harm is never hidden behind that label), 'mean_x', 'mean_y', 'n_tasks' (number of tasks), 'min_runs' (smallest number of runs of any task in either arm), 'scope' and 'informative'. 'scope' is 'floor' if mean_x < 1/20 and mean_y < 1/20; otherwise 'ceiling' if ceiling_rule is 'all' and both means are > 19/20, or if ceiling_rule is 'any' and either mean is > 19/20; otherwise None. 'informative' is True exactly when scope is None. ceiling_rule has no default. Raises ValueError if ceiling_rule is not 'all' or 'any'. Propagates all errors of the functions it calls. The minimum sample of CHARTER 6 is not enforced."
+          },
+          {
+            "signature": "def superadditive(result_vs_b: dict, result_vs_c: dict) -> bool",
+            "behaviour": "Takes two results of compare, of D against B and of D against C. Returns True only if both have decision 'admit' and informative True. Raises ValueError if either argument lacks the key 'decision' or 'informative', or if its decision is not one of the five labels returned by decide."
+          }
+        ],
+        "acceptance_examples": [
+          {"call": "task_scores([[1, 0], [1, 1], [0]])", "expected": "== [Fraction(1, 2), Fraction(1, 1), Fraction(0, 1)]"},
+          {"call": "task_scores([])", "expected": "ValueError"},
+          {"call": "task_scores([[1], []])", "expected": "ValueError"},
+          {"call": "task_scores([[1, 2]])", "expected": "ValueError"},
+          {"call": "task_scores([[1.0]])", "expected": "TypeError"},
+          {"call": "paired_differences([[1, 1]], [[0, 1]])", "expected": "== [Fraction(1, 2)]"},
+          {"call": "paired_differences([[1]], [[1], [0]])", "expected": "ValueError"},
+          {"call": "bootstrap_interval([Fraction(1, 10)] * 230, seed=20261129)", "expected": "== (Fraction(1, 10), Fraction(1, 10))"},
+          {"call": "bootstrap_interval([], seed=1)", "expected": "ValueError"},
+          {"call": "bootstrap_interval([Fraction(0), Fraction(1)], seed=True)", "expected": "TypeError"},
+          {"call": "bootstrap_interval([True, False], seed=1)", "expected": "TypeError"},
+          {"call": "bootstrap_interval([0, 1, 0, 1, 1], seed=3) == bootstrap_interval([0, 1, 0, 1, 1], seed=3)", "expected": "True"},
+          {"call": "lo, hi = bootstrap_interval([-1, 0, 1, 1], seed=5); -1 <= lo <= hi <= 1", "expected": "True"},
+          {"call": "decide(Fraction(1, 10), Fraction(1, 20), Fraction(3, 20))", "expected": "== 'admit'"},
+          {"call": "decide(Fraction(1, 20), Fraction(1, 100), Fraction(1, 10))", "expected": "== 'admit' (observed exactly 5 points)"},
+          {"call": "decide(Fraction(1, 10), Fraction(-1, 100), Fraction(1, 5))", "expected": "== 'includes_zero'"},
+          {"call": "decide(Fraction(-1, 20), Fraction(-1, 10), Fraction(0))", "expected": "== 'includes_zero' (upper bound exactly 0 is not entirely below 0)"},
+          {"call": "decide(Fraction(3, 100), Fraction(1, 100), Fraction(1, 20))", "expected": "== 'below_threshold'"},
+          {"call": "decide(Fraction(1, 20), Fraction(1, 20), Fraction(1, 20))", "expected": "== 'deterministic'"},
+          {"call": "decide(Fraction(-1, 10), Fraction(-1, 5), Fraction(-1, 50))", "expected": "== 'harm'"},
+          {"call": "decide(Fraction(0), Fraction(1, 10), Fraction(-1, 10))", "expected": "ValueError"},
+          {"call": "decide(0.1, Fraction(1, 20), Fraction(3, 20))", "expected": "TypeError"},
+          {"call": "decide(True, Fraction(1, 20), Fraction(3, 20))", "expected": "TypeError"},
+          {"call": "compare([[1], [1], [0]], [[1], [1], [0]], seed=7, ceiling_rule='all')", "expected": "== {'observed': Fraction(0), 'lower': Fraction(0), 'upper': Fraction(0), 'decision': 'deterministic', 'entirely_below_zero': False, 'mean_x': Fraction(2, 3), 'mean_y': Fraction(2, 3), 'n_tasks': 3, 'min_runs': 1, 'scope': None, 'informative': True}"},
+          {"call": "r = compare([[0]] * 230, [[1]] * 230, seed=1, ceiling_rule='all'); (r['decision'], r['entirely_below_zero'], r['scope'])", "expected": "== ('deterministic', True, None)"},
+          {"call": "compare([[0]] * 230, [[1]] * 230, seed=1, ceiling_rule='any')['scope']", "expected": "== 'ceiling'"},
+          {"call": "r = compare([[0]] * 10, [[0]] * 10, seed=1, ceiling_rule='all'); (r['scope'], r['informative'])", "expected": "== ('floor', False)"},
+          {"call": "compare([[1]] * 20, [[1]] * 19 + [[0]], seed=1, ceiling_rule='any')['scope']", "expected": "== 'ceiling'"},
+          {"call": "compare([[1]] * 20, [[1]] * 19 + [[0]], seed=1, ceiling_rule='all')['scope']", "expected": "is None (mean_y = 19/20 is not above 19/20)"},
+          {"call": "compare([[1]], [[0]], seed=1, ceiling_rule='some')", "expected": "ValueError"},
+          {"call": "superadditive({'decision': 'admit', 'informative': True}, {'decision': 'admit', 'informative': True})", "expected": "True"},
+          {"call": "superadditive({'decision': 'admit', 'informative': True}, {'decision': 'admit', 'informative': False})", "expected": "False"},
+          {"call": "superadditive({'decision': 'admit', 'informative': True}, {'decision': 'below_threshold', 'informative': True})", "expected": "False"},
+          {"call": "superadditive({'decision': 'yes', 'informative': True}, {'decision': 'admit', 'informative': True})", "expected": "ValueError"},
+          {"call": "superadditive({'decision': 'admit'}, {'decision': 'admit', 'informative': True})", "expected": "ValueError"}
+        ]
+      },
+      "estimated_lines": 135,
+      "risks": [
+        "Tests built only on hand-computed decide() cases and constant-diff intervals would pass even if the resampling were not paired (for example resampling x and y independently); a test must check that a dataset with perfectly correlated arms gives a zero-width interval at the observed difference.",
+        "An off-by-one in the nearest-rank indices (48/1950 instead of 49/1949) passes all property tests; only a reference computation with the stated draw order and seed detects it.",
+        "Coverage in V9(b) depends on the percentile definition; if nearest-rank biases coverage outside 92.5-97.5 %, the module is correct to its specification but fails the acceptance check.",
+        "V9(b)-(c) need about 2.8 billion index draws per execution. With rng.choices and integer sums the expected time is tens of minutes in pure Python, not seconds. The time is measured in the first E0 execution, and if it is too long the simulation count stays fixed and the work is spread across processes by the runner.",
+        "superadditive cannot check the direction of the comparisons it receives: results of compare(B, D) passed in place of compare(D, B) give the same keys. Also, the label 'admit' means only that the statistical rule of CHARTER 6 is met; admission of an element also needs R2's review and is never granted by this module.",
+        "The floor and ceiling scope looks only at the two arms passed to compare; an experiment-level check over all arms, which CHARTER 6 states for floor, is left to the caller.",
+        "The module accepts a single run per task; the charter's minimum of 2 runs per task and arm is not enforced here and must be checked by the runner from min_runs."
+      ],
+      "falsifier": "The project fails if, on V9(b)-(c) with seed 20261129, 230 tasks and 30 % discordance, coverage falls outside 92.5-97.5 % or the rule is met in more than 4 % of cases at true difference 0 or outside 74-86 % at 10 points; if an independent reference implementation of the stated draw order, integer sums and nearest-rank percentiles gives a different interval for any seeded input; or if superadditive returns True for a comparison whose scope is floor or ceiling."
+    }
+  ]
+}

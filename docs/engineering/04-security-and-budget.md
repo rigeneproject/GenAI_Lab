@@ -35,7 +35,7 @@ operating system's own isolation.
 | S6 | Code attacks the runner | separate process, no signals to the parent | probe P7 |
 | S7 | Code exhausts the machine | limits on CPU time, memory, processes and output size | probes P8–P11 |
 | S8 | Text from a task or a seat steers another seat or the orchestrator | text is inserted as quoted data; records are validated; text is never executed or used as a path | review of prompts; record validation tests |
-| S9 | Spending runs away | pre-flight check, three caps, stop flag, bounded runs | check V8 |
+| S9 | Spending runs away | pre-flight check, three caps, reservation of complete paths, stop flag, bounded runs | check V8 |
 | S10 | A key ends up in an artifact | keys only in the environment; redaction filter; scan of artifacts | structural test; review item |
 | S11 | A provider serves a different model | identifier checked on every call (R16) | check V10; review item |
 | S12 | Results are edited after the fact | hash-chained event log; re-scoring from transcripts | review item |
@@ -87,10 +87,26 @@ returns scripted results, makes the rest of the harness testable on Windows (cha
 5. **Bounded runs.** A run processes a fixed list of tasks and ends (R25). Nothing restarts
    it automatically.
 6. **No paid call before E0 passes**, and none without a cap approved in the prereg (R24).
+7. **Reservation of a complete path.** The pre-flight check of item 2 looks at one call.
+   Where a step is worth something only if later steps complete, as a build that must still
+   be verified, the meter reserves the estimated cost of the complete path before the first
+   call of that step. If the reserve does not fit, the step does not start, and the work
+   closes as "not built: budget" (C10).
+8. **Cap, estimates and allocation.** The maintainer fixes the cap and its unit. Estimates
+   of cost by function come from measured costs and are updated by a rule fixed in the
+   plan. A function that has never run has an assumed estimate, marked as assumed (C11).
+9. **Derogations.** Only the maintainer derogates from a spending rule. A derogation is
+   recorded before the call it permits, with its amount, the seats or calls it covers and
+   its expiry. A call beyond a rule without such a record is not sent (C11).
+
+Items 7 to 9 are corrections C10 and C11 of pilot P1, adopted by the maintainer on
+2026-11-29 ([`LEDGER.md`](../../LEDGER.md)). Their use in a laboratory cycle is in
+[`06-laboratory-cycle.md`](06-laboratory-cycle.md) §7.
 
 ## 7. Incidents
 
 Any of the following voids the affected run and is written in the ledger: a probe that
 succeeds; a key or an expected output found in an artifact; a call above its pre-flight
-bound; a model identifier that does not match its pin; an event log whose chain does not
-verify. Work resumes only after the cause is fixed and the fix has a test.
+bound; a call beyond a spending rule with no recorded derogation; a model identifier that
+does not match its pin; an event log whose chain does not verify. Work resumes only after
+the cause is fixed and the fix has a test.

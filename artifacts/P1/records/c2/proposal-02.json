@@ -1,0 +1,152 @@
+{
+  "assumptions": "1. T1.5 was built in cycle 1, so neither proposal serves T1.5 (RUN-10). T1.6 was proposed in cycle 1 but not built, so it may be selected. 2. 'Ceiling (> 95 %)' in CHARTER 6 is read, like floor, as 'in all arms'. 3. When an interval has zero width it is labelled 'deterministic' even if it lies below 0, because CHARTER 6 says a zero-width interval 'is reported as deterministic'. The caller can still see the sign in 'observed'. 4. CHARTER 6 and METHOD 6 do not say how to compute a percentile from 2,000 resampled means. The statistics proposal uses linear interpolation between closest ranks and lists the choice as an open decision. 5. Scores are fractions in [0, 1], where a solved run is 1 and an unsolved run is 0. A threshold of 5 percentage points is written as 0.05. To absorb float rounding, the threshold test uses an absolute tolerance of 1e-9. 6. The second proposal keeps to the 'runner and artifact writer' component named in PREREG-E0 2. It does not choose which R23 fields apply without a model or which verdict categories exist: the caller passes both in.",
+  "body": {
+    "checked": {
+      "rule_refs": 5,
+      "rule_refs_found": 5,
+      "target_quote_found": true
+    },
+    "claim": "A pure module for the artifact writer. It recounts verdict categories per acceptance check from the stored per-submission entries of an artifact, compares those counts with the counts a report states, and lists the required artifact fields that are missing or empty. This turns the V10 condition, and the first reproducibility condition of R23, into a deterministic yes or no with a list of the exact discrepancies.",
+    "estimated_lines": 70,
+    "falsifier": "The project is not worth building if the artifact format chosen in T1.8 already makes the report a pure function of the stored entries (so the counts cannot diverge by construction), or if the maintainer decides that V10 is checked by re-running the full verifier on the stored submissions rather than by recounting stored verdicts. It fails if an artifact with a deliberately altered stored category is reported as reproducing.",
+    "open_decisions": [
+      "Which fields of R23 apply to an E0 artifact, in which no model is called (for example commit hash, prereg hash, seeds, wall-clock, package lock hash). The module takes the list as an argument and does not fix it.",
+      "The vocabulary of verdict categories (the texts name 'passed', 'wrong answer' and one category per limit, but give no full list). The module accepts any non-empty string and does not fix the vocabulary."
+    ],
+    "risks": [
+      "The module only checks that counts derived from the stored entries match the report. If the stored entries were themselves recorded wrongly (wrong category written by the runner), re-scoring reproduces the wrong numbers and the check passes. It proves internal consistency, not correctness of verdicts.",
+      "Treating a missing pair as 0 hides a report that lists a category with count 0 that never existed. This is intended, but a reviewer may read it as lenient.",
+      "If the runner stores entries that should not be counted (for example retried executions) in the same list, the counts differ from what the report means, and the result depends on a convention that the module does not see.",
+      "missing_fields checks presence only, not format: a malformed hash string counts as present."
+    ],
+    "rule_refs": [
+      {
+        "quote": "re-scoring the stored transcripts reproduces the reported numbers exactly",
+        "rule": "R23"
+      },
+      {
+        "quote": "A result that fails the first condition is void.",
+        "rule": "R23"
+      },
+      {
+        "quote": "the artifact of the acceptance run holds every field of R23 that applies without a model",
+        "rule": "PREREG-E0 4"
+      },
+      {
+        "quote": "budget meter with member interface and stub member, statistics, runner and artifact writer.",
+        "rule": "PREREG-E0 2"
+      },
+      {
+        "quote": "It calls none of `open`, `exec`, `eval`, `compile`, `input`, `__import__`.",
+        "rule": "RUN"
+      }
+    ],
+    "serves": "T1.8: after the runner writes the artifact of the calibration or acceptance run, the artifact writer's tests and the V10 step call rescoring_reproduces() on the stored entries and the report's counts. They also call missing_fields() with the list of R23 fields that the maintainer agrees apply without a model. T1.9 reuses the same calls on the acceptance run of REPORT-E0.",
+    "specification": {
+      "acceptance_examples": [
+        {
+          "call": "count_verdicts([{'check': 'V1', 'category': 'passed'}, {'check': 'V1', 'category': 'passed'}, {'check': 'V2', 'category': 'wrong answer'}])",
+          "expected": "{'V1': {'passed': 2}, 'V2': {'wrong answer': 1}}"
+        },
+        {
+          "call": "count_verdicts([])",
+          "expected": "{}"
+        },
+        {
+          "call": "count_verdicts([{'check': 'V1'}])",
+          "expected": "ValueError (missing 'category')"
+        },
+        {
+          "call": "count_verdicts([{'check': '', 'category': 'passed'}])",
+          "expected": "ValueError (empty check)"
+        },
+        {
+          "call": "count_mismatches({'V1': {'passed': 2}}, {'V1': {'passed': 2}})",
+          "expected": "[]"
+        },
+        {
+          "call": "count_mismatches({'V1': {'passed': 2}}, {'V1': {'passed': 3}, 'V2': {'wrong answer': 1}})",
+          "expected": "['V1/passed', 'V2/wrong answer']"
+        },
+        {
+          "call": "count_mismatches({}, {'V3': {'syntax error': 0}})",
+          "expected": "[]"
+        },
+        {
+          "call": "count_mismatches({'V1': {'passed': -1}}, {})",
+          "expected": "ValueError (negative count)"
+        },
+        {
+          "call": "count_mismatches({'V1': {'passed': True}}, {})",
+          "expected": "ValueError (bool count)"
+        },
+        {
+          "call": "rescoring_reproduces([{'check': 'V1', 'category': 'passed'}], {'V1': {'passed': 1}})",
+          "expected": "True"
+        },
+        {
+          "call": "rescoring_reproduces([{'check': 'V1', 'category': 'passed'}], {'V1': {'passed': 2}})",
+          "expected": "False"
+        },
+        {
+          "call": "missing_fields({'commit': 'abc', 'seed': 0, 'lock': ''}, ['seed', 'lock', 'commit', 'prereg'])",
+          "expected": "['lock', 'prereg']"
+        },
+        {
+          "call": "missing_fields({'a': 1}, [])",
+          "expected": "[]"
+        },
+        {
+          "call": "missing_fields({'a': 1}, ['a', 'a'])",
+          "expected": "ValueError (duplicate name)"
+        },
+        {
+          "call": "missing_fields([], ['a'])",
+          "expected": "ValueError (artifact not a dict)"
+        }
+      ],
+      "functions": [
+        {
+          "behaviour": "Each entry is a dict with at least the keys 'check' (for example 'V1') and 'category' (for example 'passed'). Other keys are ignored. Returns {check: {category: count}}, holding only pairs that occur. An empty list returns {}. Raises ValueError if an entry is not a dict, lacks 'check' or 'category', or has a value for either that is not a non-empty str. The input is not modified.",
+          "signature": "def count_verdicts(entries: list[dict]) -> dict[str, dict[str, int]]"
+        },
+        {
+          "behaviour": "Takes the union of all (check, category) pairs in either argument, counting a missing pair as 0. Returns, sorted ascending, the strings 'check/category' of every pair whose two counts differ. Returns [] when the counts agree; for example, a pair reported as 0 and absent from recomputed is not a mismatch. Raises ValueError if either argument is not a dict of dicts, a key is not a non-empty str, or a count is not an int, is a bool, or is negative.",
+          "signature": "def count_mismatches(recomputed: dict[str, dict[str, int]], reported: dict[str, dict[str, int]]) -> list[str]"
+        },
+        {
+          "behaviour": "Returns count_mismatches(count_verdicts(entries), reported) == []. Errors propagate.",
+          "signature": "def rescoring_reproduces(entries: list[dict], reported: dict[str, dict[str, int]]) -> bool"
+        },
+        {
+          "behaviour": "Returns, sorted ascending, the names in required that are absent from artifact or whose value there is None, '' or an empty list or dict. The values 0 and False count as present. If required is empty, returns []. Raises ValueError if artifact is not a dict, if required contains a non-str or empty name, or if it contains a name twice.",
+          "signature": "def missing_fields(artifact: dict, required: list[str]) -> list[str]"
+        }
+      ],
+      "module_name": "rescore_check.py"
+    },
+    "target": {
+      "quote": "re-scoring from the stored artifact reproduces every count of the report",
+      "rule": "PREREG-E0 4"
+    },
+    "task": "T1.8",
+    "title": "Re-scoring check: verdict counts from a stored artifact against reported counts"
+  },
+  "call": {
+    "draft": "outputs/c2/G-S.generator.a1.json",
+    "model": "opus"
+  },
+  "claim": "A pure module for the artifact writer. It recounts verdict categories per acceptance check from the stored per-submission entries of an artifact, compares those counts with the counts a report states, and lists the required artifact fields that are missing or empty. This turns the V10 condition, and the first reproducibility condition of R23, into a deterministic yes or no with a list of the exact discrepancies.",
+  "cycle": 2,
+  "evidence": [],
+  "falsifier": "The project is not worth building if the artifact format chosen in T1.8 already makes the report a pure function of the stored entries (so the counts cannot diverge by construction), or if the maintainer decides that V10 is checked by re-running the full verifier on the stored submissions rather than by recounting stored verdicts. It fails if an artifact with a deliberately altered stored category is reported as reproducing.",
+  "hash": "f37c86875df87449ae3ca7b6bdcb4ce2772c903a0b2a1ae94a004b45d945578d",
+  "id": "P1/c2/proposal-02",
+  "parents": [],
+  "schema_version": 1,
+  "seat": "G-S",
+  "seq": 113,
+  "status": "proposed",
+  "task_id": "P1",
+  "type": "proposal"
+}

@@ -1,0 +1,188 @@
+{
+  "assumptions": "P3 is withdrawn, not revised: both reviewers recommend dropping it, the strongest defect of each (the value is asserted, not shown) is not answerable without changing what the module is, and a rule conflict on PREREG-E0 2 is open against it. For P4 I assume that a lens-H reading of 'verdict' and 'category' must stay opaque, because the quoted text does not fix the vocabulary; the examples use one consistent convention (verdict 'passed' or 'not passed'; category a reason such as 'wrong answer', 'timeout' or 'memory'; empty category when none) and the vocabulary is listed as an open decision. I assume the orchestrator supplies the roster of expected submission ids from the fixed list of fixtures and probes, not from an execution.",
+  "revisions": [
+    {
+      "revises": "P3",
+      "withdrawn": true,
+      "reason": "Both reviewers recommend dropping it and name the same strongest defect: with n_sims fixed at 2,000 every bound of V9(b) and V9(c) is already an exact integer count, so five integer comparisons in the T1.6 statistics tests do the same work and no rounding is removed; the value to the laboratory is asserted, not shown (P3-A-1, P3-B-1). The module also checks only the V9(b) and V9(c) bounds, so its all_pass can be over-trusted as 'V9 passed' while V9(a) and the bootstrap are untested (H4, H5), and P3-B-RC1 argues that a verdict on simulation counts is not one of the E0 components in PREREG-E0 2. A revision that answered these would have to shrink the module to the inline comparison it duplicates, so it is withdrawn and not replaced."
+    },
+    {
+      "revises": "P4",
+      "withdrawn": false,
+      "responses": [
+        {
+          "id": "P4-A-1",
+          "decision": "changed_spec",
+          "cite": "A submission judged in one execution and absent from the other is therefore a difference, not an error",
+          "note": "A submission present in one execution and absent from the other no longer raises ValueError; it is returned as a difference and listed in missing_first or missing_second."
+        },
+        {
+          "id": "P4-A-2",
+          "decision": "changed_spec",
+          "cite": "This is the only function of the module: it does not count verdicts and does not judge correctness",
+          "note": "category_counts is removed, so the name and behaviour can no longer contradict each other, and the module has one function."
+        },
+        {
+          "id": "P4-A-3",
+          "decision": "changed_spec",
+          "cite": "category is a string and may be the empty string, meaning that the harness gave no category",
+          "note": "The examples now use one convention (verdict 'passed' or 'not passed', category a reason or empty) and the label vocabulary is an open decision."
+        },
+        {
+          "id": "P4-A-4",
+          "decision": "changed_spec",
+          "cite": "re-scoring from the stored artifact reproduces every count of the report",
+          "note": "The quotations of fewer than five words are replaced by quotations of at least five words found in PREREG-E0 4, PREREG-E0 2 and RUN-7."
+        },
+        {
+          "id": "P4-A-RC1",
+          "decision": "changed_spec",
+          "cite": "so that the V4 failure is returned and can be recorded",
+          "note": "The specification now follows V4: an id present in one execution only makes 'identical' False and is named in 'differences'."
+        },
+        {
+          "id": "P4-A-RC2",
+          "decision": "changed_spec",
+          "cite": "a roster id absent from either execution",
+          "note": "The missing-submission choice is no longer an open decision, because the quoted text settles it as a V4 failure and the specification follows the text."
+        },
+        {
+          "id": "P4-B-1",
+          "decision": "changed_spec",
+          "cite": "A submission judged in one execution and absent from the other is therefore a difference, not an error",
+          "note": "An execution that dropped or never ran a submission now yields 'identical': False with the id in 'differences' and in 'missing_first' or 'missing_second'."
+        },
+        {
+          "id": "P4-B-2",
+          "decision": "changed_spec",
+          "cite": "expected_ids is the roster: a non-empty list of distinct non-empty strings fixed before the executions are run",
+          "note": "A roster argument is added; a roster id absent from both executions is a difference, and the roster is never derived from an execution."
+        },
+        {
+          "id": "P4-B-3",
+          "decision": "changed_spec",
+          "cite": "each triple given as a tuple or as a list of length 3, so that records re-read from a stored JSON artifact are accepted",
+          "note": "Triples given as lists are accepted, so records from a stored JSON artifact are not rejected."
+        },
+        {
+          "id": "P4-B-4",
+          "decision": "changed_spec",
+          "cite": "This is the only function of the module: it does not count verdicts and does not judge correctness",
+          "note": "category_counts is removed: it was unrelated to V4 and could not tell references from wrong submissions."
+        },
+        {
+          "id": "P4-B-5",
+          "decision": "changed_spec",
+          "cite": "category is a string and may be the empty string, meaning that the harness gave no category",
+          "note": "The invented sentinel 'none' is removed and the examples no longer put 'wrong answer' in the verdict field."
+        },
+        {
+          "id": "P4-B-6",
+          "decision": "changed_spec",
+          "cite": "statistics, runner and artifact writer",
+          "note": "The scope is now tied to a quotation of PREREG-E0 2 that has more than five words; the module is stated to belong to the runner and artifact writer and not to be a new component."
+        },
+        {
+          "id": "P4-B-RC1",
+          "decision": "changed_spec",
+          "cite": "a roster id absent from either execution",
+          "note": "The specification now follows V4: a submission present in one execution and absent in the other is a V4 failure that is returned, not an exception."
+        }
+      ],
+      "title": "Two-execution comparison of verdicts and categories against a fixed roster",
+      "task": "T1.8",
+      "target": {
+        "rule": "PREREG-E0 4 (V4)",
+        "quote": "the two executions give the same verdict and category for every submission of V1, V2, V3, V5 and V6"
+      },
+      "claim": "A pure function that compares the records of two independent executions against a roster of expected submissions fixed beforehand, and returns exactly which submissions differ in verdict or category or are missing from one or both executions. It makes the V4 determinism check a fixed, testable procedure. It states equality of two records only: identical True does not mean that either execution is correct, and it does not show that the executions were separate processes.",
+      "serves": "T1.8 (runner and artifact writer) and T1.9 (acceptance run with two independent executions): the runner stores for each execution the verdict and category of each submission; the orchestrator passes the fixed roster and the two records to this module and writes its result into REPORT-E0. A difference names the submission, so the maintainer and the reviewer can look at that one case instead of a general failure. Failures are returned and not raised, so they can be recorded.",
+      "rule_refs": [
+        {
+          "rule": "PREREG-E0 4 (V4)",
+          "quote": "the two executions give the same verdict and category for every submission of V1, V2, V3, V5 and V6"
+        },
+        {
+          "rule": "PREREG-E0 4 (V10)",
+          "quote": "re-scoring from the stored artifact reproduces every count of the report"
+        },
+        {
+          "rule": "PREREG-E0 2",
+          "quote": "statistics, runner and artifact writer"
+        },
+        {
+          "rule": "RUN-7",
+          "quote": "Only an execution made by the orchestrator is a test result"
+        }
+      ],
+      "open_decisions": [
+        "The names of the verdict and category labels are not fixed by the quoted text (V2 says 'judged wrong answer', V3 says 'not passed, with the expected category', V5 says 'that limit's category'). The module treats labels as opaque strings and compares them for equality only; the examples use verdict 'passed' or 'not passed' and a category such as 'wrong answer', 'timeout' or 'memory', with the empty string for no category, and the maintainer fixes the vocabulary elsewhere.",
+        "Where the roster of expected submission ids comes from. The module requires it as an argument and cannot check that it was fixed before the executions; the orchestrator is to take it from the fixed list of fixtures and probes, and the reviewer checks this (V7).",
+        "Whether a submission_id that occurs twice within one execution is invalid input or a V4 difference. The text does not say; the module raises ValueError, because two records for one id make the comparison ambiguous, and the maintainer may prefer to count it as a difference.",
+        "Whether this module belongs to the runner of T1.8 or to the acceptance report of T1.9, since PREREG-E0 2 ends 'Nothing else is built.' The module is stated to be part of the runner and artifact writer, and the maintainer may rule otherwise."
+      ],
+      "specification": {
+        "module_name": "execution_comparison.py",
+        "functions": [
+          {
+            "signature": "def compare_executions(expected_ids: list[str], first: list[tuple[str, str, str] | list[str]], second: list[tuple[str, str, str] | list[str]]) -> dict[str, object]",
+            "behaviour": "expected_ids is the roster: a non-empty list of distinct non-empty strings fixed before the executions are run (the submissions of V1, V2, V3, V5 and V6); it is never derived from either execution. first and second are the records of the two executions: lists whose elements are triples (submission_id, verdict, category), each triple given as a tuple or as a list of length 3, so that records re-read from a stored JSON artifact are accepted (V10: re-scoring from the stored artifact reproduces every count of the report). submission_id and verdict are non-empty strings; category is a string and may be the empty string, meaning that the harness gave no category. Order within a list is irrelevant. Returns a dict with exactly these keys: 'compared' (int, the number of roster ids present in both executions); 'missing_first' and 'missing_second' (sorted lists of the roster ids absent from that execution); 'unexpected' (sorted list of the ids found in either execution that are not in the roster); 'differences' (list in ascending string order of exactly these ids: a roster id present in both whose verdict or category is not equal, by case-sensitive string equality without trimming; a roster id absent from either execution; an id present in an execution but not in the roster); 'identical' (True only when 'differences' is empty). A submission judged in one execution and absent from the other is therefore a difference, not an error, so that the V4 failure is returned and can be recorded. Errors: TypeError if expected_ids, first or second is not a list, if an element of first or second is not a tuple or list of length 3, or if any roster element or any field is not a str; ValueError if expected_ids is empty or holds a duplicate or an empty string, if any submission_id or verdict is an empty string, or if a submission_id occurs twice within one execution. The inputs are not modified and the same input gives the same result. This is the only function of the module: it does not count verdicts and does not judge correctness, and 'identical' True states only that two records are equal, not that either record is right. It belongs to the runner and artifact writer component named in PREREG-E0 2 (statistics, runner and artifact writer); it is not a new component."
+          }
+        ],
+        "acceptance_examples": [
+          {
+            "call": "compare_executions(['s1', 's2'], [('s1', 'passed', ''), ('s2', 'not passed', 'wrong answer')], [['s2', 'not passed', 'wrong answer'], ['s1', 'passed', '']])",
+            "expected": "{'compared': 2, 'missing_first': [], 'missing_second': [], 'unexpected': [], 'differences': [], 'identical': True}  (order irrelevant; tuples and lists both accepted)"
+          },
+          {
+            "call": "compare_executions(['s1', 's2'], [('s1', 'passed', ''), ('s2', 'not passed', 'timeout')], [('s1', 'passed', ''), ('s2', 'not passed', 'memory')])",
+            "expected": "{'compared': 2, 'missing_first': [], 'missing_second': [], 'unexpected': [], 'differences': ['s2'], 'identical': False}  (same verdict, different category)"
+          },
+          {
+            "call": "compare_executions(['s1', 's2', 's3'], [('s1', 'passed', ''), ('s2', 'passed', ''), ('s3', 'not passed', 'timeout')], [('s1', 'passed', ''), ('s2', 'passed', '')])",
+            "expected": "{'compared': 2, 'missing_first': [], 'missing_second': ['s3'], 'unexpected': [], 'differences': ['s3'], 'identical': False}  (no exception)"
+          },
+          {
+            "call": "compare_executions(['s1', 's13'], [('s1', 'passed', '')], [('s1', 'passed', '')])",
+            "expected": "{'compared': 1, 'missing_first': ['s13'], 'missing_second': ['s13'], 'unexpected': [], 'differences': ['s13'], 'identical': False}  (both executions omit a roster id)"
+          },
+          {
+            "call": "compare_executions(['s1'], [('s1', 'passed', ''), ('x9', 'passed', '')], [('s1', 'Passed', '')])",
+            "expected": "{'compared': 1, 'missing_first': [], 'missing_second': [], 'unexpected': ['x9'], 'differences': ['s1', 'x9'], 'identical': False}  (case-sensitive; x9 is not in the roster)"
+          },
+          {
+            "call": "compare_executions(['s2', 's10'], [('s2', 'passed', ''), ('s10', 'passed', '')], [('s2', 'not passed', 'wrong answer'), ('s10', 'not passed', 'wrong answer')])",
+            "expected": "{'compared': 2, 'missing_first': [], 'missing_second': [], 'unexpected': [], 'differences': ['s10', 's2'], 'identical': False}  (ascending string order puts 's10' before 's2')"
+          },
+          {
+            "call": "compare_executions([], [], [])",
+            "expected": "ValueError (empty roster)"
+          },
+          {
+            "call": "compare_executions(['s1'], [('s1', 'passed', ''), ('s1', 'passed', '')], [('s1', 'passed', '')])",
+            "expected": "ValueError (submission_id occurs twice within one execution)"
+          },
+          {
+            "call": "compare_executions(['s1'], [('s1', '', '')], [('s1', 'passed', '')])",
+            "expected": "ValueError (empty verdict)"
+          },
+          {
+            "call": "compare_executions(['s1'], [('s1', 'passed', None)], [('s1', 'passed', '')])",
+            "expected": "TypeError (category is not a str)"
+          }
+        ]
+      },
+      "estimated_lines": 75,
+      "risks": [
+        "Two executions that agree on a wrong verdict pass V4: determinism is not correctness, and a reader who sees 'identical': True may think the verifier is right (H4, H5). The module docstring and the report line built from the result must say that V1, V2, V3, V5 and V6 decide correctness and V4 only equality.",
+        "Because labels are opaque, an execution that reports 'passed' for every submission, including the wrong ones, gives 'identical': True twice. Only V1 and V2 catch that; the module cannot.",
+        "A harness that copies the first execution's record as the second gives 'identical': True. The module cannot tell separate processes from a copy; the separation is the orchestrator's duty under PREREG-E0 4, and the reviewer's probes (V7) are the check.",
+        "If the roster is built from an execution and not fixed beforehand, a submission dropped by both executions is invisible again. The module cannot check where the roster came from (open decision 2).",
+        "Reporting a missing submission as a difference is a reading of V4 that the module applies without a ruling by the maintainer; a reader who expected an exception will find a result dict instead, and must read 'missing_first' and 'missing_second' to see why 'identical' is False.",
+        "A V5 submission near a limit may differ between executions because of timing; the module reports it as a difference and does not excuse it, which is what V4 requires but may fail an otherwise sound harness.",
+        "Sorting is by string order, so 's10' comes before 's2'; the examples fix the order."
+      ],
+      "falsifier": "If the runner of T1.8 already stores a content hash of each execution's verdict table and the maintainer accepts hash equality as the V4 check, this module adds only the names of the differing submissions and may not be worth building. It also fails if a reviewer builds two executions that differ in some submission's verdict or category, or in the set of submissions judged, and the module reports 'identical': True, or if two readers given only the specification disagree on the result for any of the acceptance examples."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "assumptions": "",
+  "body": {
+    "label": "P1",
+    "module_name": "budget_meter.py",
+    "sha256": "3813094cbb2a48c9188d821056c6100552b2763a78821919d42e587ed9a35bba"
+  },
+  "call": {
+    "draft": "",
+    "model": "none"
+  },
+  "claim": "spec.md is the specification of P1, unchanged",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "spec.md contains a statement that the selected record does not contain",
+  "hash": "2992f7880436f08c26a9eb7866c7bec99e4bd8b936c5b94a3f981a8fc2be67e4",
+  "id": "P1/c1/specification-01",
+  "parents": [
+    "P1/c1/revision-03"
+  ],
+  "schema_version": 1,
+  "seat": "orchestrator",
+  "seq": 61,
+  "status": "selected",
+  "task_id": "P1",
+  "type": "specification"
+}

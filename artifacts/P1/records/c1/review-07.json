@@ -1,0 +1,86 @@
+{
+  "assumptions": "The fixed rules are read as stated; the charter is proposed and not adopted, which applies to every proposal equally and is not recorded as a conflict. Whitespace differences across line breaks are assumed not to affect quotation matching, but to be safe each quotation below is taken from a single line. I judge V9 workloads as 2,000 simulated experiments per condition and three conditions, each calling the bootstrap once. Time estimates are rough CPython 3.12 figures. Under the 'all arms' reading of floor and ceiling, two arms that are both below 5 % or both above 95 % differ by less than 5 points, so such a pair can never meet the admit rule.",
+  "body": {
+    "defects": [
+      {
+        "counterexample": "V9(b): 2,000 simulated experiments x 3 conditions x compare() with n = 230 and 2,000 resamples: about 2.8 billion draws plus about 2.8 billion Fraction additions.",
+        "description": "Exact Fraction arithmetic over the V9 workload is not credible in time. Each compare() does 2,000 resamples of 230 Fraction additions (about 460,000 Fraction operations at a few microseconds each, plus the draws), and V9(b) and V9(c) need 6,000 such calls per execution, with two executions. This is several hours, and it grows with the denominators when runs per task differ. The risk list mentions only denominators, and the 115-line estimate says nothing of cost.",
+        "id": "P3-A-1",
+        "severity": "major",
+        "strongest": true
+      },
+      {
+        "counterexample": "x_runs = [[1, 1]]*230 (100 % solved), y_runs = 94 % solved: if ceiling means any arm above 95 %, compare() gives 'admit' and superadditive('admit', 'admit') gives True on a result the charter calls uninformative. Under the 'all arms' reading the problem does not occur for admit but it still hides below_threshold and harm behind other labels.",
+        "description": "The module returns decisions that can include 'admit' and a superadditivity True without any floor and ceiling check, which the charter treats as uninformative ('Results at floor ... or ceiling ... are uninformative'). The proposal defers this to a later helper that is not specified. If ceiling is read as 'any arm', an admit at ceiling is returned and passed to superadditive().",
+        "id": "P3-A-2",
+        "severity": "major",
+        "strongest": false
+      },
+      {
+        "counterexample": "compare([[0]]*230, [[1]]*230, seed=1) gives {'observed': -1, 'lower': -1, 'upper': -1, 'decision': 'deterministic'}; the worse arm is not reported as harm.",
+        "description": "The 'deterministic' check comes before the 'harm' check, and the proposal states this as an open decision. Because of it, decide(-0.3, -0.3, -0.3) reports 'deterministic' for a result that is entirely below 0. The charter defines harm as 'the interval ... lies entirely below 0, overall or on any preregistered family'. The only record of the harm is the sign of 'observed', and superadditive() does not receive it.",
+        "id": "P3-A-3",
+        "severity": "major",
+        "strongest": false
+      },
+      {
+        "counterexample": "compare([[1],[1],[1],[0]], [[0],[0],[0],[0]], seed=1) has 4 tasks and 1 run each and can return 'admit'.",
+        "description": "No minimum sample is enforced or flagged. The charter requires 'at least 2 independent runs per task and arm' and never fewer than 200 tasks, but paired_differences explicitly allows different run counts and compare() accepts any n. The proposal lists the run minimum as a risk for the runner but does not even return n.",
+        "id": "P3-A-4",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "decide(Fraction(1), Fraction(1, 100), Fraction(1, 50)) returns 'admit' although observed is far outside the interval.",
+        "description": "decide() does not check that observed lies in or near [lower, upper]; a percentile interval of the mean should normally contain it. Callers feeding hand-made values get a label that no real bootstrap would produce, which weakens V9(a) as a test of the decision path.",
+        "id": "P3-A-5",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "superadditive(compare(B_runs, D_runs, s)['decision'], compare(C_runs, D_runs, s)['decision']) is accepted.",
+        "description": "superadditive() receives only two labels and cannot check direction. Passing the results of compare(B, D) (arguments swapped) is indistinguishable from compare(D, B).",
+        "id": "P3-A-6",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "bootstrap_interval([True, False], seed=1)",
+        "description": "bool outcomes are accepted as 0 and 1 in task_scores, but bool elements in bootstrap_interval and decide are not mentioned. Tests built from the spec may disagree on bootstrap_interval([True, False], seed=1).",
+        "id": "P3-A-7",
+        "severity": "minor",
+        "strongest": false
+      }
+    ],
+    "open_decisions": [
+      "Percentile definition (listed by the proposal).",
+      "Precedence of 'deterministic' over 'harm' (listed by the proposal).",
+      "Whether ceiling means all arms or any arm (listed by the proposal as not implemented).",
+      "The resampling procedure (rng.randrange per index in order, nearest-rank indices 49 and 1949). The text fixes only that the generator is seeded; the procedure decides every reported interval and is chosen silently.",
+      "Whether runs may differ in number between arms for a task, and whether the minimum of 2 runs is enforced here or by the runner."
+    ],
+    "recommendation": "revise",
+    "reviewer": "A",
+    "rule_conflicts": [],
+    "target": "P3"
+  },
+  "call": {
+    "draft": "outputs/c1/C-S.critic.a1.json",
+    "model": "sonnet"
+  },
+  "claim": "Exact Fraction arithmetic over the V9 workload is not credible in time. Each compare() does 2,000 resamples of 230 Fraction additions (about 460,000 Fraction operations at a few microseconds each, plus the draws), and V9(b) and V9(c) need 6,000 such calls per execution, with two executions. This is several hours, and it grows with the denominators when runs per task differ. The risk list mentions only denominators, and the 115-line estimate says nothing of cost.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "This review is wrong if V9 is allowed to run for hours (no time limit applies to it in the quoted text) and if the maintainer accepts the label choices made by the proposal. The first defect would then be only a cost, and the second and third would be settled by the open decisions.",
+  "hash": "7e02257ccc2c402a65032dca889f37b0a4d53d76e32f8c1c5385c18ada714697",
+  "id": "P1/c1/review-07",
+  "parents": [
+    "P1/c1/proposal-03"
+  ],
+  "schema_version": 1,
+  "seat": "C-S",
+  "seq": 31,
+  "status": "proposed",
+  "task_id": "P1",
+  "type": "review"
+}

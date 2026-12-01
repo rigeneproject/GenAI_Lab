@@ -1,0 +1,38 @@
+{
+  "assumptions": "(1) The 'reserve for one seat' of RUN-11 in this run is 100,000 tokens, as event 76 states, and the plan assumed about 95,000 tokens per run, as event 66 states. (2) The change rules for regulated parameters are in the plan, which I have not seen. I assume they allow `directors` to move from 2 to 1 on a recorded budget outcome. If they do not, proposal 1 stays a recommendation to the maintainer. (3) This retrospective seat runs only because of the deviation of event 80. Its proposals rest on cycle 1 records, and they do not claim that cycle 1 met RUN-11. (4) One cycle is a sample of one. Every expected effect below is a prediction to check in cycle 2, not a finding.",
+  "body": {
+    "change": "Change the plan as follows. (1) Before the build phase starts, the orchestrator computes the projected cost of every remaining mandatory seat (coder, tester, author of the hidden tests and, when `retrospective` is on, the retrospective seat). The cost per seat is the larger of the plan's reserve and the mean tokens per run recorded so far in the run. (2) If the projection exceeds what remains, the orchestrator does not start the build. It records the shortfall and closes the cycle as 'not built: budget', so a module never stands without its hidden tests. (3) The reserve value in the plan becomes the observed cycle 1 mean, rounded up to 115,000. The rule text of RUN-11 is not changed (RUN-9). This only fixes how the orchestrator applies it before a phase.",
+    "evidence": [
+      "event 66",
+      "event 76",
+      "event 79",
+      "event 80",
+      "c1/V.verifier.a1 refused (RUN-11)",
+      "measures.cycle_tokens"
+    ],
+    "expected_effect": "A budget shortfall is detected at the end of direction, where it can still be met by a recorded closure, and not after the build, where it forces a deviation. No module is frozen without the hidden tests that verify it (RUN-7, R9).",
+    "kind": "protocol",
+    "observation": "At event 66, after direction, the orchestrator recorded 912,400 tokens used in 8 runs, an average of 114,050 against the 95,000 the plan assumed. It started the coder and the tester anyway, and only at event 76, after the build, did RUN-11 block the hidden-test author and the retrospective. The cycle then depended on an intervention the plan does not foresee (event 79) and a deviation (event 80). The rule 'No seat is started when what remains of a budget is smaller than the reserve for one seat.' checks one seat at a time. It cannot see that the seats still required for verification will not fit, and a fixed reserve of 100,000 is below the observed cost of a seat.",
+    "parameter": "",
+    "test": "In cycle 2, the orchestrator's log has a recorded projection before the build. Either the build starts and every mandatory seat then runs under RUN-11, or the cycle closes as 'not built: budget' before the coder starts. No intervention or deviation event concerns the budget.",
+    "title": "Budget check for all remaining mandatory seats before the build, at the observed mean",
+    "value": ""
+  },
+  "call": {
+    "draft": "outputs/c1/R.retro.a1.json",
+    "model": "opus"
+  },
+  "claim": "Change the plan as follows. (1) Before the build phase starts, the orchestrator computes the projected cost of every remaining mandatory seat (coder, tester, author of the hidden tests and, when `retrospective` is on, the retrospective seat). The cost per seat is the larger of the plan's reserve and the mean tokens per run recorded so far in the run. (2) If the projection exceeds what remains, the orchestrator does not start the build. It records the shortfall and closes the cycle as 'not built: budget', so a module never stands without its hidden tests. (3) The reserve value in the plan becomes the observed cycle 1 mean, rounded up to 115,000. The rule text of RUN-11 is not changed (RUN-9). This only fixes how the orchestrator applies it before a phase.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "The projection admits the build, and a mandatory seat is still refused later, which shows the projection method is wrong. Or the projection blocks a build that recorded tokens show would have fit, which shows the rule is too conservative and wastes a cycle.",
+  "hash": "926a16d38e26d8a52002bb7f9bea78719f9ce26ebed671e3065fd2e68910a4d5",
+  "id": "P1/c1/retrospective-02",
+  "parents": [],
+  "schema_version": 1,
+  "seat": "R",
+  "seq": 95,
+  "status": "for-maintainer",
+  "task_id": "P1",
+  "type": "retrospective"
+}

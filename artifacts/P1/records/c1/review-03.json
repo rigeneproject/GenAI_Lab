@@ -1,0 +1,61 @@
+{
+  "assumptions": "I checked every quotation of every proposal against the section 'Fixed rules', ignoring only line wraps. All are found word for word: P1 10/10, P2 8/8, P3 9/9, P4 5/5. Several quotations in P2 and P4 are cut off at a line break (for example 'and cannot', 'are', 'or'). They still count under RUN-6, but they drop the operative part of the rule; I record this as a minor defect and not as a failed quotation. P2 and P3 both serve T1.6, so under RUN-10 at most one of them can be built in this run; I review each on its own merits. I read 'bound' in PREREG-E0 V8 as an amount in the budget unit, because V8(b) compares a bound with the task budget and the caps. I read 'all arms' in CHARTER 6 as all arms of the experiment, not only the two arms in one comparison. PREREG-E0 is proposed and not yet approved, but I treat its text as binding for this run, as the instruction says the fixed rules bind every seat.",
+  "body": {
+    "defects": [
+      {
+        "counterexample": "1000 tasks with 2 runs each. In X, 960 tasks are solved in both runs and 40 in neither (0.96); every task is solved in Y (1.0). compare(X, Y, seed) returns decision 'harm' (observed -0.04, upper bound below 0), although both arms are above 95 % and the result is uninformative by the charter.",
+        "description": "Floor and ceiling are not handled, and the arm means are not returned. compare() is presented as producing 'the decision' that later reports state, but a comparison at ceiling or at floor gets 'harm' or 'includes_zero' instead of being marked uninformative as CHARTER 6 requires. Because compare() returns no arm means, the caller cannot even detect the case from its output.",
+        "id": "P3-B-1",
+        "severity": "major",
+        "strongest": true
+      },
+      {
+        "counterexample": "decide(Fraction(-1, 10), Fraction(1, 100), Fraction(1, 50)) returns 'below_threshold'; decide(Fraction(1, 2), Fraction(1, 100), Fraction(1, 50)) returns 'admit'.",
+        "description": "decide() accepts an observed difference that lies outside [lower, upper], or has the opposite sign to the interval, and still returns a label. This hides a mistake in the calling code.",
+        "id": "P3-B-2",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "superadditive(compare(B, D, s)['decision'], compare(C, D, s)['decision']) returns True when B and C beat D.",
+        "description": "superadditive() takes only two labels, with no record of which arm was X and which was Y. A comparison run in the wrong direction still yields True. As in P2, the label 'admit' names an admission that the statistical rule alone cannot grant (R2, R8), which invites overclaiming in reports (H1, H4).",
+        "id": "P3-B-3",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "V9(b) with seed 20261129, 230 tasks, 2,000 experiments per condition: Fraction sums alone take on the order of hours.",
+        "description": "The exact Fraction mean over 2,000 resamples × 230 tasks × 2,000 simulated experiments × 3 conditions (about 2.8e9 element additions) makes V9(b)-(c) very slow in pure Python. The risk is noted but not bounded. The specification requires an 'exact mean' and does not allow integer-numerator summation, which would be the obvious fix.",
+        "id": "P3-B-4",
+        "severity": "minor",
+        "strongest": false
+      }
+    ],
+    "open_decisions": [
+      "That compare() reports a decision for floor and ceiling comparisons without marking them uninformative. The proposal defers the ceiling definition but silently settles that floor and ceiling do not affect the returned decision."
+    ],
+    "recommendation": "revise",
+    "reviewer": "B",
+    "rule_conflicts": [],
+    "target": "P3"
+  },
+  "call": {
+    "draft": "outputs/c1/C-H.critic.a1.json",
+    "model": "opus"
+  },
+  "claim": "Floor and ceiling are not handled, and the arm means are not returned. compare() is presented as producing 'the decision' that later reports state, but a comparison at ceiling or at floor gets 'harm' or 'includes_zero' instead of being marked uninformative as CHARTER 6 requires. Because compare() returns no arm means, the caller cannot even detect the case from its output.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "This review is wrong if the prereg's outcomes table makes the floor and ceiling judgement a separate, mandatory step that always runs before compare()'s decision is reported, so that a 'harm' at ceiling can never reach a report unmarked.",
+  "hash": "ef61b53cb9167de633406db1a8897ceda8794d73373899601fa3f06ff955ca46",
+  "id": "P1/c1/review-03",
+  "parents": [
+    "P1/c1/proposal-03"
+  ],
+  "schema_version": 1,
+  "seat": "C-H",
+  "seq": 25,
+  "status": "proposed",
+  "task_id": "P1",
+  "type": "review"
+}

@@ -1,0 +1,315 @@
+{
+  "assumptions": "P4 is withdrawn because both reviewers recommend dropping it and the E0 component list closes with 'Nothing else is built'. For P2 I assume that a score is the fraction of runs of a task that were solved, so that scores are short decimals, and that the floor and ceiling test of the charter belongs to the whole experiment and not to a pair of arms. Rule quotations were chosen from single lines of the fixed text so that they are found word for word.",
+  "body": {
+    "checked": {
+      "rule_refs": 12,
+      "rule_refs_found": 12,
+      "target_quote_found": true
+    },
+    "claim": "A pure function that takes the per-task scores of two arms and a seed and returns the observed difference, the 95 % percentile interval from a paired bootstrap with the fixed 2,000 resamples, and exactly one outcome label (admit, includes_zero, below_threshold, deterministic, harm). A second function tests floor and ceiling on the means of all arms of an experiment. The outcome vocabulary of V9(a) becomes one reviewable definition, so that two readers apply 'X > Y' in the same way. The label is the pairwise rule of CHARTER 6 only: it is not an admission, it does not check families, runs, external tasks, review or post-hoc status, and it does not stop an author from writing prose that goes beyond it.",
+    "estimated_lines": 115,
+    "falsifier": "The project is not worth building if V9(a) is already satisfied by a statistics module whose outcome labels are defined in the prereg table of outcomes with the same precedence, so that this module adds no distinct decision; or if, on the hand-computed cases and on 2,000 simulated experiments, two independent readers of the specification (or the hidden tests and the module) disagree on the label or on the exact decimal reading for any input, which would show that the labels are still ambiguous (H2).",
+    "open_decisions": [
+      "Percentile convention for the 2.5th and 97.5th percentiles: the text does not say whether to interpolate or to take an order statistic. The module assumes the nearest-rank order statistic (see the specification); the maintainer may choose another and V9(b) coverage depends on the choice.",
+      "Precedence between outcomes when more than one applies. The module assumes: deterministic, then harm, then admit, then below_threshold, then includes_zero; a zero-width interval below 0 is therefore labelled deterministic and its sign is visible only through 'diff'.",
+      "Floor and ceiling are tested on all arms of the experiment by experiment_range_flag and not by the two-arm function. The module assumes that 'ceiling' means every arm above 95 %, as 'floor' is stated for all arms, and that a score is a fraction of tasks solved.",
+      "Exact decimal reading of scores (Fraction(str(v))) and exact comparison with 1/20 and 19/20, with no tolerance; the maintainer may prefer another reading of floating-point scores.",
+      "The resampling procedure: rng.randrange(n) once per index, in order, with integer sums. The text fixes only that the generator is seeded; every reported interval (R23) depends on this procedure and a change of it changes every interval.",
+      "The number of resamples is fixed at 2,000 in decide_comparison; bootstrap_interval accepts other values from 41, for tests only.",
+      "How the V9 simulations are run in reasonable time; the module makes no claim about speed.",
+      "The label vocabulary beyond the five names of V9(a), in particular the dict keys and the values 'floor', 'ceiling' and 'none' of experiment_range_flag.",
+      "Whether n below 200 tasks is an error or only flagged. The charter fixes 'never fewer than 200 tasks' for held-out experiments but V9 and calibration use other sizes; the module flags with n_below_200 and does not refuse."
+    ],
+    "responses": [
+      {
+        "cite": "Each diff is read as the exact decimal value of its shortest representation",
+        "decision": "changed_spec",
+        "id": "P2-A-1",
+        "note": "Scores are now read as exact decimals and all sums, the interval and the zero-width test use integer arithmetic, so 0.3 - 0.2 and 0.2 - 0.1 are both exactly 1/10 and the example gives 'deterministic'.",
+        "verified": true
+      },
+      {
+        "cite": "the means of all arms of one experiment",
+        "decision": "changed_spec",
+        "id": "P2-A-2",
+        "note": "The floor and ceiling test moved out of the two-arm function into experiment_range_flag, which takes the means of all arms as CHARTER 6 says.",
+        "verified": true
+      },
+      {
+        "cite": "compared exactly with Fraction(1, 20), with no tolerance",
+        "decision": "changed_spec",
+        "id": "P2-A-3",
+        "note": "The invented 1e-12 tolerance is removed; the threshold is compared exactly on the decimal reading of the scores, with examples at 100/2000 (admit) and 99/2000 (below_threshold).",
+        "verified": true
+      },
+      {
+        "cite": "It never returns 'uninformative'",
+        "decision": "changed_spec",
+        "id": "P2-A-4",
+        "note": "The vacuous precedence of 'uninformative' over 'admit' is gone because decide_comparison no longer emits that label and so can no longer hide harm or includes_zero.",
+        "verified": true
+      },
+      {
+        "cite": "resamples is below 41",
+        "decision": "changed_spec",
+        "id": "P2-A-5",
+        "note": "The minimum is now 41, the smallest value for which neither the lower nor the upper index is a sample extreme, and the rationale in the behaviour is corrected.",
+        "verified": true
+      },
+      {
+        "cite": "The function has no resamples argument",
+        "decision": "changed_spec",
+        "id": "P2-A-6",
+        "note": "decide_comparison now always uses the 2,000 resamples fixed by CHARTER 6, and bootstrap_interval accepts other values for tests only and says so.",
+        "verified": true
+      },
+      {
+        "cite": "need about 2.8 billion Python-level draws",
+        "decision": "disclosed_only",
+        "id": "P2-A-7",
+        "note": "The specification does not claim any speed; the cost of the V9 simulations is stated as a risk and as an open decision for the maintainer.",
+        "verified": true
+      },
+      {
+        "cite": "floor and ceiling are not decided here",
+        "decision": "changed_spec",
+        "id": "P2-B-1",
+        "note": "The label no longer depends on the other arm of the experiment, and harm can no longer be masked, as the example with x all zero and y solving 40 of 1000 now shows.",
+        "verified": true
+      },
+      {
+        "cite": "The function has no resamples argument: the number of resamples is the fixed value 2000",
+        "decision": "changed_spec",
+        "id": "P2-B-2",
+        "note": "The resamples lever is removed from the decision function; the seed lever remains and is disclosed as seed shopping in the risks.",
+        "verified": true
+      },
+      {
+        "cite": "'admission_note' (a fixed string: the label is the pairwise rule of CHARTER 6 only; admission also needs R2, R6, R8 and R13)",
+        "decision": "changed_spec",
+        "id": "P2-B-3",
+        "note": "Every result now carries a fixed note that the label is not an admission, and the claim no longer says that a delta cannot be described more favourably.",
+        "verified": true
+      },
+      {
+        "cite": "'n_below_200' (True when n < 200; families and runs per task are not checked)",
+        "decision": "changed_spec",
+        "id": "P2-B-4",
+        "note": "The key is renamed so that False cannot be read as meeting the whole sample rule, and the limit is stated in the specification and in the risks.",
+        "verified": true
+      },
+      {
+        "cite": "admit an element. Results at floor (< 5 % solved in all arms) or ceiling (> 95 %) are",
+        "decision": "changed_spec",
+        "id": "P2-B-5",
+        "note": "The truncated quotations are replaced by single-line quotations that carry their operative words, including the threshold, the zero-width rule, the floor and ceiling clause and the post-hoc rule.",
+        "verified": false
+      },
+      {
+        "cite": "def experiment_range_flag(arm_means: list[float]) -> str",
+        "decision": "changed_spec",
+        "id": "P2-B-RC1",
+        "note": "The floor and ceiling test now takes the means of all arms of the experiment, as 'in all arms' requires, and the pair function no longer applies it.",
+        "verified": true
+      }
+    ],
+    "revises": "P2",
+    "risks": [
+      "The five labels can all be correct on the hand-built cases while the percentile convention differs from the one the maintainer or the reviewer expects; V9(b) coverage of 92.5 to 97.5 % may then fail or pass for the wrong reason. The convention is listed as an open decision.",
+      "The precedence order is an assumption. A reader who expects 'harm' to outrank 'deterministic' will read some labels differently; tests written from the specification cannot detect that the specification itself is not the maintainer's intention.",
+      "A single label hides secondary information. The per-family harm check 'overall or on any preregistered family' is not covered, since the module compares two score lists only; per-family harm needs one call per family, and a caller may report 'no harm' after one overall call.",
+      "The seed is an argument. A caller could try several seeds and report the most favourable label. The module echoes the seed but cannot prevent seed shopping; only the prereg and the ledger (R7, R8) can.",
+      "V9(b) and V9(c) need about 2.8 billion Python-level draws (3 conditions x 2,000 experiments x 2,000 resamples x 230 draws) in each of two executions. The module makes no speed claim; the maintainer decides how V9 is run in reasonable time.",
+      "The label 'admit' is the pairwise rule only. A post-hoc, non-external or unreviewed comparison can still receive it. The 'admission_note' says so, but nothing stops a report from quoting the label alone, and a reader may take 'admit' as an admission.",
+      "n_below_200 equal to False does not show that the sample has 4 families and 2 runs per task and arm; the module sees neither families nor runs.",
+      "The exact decimal reading removes last-digit differences only for scores that are short decimals. A score computed in floating point, for example a mean of three runs written 0.3333333333333333, is read as that decimal, so two differences that are equal in mathematics can still differ and then give a non-zero-width interval; callers should pass scores that are exact decimals.",
+      "An empty or 'none' result of the checks does not show that the experiment is sound: the module cannot see contamination, task authorship or verifier quality."
+    ],
+    "rule_refs": [
+      {
+        "quote": "The observed difference is the mean of d_t over held-out tasks.",
+        "rule": "METHOD 6.1"
+      },
+      {
+        "quote": "the 2.5th and 97.5th percentiles of the resampled means give the 95 % interval.",
+        "rule": "METHOD 6.1"
+      },
+      {
+        "quote": "The random generator of the bootstrap is seeded with a value fixed in the prereg, and the",
+        "rule": "METHOD 6.1"
+      },
+      {
+        "quote": "paired bootstrap over tasks (runs averaged within task), 2,000 resamples, 95 %",
+        "rule": "CHARTER 6"
+      },
+      {
+        "quote": "is ≥ 5 percentage points absolute.",
+        "rule": "CHARTER 6"
+      },
+      {
+        "quote": "the interval of the difference lies entirely below 0, overall or on any",
+        "rule": "CHARTER 6"
+      },
+      {
+        "quote": "a zero-width interval is reported as \"deterministic\"",
+        "rule": "CHARTER 6"
+      },
+      {
+        "quote": "admit an element. Results at floor (< 5 % solved in all arms) or ceiling (> 95 %) are",
+        "rule": "CHARTER 6"
+      },
+      {
+        "quote": "families, with at least 2 independent runs per task and arm.",
+        "rule": "CHARTER 6"
+      },
+      {
+        "quote": "five hand-computed cases give the expected decision: admit, interval includes zero, below threshold, zero width, harm",
+        "rule": "PREREG-E0 4"
+      },
+      {
+        "quote": "Nothing is rerun to \"get a better number\".",
+        "rule": "R7"
+      },
+      {
+        "quote": "A post-hoc result cannot admit an element.",
+        "rule": "R8"
+      }
+    ],
+    "serves": "T1.6 builds the statistics module and V9 checks it with five hand-computed cases and simulations. This module is the decision core: V9(a) calls decide_comparison with the five hand-computed cases, V9(b) and V9(c) call it 2,000 times per condition with different seeds, and later reports call it to state the decision for each comparison, and call experiment_range_flag once per experiment, so the label in a report is the label produced by code and not a sentence chosen by the author.",
+    "specification": {
+      "acceptance_examples": [
+        {
+          "call": "decide_comparison([1.0]*90 + [0.0]*10, [0.0]*100, 20261129)['label']",
+          "expected": "'admit' (d_t is 1 for 90 tasks and 0 for 10; observed difference 0.9, interval about 0.83 to 0.96; the result does not depend on the percentile convention)"
+        },
+        {
+          "call": "decide_comparison([1.0]*10 + [0.0]*10 + [0.5]*80, [0.0]*10 + [1.0]*10 + [0.5]*80, 20261129)['label']",
+          "expected": "'includes_zero' (observed difference 0, interval straddles 0)"
+        },
+        {
+          "call": "decide_comparison([1.0]*40 + [0.5]*960, [0.0]*40 + [0.5]*960, 20261129)['label']",
+          "expected": "'below_threshold' (observed difference 0.04, interval excludes 0 and lies near 0.028 to 0.052)"
+        },
+        {
+          "call": "decide_comparison([0.75]*50, [0.5]*50, 1)['label']",
+          "expected": "'deterministic' (every resampled mean is exactly 1/4, so low equals high)"
+        },
+        {
+          "call": "decide_comparison([0.0]*80 + [0.5]*20, [1.0]*80 + [0.5]*20, 20261129)['label']",
+          "expected": "'harm' (d_t is -1 for 80 tasks and 0 for 20; the upper bound is below 0)"
+        },
+        {
+          "call": "decide_comparison([1.0]*100 + [0.5]*1900, [0.0]*100 + [0.5]*1900, 20261129)['label']",
+          "expected": "'admit' (observed difference exactly 100/2000 = 1/20 and the interval lies near 0.040 to 0.060, so the exact threshold is met)"
+        },
+        {
+          "call": "decide_comparison([1.0]*99 + [0.5]*1901, [0.0]*99 + [0.5]*1901, 20261129)['label']",
+          "expected": "'below_threshold' (observed difference exactly 99/2000 = 0.0495, below 1/20; the interval excludes 0)"
+        },
+        {
+          "call": "decide_comparison([0.3, 0.2]*50, [0.2, 0.1]*50, 1)['label']",
+          "expected": "'deterministic' (both differences are exactly 1/10 under the decimal reading, so every resampled mean is 1/10 and the interval has zero width)"
+        },
+        {
+          "call": "decide_comparison([0.0]*1000, [1.0]*40 + [0.0]*960, 20261129)['label']",
+          "expected": "'harm' (d_t is -1 for 40 tasks and 0 for 960; the label is not hidden by a floor result, which is decided by experiment_range_flag)"
+        },
+        {
+          "call": "decide_comparison([1.0]*50, [0.98]*50, 5)['label']",
+          "expected": "'deterministic' (every d_t is exactly 0.02; the function never returns 'uninformative')"
+        },
+        {
+          "call": "decide_comparison([1.0]*90 + [0.0]*10, [0.0]*100, 7) == decide_comparison([1.0]*90 + [0.0]*10, [0.0]*100, 7)",
+          "expected": "True (same inputs and seed give an identical dict); the dict also has 'n_below_200' equal to True because n = 100, 'resamples' equal to 2000 and an 'admission_note' key"
+        },
+        {
+          "call": "experiment_range_flag([0.03, 0.04, 0.50])",
+          "expected": "'none' (one arm is far from floor)"
+        },
+        {
+          "call": "experiment_range_flag([1.0, 0.98, 0.99])",
+          "expected": "'ceiling' (every arm above 0.95)"
+        },
+        {
+          "call": "experiment_range_flag([0.0, 0.04, 0.049])",
+          "expected": "'floor' (every arm below 0.05)"
+        },
+        {
+          "call": "experiment_range_flag([0.05, 0.04])",
+          "expected": "'none' (0.05 is not below 1/20)"
+        },
+        {
+          "call": "decide_comparison([0.5], [0.5, 0.5], 1)",
+          "expected": "ValueError (lengths differ)"
+        },
+        {
+          "call": "decide_comparison([1.2], [0.0], 1)",
+          "expected": "ValueError (score outside [0, 1])"
+        },
+        {
+          "call": "decide_comparison([], [], 1)",
+          "expected": "ValueError (empty input)"
+        },
+        {
+          "call": "decide_comparison([0.5, 0.5], [0.4, 0.4], '1')",
+          "expected": "TypeError (seed is not an int)"
+        },
+        {
+          "call": "decide_comparison([0.5, 0.5], [0.4, 0.4], 1, resamples=41)",
+          "expected": "TypeError (decide_comparison has no resamples argument)"
+        },
+        {
+          "call": "bootstrap_interval([0.1, 0.1, 0.1], 3, 40)",
+          "expected": "ValueError (resamples below 41)"
+        },
+        {
+          "call": "bootstrap_interval([0.1, 0.2, 0.3], 3, 41)",
+          "expected": "a tuple (low, high) of two floats with low <= high (41 is the smallest accepted number of resamples)"
+        }
+      ],
+      "functions": [
+        {
+          "behaviour": "Each diff is read as the exact decimal value of its shortest representation, Fraction(str(v)), so that 0.3 - 0.2 and 0.2 - 0.1 are both exactly 1/10. n = len(diffs). Let L be the least common multiple of the denominators and k_t = diffs_t * L, an integer. Create rng = random.Random(seed). For each of 'resamples' rounds draw n indices with rng.randrange(n), one call per index in order, and sum the selected k_t as integers. Sort the B = resamples sums ascending as s[0..B-1]. Return (float(Fraction(s[lo], n * L)), float(Fraction(s[hi], n * L))) with lo = (25 * B + 999) // 1000 - 1 and hi = (975 * B + 999) // 1000 - 1, so that for B = 2000, lo = 49 and hi = 1949. The result is deterministic for a given (diffs, seed, resamples). Raises ValueError if diffs is empty, if resamples is below 41 (for B = 40 the lower index is 0, the sample minimum; from 41 on neither index is an extreme), or if any diff is NaN or infinite; raises TypeError if seed is not an int (bool excluded) or resamples is not an int, or if any diff is not an int or float. The charter value is 2000; other values exist for tests only and decide_comparison never uses them.",
+          "signature": "def bootstrap_interval(diffs: list[float], seed: int, resamples: int = 2000) -> tuple[float, float]"
+        },
+        {
+          "behaviour": "Validate: both lists must be non-empty and of equal length n, else ValueError; each score must be an int or float (bool excluded, else TypeError), finite and within [0, 1], else ValueError; seed must be an int (bool excluded), else TypeError. Scores are read exactly as Fraction(str(v)). Compute d_t = x_t - y_t exactly, diff = sum(d_t) / n exactly, and the exact interval (low, high) by the procedure of bootstrap_interval with 2000 resamples. The function has no resamples argument: the number of resamples is the fixed value 2000 of CHARTER 6, echoed in 'resamples'. Return a dict with exactly these keys: 'diff' (float, X minus Y), 'low' and 'high' (floats), 'n_tasks' (int), 'mean_x' and 'mean_y' (floats), 'seed' (echoed), 'resamples' (2000), 'n_below_200' (True when n < 200; families and runs per task are not checked), 'admission_note' (a fixed string: the label is the pairwise rule of CHARTER 6 only; admission also needs R2, R6, R8 and R13) and 'label'. The label is the first that applies in this order: 'deterministic' when the exact low equals the exact high; 'harm' when the exact high is below 0; 'admit' when the exact low is above 0 and diff is at least 1/20; 'below_threshold' when the exact low is above 0 and diff is below 1/20; otherwise 'includes_zero'. The threshold 1/20 is compared exactly with Fraction(1, 20), with no tolerance. It never returns 'uninformative'; floor and ceiling are not decided here but by experiment_range_flag, because they concern all arms. It never returns 'admit' for a zero-width interval or for an interval that includes 0. It does not read anything outside its arguments and does not print.",
+          "signature": "def decide_comparison(scores_x: list[float], scores_y: list[float], seed: int) -> dict"
+        },
+        {
+          "behaviour": "Tests floor and ceiling on the means of all arms of one experiment, as CHARTER 6 defines them; arm_means holds one fraction of tasks solved per arm. It must be a non-empty list, each value an int or float (bool excluded, else TypeError), finite and within [0, 1], else ValueError. Values are read as Fraction(str(v)). Returns 'floor' when every mean is below 1/20, 'ceiling' when every mean is above 19/20, otherwise 'none'; the comparisons are exact. 'floor' or 'ceiling' means that the experiment is uninformative; the flag does not say which comparison is affected and does not replace the label of a comparison. It does not print and reads nothing outside its argument.",
+          "signature": "def experiment_range_flag(arm_means: list[float]) -> str"
+        }
+      ],
+      "module_name": "paired_bootstrap_decision.py"
+    },
+    "target": {
+      "quote": "Resample tasks with replacement 2,000 times, keeping each task's paired scores together",
+      "rule": "METHOD 6.1"
+    },
+    "task": "T1.6",
+    "title": "Paired bootstrap decision with explicit outcome labels",
+    "withdrawn": false
+  },
+  "call": {
+    "draft": "outputs/c1/G-H.reviser.a1.json",
+    "model": "sonnet"
+  },
+  "claim": "A pure function that takes the per-task scores of two arms and a seed and returns the observed difference, the 95 % percentile interval from a paired bootstrap with the fixed 2,000 resamples, and exactly one outcome label (admit, includes_zero, below_threshold, deterministic, harm). A second function tests floor and ceiling on the means of all arms of an experiment. The outcome vocabulary of V9(a) becomes one reviewable definition, so that two readers apply 'X > Y' in the same way. The label is the pairwise rule of CHARTER 6 only: it is not an admission, it does not check families, runs, external tasks, review or post-hoc status, and it does not stop an author from writing prose that goes beyond it.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "The project is not worth building if V9(a) is already satisfied by a statistics module whose outcome labels are defined in the prereg table of outcomes with the same precedence, so that this module adds no distinct decision; or if, on the hand-computed cases and on 2,000 simulated experiments, two independent readers of the specification (or the hidden tests and the module) disagree on the label or on the exact decimal reading for any input, which would show that the labels are still ambiguous (H2).",
+  "hash": "afacd02c3b29b837ce595b4e46f01f632c2fc50495ecf9f33c3837394cc86e01",
+  "id": "P1/c1/revision-01",
+  "parents": [
+    "P1/c1/proposal-01",
+    "P1/c1/review-06",
+    "P1/c1/review-02"
+  ],
+  "schema_version": 1,
+  "seat": "G-H",
+  "seq": 40,
+  "status": "proposed",
+  "task_id": "P1",
+  "type": "revision"
+}

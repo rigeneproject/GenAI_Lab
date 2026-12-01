@@ -1,0 +1,352 @@
+{
+  "assumptions": "Cites for changed_spec are taken from the revised behaviours, claim or risks and contain words absent from the earlier version. Acceptance examples state results compared with ==. In P1 the reference to R11 is dropped from rule_refs because the module does not implement it (P1-B-5); every other quotation of the fixed rules is unchanged. In P3 the label 'admit' is kept because PREREG-E0 V9(a) names that decision. rng.choices(range(n), k=n) is assumed to draw floor(random() * n) per index, as in Python 3.12, which is the interpreter fixed in PREREG-E0 5.",
+  "body": {
+    "checked": {
+      "rule_refs": 10,
+      "rule_refs_found": 10,
+      "target_quote_found": true
+    },
+    "claim": "A pure module that turns per-task run outcomes of two arms into the paired differences, the seeded 2,000-resample percentile interval and one of the five decisions of the charter (admit, includes zero, below threshold, deterministic, harm). The result also reports the arm means, the sample size, whether the comparison is at floor or ceiling, and whether the interval lies entirely below 0. A superadditivity check accepts only two informative 'admit' results. It is the core of T1.6 and the object that V9 tests. Its arithmetic is exact, so the 5-point threshold and the zero-width case are decided without rounding error.",
+    "estimated_lines": 135,
+    "falsifier": "The project fails if, on V9(b)-(c) with seed 20261129, 230 tasks and 30 % discordance, coverage falls outside 92.5-97.5 % or the rule is met in more than 4 % of cases at true difference 0 or outside 74-86 % at 10 points; if an independent reference implementation of the stated draw order, integer sums and nearest-rank percentiles gives a different interval for any seeded input; or if superadditive returns True for a comparison whose scope is floor or ceiling.",
+    "open_decisions": [
+      "Percentile definition: the text fixes the 2.5th and 97.5th percentiles but not how they are computed on 2,000 values. The proposal uses nearest-rank (the 50th and 1950th smallest resampled means); linear interpolation is the alternative. The maintainer confirms one before V9 is run.",
+      "Resampling procedure: the text fixes only that the generator is seeded. The proposal draws each resample with rng.choices(range(n), k=n) and orders the resamples as drawn; this procedure decides every reported interval and is confirmed by the maintainer.",
+      "Zero-width interval below 0: the module labels it 'deterministic', as CHARTER 6 says, and reports entirely_below_zero True beside it; the maintainer decides whether such a result is also recorded as harm.",
+      "Whether ceiling '(> 95 %)' means all arms or any arm: compare takes a required argument ceiling_rule ('all' or 'any') with no default, so the module does not settle it.",
+      "The bootstrap seed of each real experiment is fixed in its prereg; the module takes it as an argument and fixes no value.",
+      "Whether the minimum of 2 runs per task and arm and of 200 tasks is enforced here or by the runner: the module returns n_tasks and min_runs and enforces neither."
+    ],
+    "responses": [
+      {
+        "cite": "compute the integer sum of a at those indices",
+        "decision": "changed_spec",
+        "id": "P3-A-1",
+        "note": "Resample means are now integer sums over a common denominator, with the cost stated as a risk measured in E0.",
+        "verified": true
+      },
+      {
+        "cite": "Returns True only if both have decision 'admit' and informative True.",
+        "decision": "changed_spec",
+        "id": "P3-A-2",
+        "note": "compare now flags floor and ceiling, and superadditive refuses an uninformative comparison.",
+        "verified": true
+      },
+      {
+        "cite": "True even when the decision is 'deterministic', so harm is never hidden behind that label",
+        "decision": "changed_spec",
+        "id": "P3-A-3",
+        "note": "The label follows the charter's 'reported as deterministic', and the result now carries entirely_below_zero so the harm is recorded.",
+        "verified": true
+      },
+      {
+        "cite": "'n_tasks' (number of tasks), 'min_runs' (smallest number of runs of any task in either arm)",
+        "decision": "changed_spec",
+        "id": "P3-A-4",
+        "note": "The sample is now returned so the caller can check the CHARTER 6 minimum. It is not enforced here because V9 and the hand cases use other sizes.",
+        "verified": true
+      },
+      {
+        "cite": "",
+        "decision": "rejected",
+        "id": "P3-A-5",
+        "note": "A percentile bootstrap interval need not contain the observed mean (skewed resample distributions), and CHARTER 6 tests the interval and the observed difference as two separate conditions, so a containment check would raise on valid compare() outputs.",
+        "verified": true
+      },
+      {
+        "cite": "superadditive cannot check the direction of the comparisons it receives",
+        "decision": "disclosed_only",
+        "id": "P3-A-6",
+        "note": "Results carry no arm names, so the direction is stated as a risk for the caller.",
+        "verified": true
+      },
+      {
+        "cite": "or if an element is a bool, a float or not an int or Fraction",
+        "decision": "changed_spec",
+        "id": "P3-A-7",
+        "note": "Bool is now a TypeError in bootstrap_interval and in decide.",
+        "verified": true
+      },
+      {
+        "cite": "'scope' is 'floor' if mean_x < 1/20 and mean_y < 1/20",
+        "decision": "changed_spec",
+        "id": "P3-B-1",
+        "note": "compare now returns both arm means and a floor or ceiling scope. The ceiling reading is a required argument, so the open decision is not settled silently.",
+        "verified": true
+      },
+      {
+        "cite": "",
+        "decision": "rejected",
+        "id": "P3-B-2",
+        "note": "In the counterexample the interval excludes 0 but the observed difference is below 5 points, and 'below_threshold' is exactly what the two-condition rule of CHARTER 6 gives. An observed value outside a percentile interval is possible with real data, so it is not a calling error.",
+        "verified": true
+      },
+      {
+        "cite": "the label 'admit' means only that the statistical rule of CHARTER 6 is met; admission of an element also needs R2's review and is never granted by this module",
+        "decision": "disclosed_only",
+        "id": "P3-B-3",
+        "note": "The label is kept because PREREG-E0 V9(a) names 'admit', and the direction limit is stated in the same risk.",
+        "verified": true
+      },
+      {
+        "cite": "Integer sums replace Fraction additions; the result is the same exact value.",
+        "decision": "changed_spec",
+        "id": "P3-B-4",
+        "note": "The exact mean is now computed from integer numerators, which is the fix the reviewer names.",
+        "verified": true
+      }
+    ],
+    "revises": "P3",
+    "risks": [
+      "Tests built only on hand-computed decide() cases and constant-diff intervals would pass even if the resampling were not paired (for example resampling x and y independently); a test must check that a dataset with perfectly correlated arms gives a zero-width interval at the observed difference.",
+      "An off-by-one in the nearest-rank indices (48/1950 instead of 49/1949) passes all property tests; only a reference computation with the stated draw order and seed detects it.",
+      "Coverage in V9(b) depends on the percentile definition; if nearest-rank biases coverage outside 92.5-97.5 %, the module is correct to its specification but fails the acceptance check.",
+      "V9(b)-(c) need about 2.8 billion index draws per execution. With rng.choices and integer sums the expected time is tens of minutes in pure Python, not seconds. The time is measured in the first E0 execution, and if it is too long the simulation count stays fixed and the work is spread across processes by the runner.",
+      "superadditive cannot check the direction of the comparisons it receives: results of compare(B, D) passed in place of compare(D, B) give the same keys. Also, the label 'admit' means only that the statistical rule of CHARTER 6 is met; admission of an element also needs R2's review and is never granted by this module.",
+      "The floor and ceiling scope looks only at the two arms passed to compare; an experiment-level check over all arms, which CHARTER 6 states for floor, is left to the caller.",
+      "The module accepts a single run per task; the charter's minimum of 2 runs per task and arm is not enforced here and must be checked by the runner from min_runs."
+    ],
+    "rule_refs": [
+      {
+        "quote": "Resample tasks with replacement 2,000 times, keeping each task's paired scores together; the 2.5th and 97.5th percentiles of the resampled means give the 95 % interval.",
+        "rule": "METHOD 6"
+      },
+      {
+        "quote": "the interval of the difference excludes 0",
+        "rule": "CHARTER 6"
+      },
+      {
+        "quote": "the difference is ≥ 5 percentage points absolute",
+        "rule": "CHARTER 6"
+      },
+      {
+        "quote": "a zero-width interval is reported as \"deterministic\" and cannot admit an element.",
+        "rule": "CHARTER 6"
+      },
+      {
+        "quote": "the interval of the difference lies entirely below 0, overall or on any preregistered family.",
+        "rule": "CHARTER 6"
+      },
+      {
+        "quote": "Results at floor (< 5 % solved in all arms) or ceiling (> 95 %) are uninformative.",
+        "rule": "CHARTER 6"
+      },
+      {
+        "quote": "D > B and D > C, each by the rule above.",
+        "rule": "CHARTER 6"
+      },
+      {
+        "quote": "The random generator of the bootstrap is seeded with a value fixed in the prereg, and the statistics code is validated on synthetic data in E0 before it sees real results.",
+        "rule": "METHOD 6"
+      },
+      {
+        "quote": "five hand-computed cases give the expected decision: admit, interval includes zero, below threshold, zero width, harm",
+        "rule": "PREREG-E0 4"
+      },
+      {
+        "quote": "Randomness is allowed only through `random.Random(seed)` with a seed passed as an argument.",
+        "rule": "RUN-4"
+      }
+    ],
+    "serves": "T1.6 builds the statistics module. V9(a) runs the five hand-computed cases through decide(), and V9(b)-(c) call compare() on 2,000 simulated experiments per condition with the seed 20261129. Later reports call compare() for D vs B and D vs C and pass both results to superadditive().",
+    "specification": {
+      "acceptance_examples": [
+        {
+          "call": "task_scores([[1, 0], [1, 1], [0]])",
+          "expected": "== [Fraction(1, 2), Fraction(1, 1), Fraction(0, 1)]"
+        },
+        {
+          "call": "task_scores([])",
+          "expected": "ValueError"
+        },
+        {
+          "call": "task_scores([[1], []])",
+          "expected": "ValueError"
+        },
+        {
+          "call": "task_scores([[1, 2]])",
+          "expected": "ValueError"
+        },
+        {
+          "call": "task_scores([[1.0]])",
+          "expected": "TypeError"
+        },
+        {
+          "call": "paired_differences([[1, 1]], [[0, 1]])",
+          "expected": "== [Fraction(1, 2)]"
+        },
+        {
+          "call": "paired_differences([[1]], [[1], [0]])",
+          "expected": "ValueError"
+        },
+        {
+          "call": "bootstrap_interval([Fraction(1, 10)] * 230, seed=20261129)",
+          "expected": "== (Fraction(1, 10), Fraction(1, 10))"
+        },
+        {
+          "call": "bootstrap_interval([], seed=1)",
+          "expected": "ValueError"
+        },
+        {
+          "call": "bootstrap_interval([Fraction(0), Fraction(1)], seed=True)",
+          "expected": "TypeError"
+        },
+        {
+          "call": "bootstrap_interval([True, False], seed=1)",
+          "expected": "TypeError"
+        },
+        {
+          "call": "bootstrap_interval([0, 1, 0, 1, 1], seed=3) == bootstrap_interval([0, 1, 0, 1, 1], seed=3)",
+          "expected": "True"
+        },
+        {
+          "call": "lo, hi = bootstrap_interval([-1, 0, 1, 1], seed=5); -1 <= lo <= hi <= 1",
+          "expected": "True"
+        },
+        {
+          "call": "decide(Fraction(1, 10), Fraction(1, 20), Fraction(3, 20))",
+          "expected": "== 'admit'"
+        },
+        {
+          "call": "decide(Fraction(1, 20), Fraction(1, 100), Fraction(1, 10))",
+          "expected": "== 'admit' (observed exactly 5 points)"
+        },
+        {
+          "call": "decide(Fraction(1, 10), Fraction(-1, 100), Fraction(1, 5))",
+          "expected": "== 'includes_zero'"
+        },
+        {
+          "call": "decide(Fraction(-1, 20), Fraction(-1, 10), Fraction(0))",
+          "expected": "== 'includes_zero' (upper bound exactly 0 is not entirely below 0)"
+        },
+        {
+          "call": "decide(Fraction(3, 100), Fraction(1, 100), Fraction(1, 20))",
+          "expected": "== 'below_threshold'"
+        },
+        {
+          "call": "decide(Fraction(1, 20), Fraction(1, 20), Fraction(1, 20))",
+          "expected": "== 'deterministic'"
+        },
+        {
+          "call": "decide(Fraction(-1, 10), Fraction(-1, 5), Fraction(-1, 50))",
+          "expected": "== 'harm'"
+        },
+        {
+          "call": "decide(Fraction(0), Fraction(1, 10), Fraction(-1, 10))",
+          "expected": "ValueError"
+        },
+        {
+          "call": "decide(0.1, Fraction(1, 20), Fraction(3, 20))",
+          "expected": "TypeError"
+        },
+        {
+          "call": "decide(True, Fraction(1, 20), Fraction(3, 20))",
+          "expected": "TypeError"
+        },
+        {
+          "call": "compare([[1], [1], [0]], [[1], [1], [0]], seed=7, ceiling_rule='all')",
+          "expected": "== {'observed': Fraction(0), 'lower': Fraction(0), 'upper': Fraction(0), 'decision': 'deterministic', 'entirely_below_zero': False, 'mean_x': Fraction(2, 3), 'mean_y': Fraction(2, 3), 'n_tasks': 3, 'min_runs': 1, 'scope': None, 'informative': True}"
+        },
+        {
+          "call": "r = compare([[0]] * 230, [[1]] * 230, seed=1, ceiling_rule='all'); (r['decision'], r['entirely_below_zero'], r['scope'])",
+          "expected": "== ('deterministic', True, None)"
+        },
+        {
+          "call": "compare([[0]] * 230, [[1]] * 230, seed=1, ceiling_rule='any')['scope']",
+          "expected": "== 'ceiling'"
+        },
+        {
+          "call": "r = compare([[0]] * 10, [[0]] * 10, seed=1, ceiling_rule='all'); (r['scope'], r['informative'])",
+          "expected": "== ('floor', False)"
+        },
+        {
+          "call": "compare([[1]] * 20, [[1]] * 19 + [[0]], seed=1, ceiling_rule='any')['scope']",
+          "expected": "== 'ceiling'"
+        },
+        {
+          "call": "compare([[1]] * 20, [[1]] * 19 + [[0]], seed=1, ceiling_rule='all')['scope']",
+          "expected": "is None (mean_y = 19/20 is not above 19/20)"
+        },
+        {
+          "call": "compare([[1]], [[0]], seed=1, ceiling_rule='some')",
+          "expected": "ValueError"
+        },
+        {
+          "call": "superadditive({'decision': 'admit', 'informative': True}, {'decision': 'admit', 'informative': True})",
+          "expected": "True"
+        },
+        {
+          "call": "superadditive({'decision': 'admit', 'informative': True}, {'decision': 'admit', 'informative': False})",
+          "expected": "False"
+        },
+        {
+          "call": "superadditive({'decision': 'admit', 'informative': True}, {'decision': 'below_threshold', 'informative': True})",
+          "expected": "False"
+        },
+        {
+          "call": "superadditive({'decision': 'yes', 'informative': True}, {'decision': 'admit', 'informative': True})",
+          "expected": "ValueError"
+        },
+        {
+          "call": "superadditive({'decision': 'admit'}, {'decision': 'admit', 'informative': True})",
+          "expected": "ValueError"
+        }
+      ],
+      "functions": [
+        {
+          "behaviour": "runs[t] is the list of run outcomes of task t in one arm, each 0 (not solved) or 1 (solved). Returns, in task order, the mean over runs of each task as an exact Fraction. Raises ValueError if runs is empty, if any task has no run, or if an outcome is an int other than 0 or 1. Raises TypeError if an outcome is not an int (for example 1.0 or '1'); bool values True and False are accepted as 1 and 0.",
+          "signature": "def task_scores(runs: Sequence[Sequence[int]]) -> list[Fraction]"
+        },
+        {
+          "behaviour": "Applies task_scores to both arms and returns d_t = score_x[t] - score_y[t] for every task, in task order. The two arms may have different numbers of runs for the same task. Raises ValueError if the two arms have different numbers of tasks; propagates the errors of task_scores.",
+          "signature": "def paired_differences(x_runs: Sequence[Sequence[int]], y_runs: Sequence[Sequence[int]]) -> list[Fraction]"
+        },
+        {
+          "behaviour": "Let n = len(diffs) and rng = random.Random(seed). Let L be the least common multiple of the denominators of diffs (math.lcm) and a[i] = diffs[i] * L, an int. For each of exactly 2,000 resamples, in order, draw idx = rng.choices(range(n), k=n) and compute the integer sum of a at those indices; the exact mean of that resample is the sum divided by n * L. Integer sums replace Fraction additions; the result is the same exact value. Sort the 2,000 sums ascending and return (Fraction(sums[49], n * L), Fraction(sums[1949], n * L)) (nearest rank: ranks ceil(0.025*2000)=50 and ceil(0.975*2000)=1950). The same diffs and seed always give the same result; lower <= upper; both lie between min(diffs) and max(diffs). If all diffs are equal to c the result is (c, c). Accepts int or Fraction elements. Raises ValueError if diffs is empty. Raises TypeError if seed is not an int or is a bool, or if an element is a bool, a float or not an int or Fraction.",
+          "signature": "def bootstrap_interval(diffs: Sequence[Fraction], seed: int) -> tuple[Fraction, Fraction]"
+        },
+        {
+          "behaviour": "Returns exactly one label, checked in this order: 'deterministic' if lower == upper; 'harm' if upper < 0; 'includes_zero' if lower <= 0 <= upper; 'below_threshold' if lower > 0 and observed < Fraction(1, 20); otherwise 'admit' (lower > 0 and observed >= 1/20, inclusive). The interval decides whether 0 is excluded and observed decides the 5-point threshold; observed is not required to lie inside [lower, upper]. Raises ValueError if lower > upper. Raises TypeError if any argument is a bool, a float or not an int or Fraction.",
+          "signature": "def decide(observed: Fraction, lower: Fraction, upper: Fraction) -> str"
+        },
+        {
+          "behaviour": "Computes diffs = paired_differences(x_runs, y_runs), observed = exact mean of diffs, (lower, upper) = bootstrap_interval(diffs, seed), and mean_x and mean_y = exact means of task_scores of each arm. Returns a dict with exactly these keys: 'observed', 'lower', 'upper', 'decision' (= decide(observed, lower, upper)), 'entirely_below_zero' (upper < 0, True even when the decision is 'deterministic', so harm is never hidden behind that label), 'mean_x', 'mean_y', 'n_tasks' (number of tasks), 'min_runs' (smallest number of runs of any task in either arm), 'scope' and 'informative'. 'scope' is 'floor' if mean_x < 1/20 and mean_y < 1/20; otherwise 'ceiling' if ceiling_rule is 'all' and both means are > 19/20, or if ceiling_rule is 'any' and either mean is > 19/20; otherwise None. 'informative' is True exactly when scope is None. ceiling_rule has no default. Raises ValueError if ceiling_rule is not 'all' or 'any'. Propagates all errors of the functions it calls. The minimum sample of CHARTER 6 is not enforced.",
+          "signature": "def compare(x_runs: Sequence[Sequence[int]], y_runs: Sequence[Sequence[int]], seed: int, ceiling_rule: str) -> dict"
+        },
+        {
+          "behaviour": "Takes two results of compare, of D against B and of D against C. Returns True only if both have decision 'admit' and informative True. Raises ValueError if either argument lacks the key 'decision' or 'informative', or if its decision is not one of the five labels returned by decide.",
+          "signature": "def superadditive(result_vs_b: dict, result_vs_c: dict) -> bool"
+        }
+      ],
+      "module_name": "paired_bootstrap.py"
+    },
+    "target": {
+      "quote": "paired bootstrap over tasks (runs averaged within task), 2,000 resamples, 95 % percentile interval",
+      "rule": "CHARTER 6"
+    },
+    "task": "T1.6",
+    "title": "Paired bootstrap interval and admission decision rule",
+    "withdrawn": false
+  },
+  "call": {
+    "draft": "outputs/c1/G-S.reviser.a1.json",
+    "model": "opus"
+  },
+  "claim": "A pure module that turns per-task run outcomes of two arms into the paired differences, the seeded 2,000-resample percentile interval and one of the five decisions of the charter (admit, includes zero, below threshold, deterministic, harm). The result also reports the arm means, the sample size, whether the comparison is at floor or ceiling, and whether the interval lies entirely below 0. A superadditivity check accepts only two informative 'admit' results. It is the core of T1.6 and the object that V9 tests. Its arithmetic is exact, so the 5-point threshold and the zero-width case are decided without rounding error.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "The project fails if, on V9(b)-(c) with seed 20261129, 230 tasks and 30 % discordance, coverage falls outside 92.5-97.5 % or the rule is met in more than 4 % of cases at true difference 0 or outside 74-86 % at 10 points; if an independent reference implementation of the stated draw order, integer sums and nearest-rank percentiles gives a different interval for any seeded input; or if superadditive returns True for a comparison whose scope is floor or ceiling.",
+  "hash": "0658f7bd77f32059f9f15ed57026155404d5fb42f9a2c686eae2f7259140c4b2",
+  "id": "P1/c1/revision-04",
+  "parents": [
+    "P1/c1/proposal-03",
+    "P1/c1/review-07",
+    "P1/c1/review-03"
+  ],
+  "schema_version": 1,
+  "seat": "G-S",
+  "seq": 44,
+  "status": "proposed",
+  "task_id": "P1",
+  "type": "revision"
+}

@@ -1,0 +1,77 @@
+{
+  "assumptions": "I checked every quotation of every proposal against the section 'Fixed rules', ignoring only line wraps. All are found word for word: P1 10/10, P2 8/8, P3 9/9, P4 5/5. Several quotations in P2 and P4 are cut off at a line break (for example 'and cannot', 'are', 'or'). They still count under RUN-6, but they drop the operative part of the rule; I record this as a minor defect and not as a failed quotation. P2 and P3 both serve T1.6, so under RUN-10 at most one of them can be built in this run; I review each on its own merits. I read 'bound' in PREREG-E0 V8 as an amount in the budget unit, because V8(b) compares a bound with the task budget and the caps. I read 'all arms' in CHARTER 6 as all arms of the experiment, not only the two arms in one comparison. PREREG-E0 is proposed and not yet approved, but I treat its text as binding for this run, as the instruction says the fixed rules bind every seat.",
+  "body": {
+    "defects": [
+      {
+        "counterexample": "An experiment with D = 0.03, B = 0.04 and C = 0.50 solved. decide_comparison(D_scores, B_scores, seed) returns 'uninformative', although C is far from floor and the charter's floor condition does not hold. Separately: x = [0.0]*1000 and y = [1.0]*40 + [0.0]*960 give an interval entirely below 0 (harm), but the label is 'uninformative'.",
+        "description": "The 'uninformative' label is decided from the two arms of one comparison. CHARTER 6 defines floor as '< 5 % solved in all arms', meaning all arms of the experiment. A two-arm function cannot know the other arms, so it can label a comparison uninformative when the experiment is not at floor. It can also hide a harm result behind 'uninformative', because uninformative comes first in the precedence order.",
+        "id": "P2-B-1",
+        "severity": "major",
+        "strongest": true
+      },
+      {
+        "counterexample": "decide_comparison(x, y, seed, resamples=40) is accepted and returns a label that looks the same as one computed with 2,000 resamples.",
+        "description": "The number of resamples is a parameter, although CHARTER 6 fixes '2,000 resamples'. Together with a free seed, this gives a caller two levers to shop for a label (H4). The default is right, but nothing records or flags a non-default value as a deviation.",
+        "id": "P2-B-2",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "In a post-hoc comparison, decide_comparison(...)['label'] == 'admit', while R8 states that a post-hoc result cannot admit an element.",
+        "description": "The label 'admit' names a decision that this function cannot take. Admission also requires a prereg (R2), review (R6), no post-hoc deviation (R8) and external tasks (R13). A report that quotes the code's 'admit' for a post-hoc or E1 comparison overclaims (H1). The claim that a delta 'cannot be described more favourably than the rule allows' is asserted, not shown: authors still write the prose around the label.",
+        "id": "P2-B-3",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "250 tasks from one family with one run each give below_minimum_sample False.",
+        "description": "below_minimum_sample checks only n < 200. A reader can take False to mean that the sample meets CHARTER 6, which also requires at least 4 families and at least 2 runs per task and arm (H5).",
+        "id": "P2-B-4",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "'a zero-width interval is reported as \"deterministic\" and cannot' (the words 'admit an element' are missing).",
+        "description": "Three quotations are cut off at a line break and stop before their operative words, so they do not state the rule they cite.",
+        "id": "P2-B-5",
+        "severity": "minor",
+        "strongest": false
+      }
+    ],
+    "open_decisions": [
+      "That the floor and ceiling test uses only the means of the two compared arms. This is not listed; the listed decision covers only 'all arms' against 'any arm' for the ceiling.",
+      "That the number of resamples can be changed from the fixed 2,000 through a parameter."
+    ],
+    "recommendation": "revise",
+    "reviewer": "B",
+    "rule_conflicts": [
+      {
+        "id": "P2-B-RC1",
+        "quote": "Results at floor (< 5 % solved in all arms) or ceiling (> 95 %) are uninformative.",
+        "quote_found": true,
+        "rule": "CHARTER 6",
+        "why": "The module applies the floor and ceiling test to the two arms of a single comparison, not to all arms of the experiment. It labels comparisons 'uninformative' that the charter does not class as uninformative, and the other way round."
+      }
+    ],
+    "target": "P2"
+  },
+  "call": {
+    "draft": "outputs/c1/C-H.critic.a1.json",
+    "model": "opus"
+  },
+  "claim": "The 'uninformative' label is decided from the two arms of one comparison. CHARTER 6 defines floor as '< 5 % solved in all arms', meaning all arms of the experiment. A two-arm function cannot know the other arms, so it can label a comparison uninformative when the experiment is not at floor. It can also hide a harm result behind 'uninformative', because uninformative comes first in the precedence order.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "This review is wrong if the prereg defines floor and ceiling per comparison rather than per experiment, or if the orchestrator only ever calls the function with resamples=2000 and records the floor and ceiling judgement elsewhere, so that the label returned here is never used as the charter's uninformative decision.",
+  "hash": "b2727a8e510441235f372545bafaef4d7cb4ba584f2d2bf616c72ac463ae5a8e",
+  "id": "P1/c1/review-02",
+  "parents": [
+    "P1/c1/proposal-01"
+  ],
+  "schema_version": 1,
+  "seat": "C-H",
+  "seq": 24,
+  "status": "proposed",
+  "task_id": "P1",
+  "type": "review"
+}

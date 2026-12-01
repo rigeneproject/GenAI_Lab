@@ -1,0 +1,10 @@
+........................................................................ [ 69%]
+..................F............                                          [100%]
+=================================== FAILURES ===================================
+_______________________ test_meets_rule_errors_propagate _______________________
+test_member.py:519: in test_meets_rule_errors_propagate
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE ValueError
+=========================== short test summary info ============================
+FAILED test_member.py::test_meets_rule_errors_propagate - Failed: DID NOT RAI...
+1 failed, 102 passed in 1.36s

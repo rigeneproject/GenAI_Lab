@@ -1,0 +1,85 @@
+{
+  "assumptions": "The fixed rules are read as stated; the charter is proposed and not adopted, which applies to every proposal equally and is not recorded as a conflict. Whitespace differences across line breaks are assumed not to affect quotation matching, but to be safe each quotation below is taken from a single line. I judge V9 workloads as 2,000 simulated experiments per condition and three conditions, each calling the bootstrap once. Time estimates are rough CPython 3.12 figures. Under the 'all arms' reading of floor and ceiling, two arms that are both below 5 % or both above 95 % differ by less than 5 points, so such a pair can never meet the admit rule.",
+  "body": {
+    "defects": [
+      {
+        "counterexample": "s = make_state(1, 10, 100); preflight(s, Fraction(1), False) returns 'send'; the response reports charge 5; record(s, Fraction(10), Fraction(5)) returns stopped=False although 5 > 1, the bound that was approved.",
+        "description": "record() takes the bound as a caller-supplied argument and the state does not remember the bound that preflight() approved. The stop on overrun (V8(d), 'a response whose reported usage exceeds its bound stops the run') therefore holds only if the caller passes the same bound twice. The module can be correct on every listed example and still let an overrun pass unnoticed, and nothing in the module can detect it.",
+        "id": "P1-A-1",
+        "severity": "major",
+        "strongest": true
+      },
+      {
+        "counterexample": "Run 1 spends 8 of run_cap 10. A second run begun through new_task still has run_spent = 8, so a call with bound 3 is refused with 'run_cap' although the second run has spent nothing.",
+        "description": "No run boundary exists. new_task resets only task_spent, and no function resets run_spent. Every sequence built from make_state keeps run_spent equal to experiment_spent, so the two caps cannot be told apart in use, and a second run of the same experiment cannot be started without building a state by hand.",
+        "id": "P1-A-2",
+        "severity": "major",
+        "strongest": false
+      },
+      {
+        "counterexample": "make_state('1/0', 10, 100) raises ZeroDivisionError, not ValueError. call_charge('cost', 1, 1, '1_0', '1') returns a value instead of refusing.",
+        "description": "Parsing a price or limit string with Fraction can raise ZeroDivisionError, but the spec promises ValueError for any string that does not parse. Fraction also accepts forms the spec does not mention, such as ' 1 ' and '1_0'.",
+        "id": "P1-A-3",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "repr(make_state('1', 10, 100)) starts 'MeterState(task_budget=Fraction(1, 1), run_cap=Fraction(10, 1)'.",
+        "description": "The expected value of make_state('1', 10, 100) is written as MeterState(task_budget=Fraction(1), ...). The real repr of a dataclass holding Fractions shows Fraction(1, 1). A hidden test that compares repr strings fails, and the spec text does not say whether equality or repr is meant.",
+        "id": "P1-A-4",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "preflight(make_state(1, 10, 100), True, False) either returns 'send' (bound 1) or raises TypeError. call_charge('cost', -1, 0, 0.5, '1') may raise ValueError or TypeError.",
+        "description": "Type checking is specified only for call_charge, where bool is rejected as TypeError. For make_state limits, preflight bound and record bound/charge, the spec rejects floats but is silent on bool. It also does not say which error wins when a TypeError and a ValueError both apply.",
+        "id": "P1-A-5",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "After preflight returns 'task_budget', record(s, bound, charge) is accepted by the module with any charge, including a non-zero one.",
+        "description": "The record() sentence 'every call counts at reported usage, including refused or truncated calls' uses 'refused' in the sense of METHOD 2, a call the provider refused but billed. The same word is used in V8(b) for a call the meter did not send. A test author reading only the spec can record a charge for a call that preflight refused, which contradicts 'a call that could exceed a cap is not sent'.",
+        "id": "P1-A-6",
+        "severity": "minor",
+        "strongest": false
+      },
+      {
+        "counterexample": "",
+        "description": "The estimate of 105 lines covers five functions, a frozen dataclass and about fifteen distinct error branches. It is credible but tight. A realistic count with the type and sign checks on every argument is 120 to 140, close to the 150-line limit of RUN-4.",
+        "id": "P1-A-7",
+        "severity": "minor",
+        "strongest": false
+      }
+    ],
+    "open_decisions": [
+      "Unit of the run and experiment caps when the charge unit is total tokens (listed by the proposal).",
+      "Whether a stopped meter stops only the task or the whole run (listed by the proposal).",
+      "Order in which the three caps are reported when several are exceeded: V8(b) requires each of the three refusals but fixes no precedence. The module silently fixes task_budget, then run_cap, then experiment_cap, and also fixes stop_flag before stopped.",
+      "When run_spent resets. The text defines run and experiment caps but no run boundary, and the module has no function for it."
+    ],
+    "recommendation": "keep",
+    "reviewer": "A",
+    "rule_conflicts": [],
+    "target": "P1"
+  },
+  "call": {
+    "draft": "outputs/c1/C-S.critic.a1.json",
+    "model": "sonnet"
+  },
+  "claim": "record() takes the bound as a caller-supplied argument and the state does not remember the bound that preflight() approved. The stop on overrun (V8(d), 'a response whose reported usage exceeds its bound stops the run') therefore holds only if the caller passes the same bound twice. The module can be correct on every listed example and still let an overrun pass unnoticed, and nothing in the module can detect it.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "This review is wrong if the member interface of T1.5 is specified so that it never supplies a second bound (it stores the preflight bound and passes the identical value to record), and if the orchestrator constructs the state for each run itself. The first defect would then be a convention, not a gap. It is also wrong if a hidden test compares by equality only and never by repr.",
+  "hash": "3dc20c1f6dbf2166e155122bc25ce63c82e206310a0a374781d0ac1b654fafad",
+  "id": "P1/c1/review-05",
+  "parents": [
+    "P1/c1/proposal-04"
+  ],
+  "schema_version": 1,
+  "seat": "C-S",
+  "seq": 29,
+  "status": "proposed",
+  "task_id": "P1",
+  "type": "review"
+}

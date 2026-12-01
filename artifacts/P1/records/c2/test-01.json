@@ -1,0 +1,119 @@
+{
+  "assumptions": "",
+  "body": {
+    "file": "test_member.py",
+    "lines": 577,
+    "path": "work/c2/T.tester.a1/test_member.py",
+    "role": "tester",
+    "sha256": "727358ef0a5a733f0db4ec0a6edd49e9c869a1d29e1a8684e4892c4b78e89326",
+    "summary": {
+      "assumptions": [
+        "Examples 24-30 do not name the task ids; 200-task examples use 't000'..'t199' (as in example 22), the 1000-task example uses 't0000'..'t0999', and the 10-task example uses 't0'..'t9'. Each task has one run with score 1 if solved, else 0.",
+        "Example 23 and the 'harm against B' test of meets_rule_against_both use the same data and seed, so the 'harm' label of example 23 is taken as the known answer for the latter.",
+        "Example 8's expected (1.0, 39.0) and the two-value interpolation are compared with an absolute tolerance (1e-9 / 1e-12) to allow float rounding of (B - 1) * p.",
+        "A string or None score counts as 'not an int or float' and raises ValueError in task_differences and observed_difference; a float seed or float resamples counts as 'not an int' and raises TypeError.",
+        "Since bootstrap_interval 'validates diffs and seed first', an invalid seed raises TypeError even when all diffs are equal.",
+        "In compare, an invalid seed with valid scores propagates TypeError from bootstrap_interval."
+      ],
+      "claim": "If the tests pass, the module reproduces all 35 acceptance examples. It follows the stated sort order, fsum means, exact Fraction mean, drawing procedure (randrange n times per resample, in draw order), percentile interpolation formula, RESAMPLES = 2000, the all-equal shortcut returning floats, the label order of compare, and the decision-rule-only behaviour of meets_rule_against_both. It raises the stated ValueError/TypeError on the stated invalid inputs and does not modify the inputs of resample_means and percentile_interval.",
+      "falsifier": "An implementation whose bootstrap_interval draws from the generator even when all diffs are equal (consuming randomness but still returning the equal value), or one whose functions mutate their dict inputs, would pass. So would a degenerate_level or validation routine that checks values in a different order but raises the same exception class.",
+      "test_file": "test_member.py",
+      "traceability": [
+        {
+          "sentence": "in ascending sorted order of the ids",
+          "test": "test_task_differences_sorted_order_distinct_values"
+        },
+        {
+          "sentence": "each mean computed as math.fsum(runs) / len(runs)",
+          "test": "test_task_differences_uses_fsum_mean"
+        },
+        {
+          "sentence": "A task may have different numbers of runs in the two arms.",
+          "test": "test_task_differences_different_run_counts"
+        },
+        {
+          "sentence": "a score is not an int or float, or is a bool",
+          "test": "test_task_differences_bool_score"
+        },
+        {
+          "sentence": "each score is converted by Fraction(score), which is exact",
+          "test": "test_observed_difference_exact_float_conversion"
+        },
+        {
+          "sentence": "Returns the list of means in draw order, not sorted.",
+          "test": "test_resample_means_draw_order_matches_procedure"
+        },
+        {
+          "sentence": "The input is not modified.",
+          "test": "test_resample_means_input_not_modified"
+        },
+        {
+          "sentence": "Raises TypeError ... when seed or resamples is not an int or is a bool",
+          "test": "test_resample_means_resamples_bool"
+        },
+        {
+          "sentence": "the quantile is m[k] + (h - k) * (m[k+1] - m[k]), and m[k] when k = B - 1",
+          "test": "test_percentile_interval_two_values_interpolation"
+        },
+        {
+          "sentence": "module constant RESAMPLES = 2000",
+          "test": "test_resamples_constant"
+        },
+        {
+          "sentence": "If all values of diffs are equal, returns (float(diffs[0]), float(diffs[0]))",
+          "test": "test_bootstrap_interval_all_equal_ints_give_floats"
+        },
+        {
+          "sentence": "Validates diffs and seed first",
+          "test": "test_bootstrap_interval_validates_seed_before_equal_shortcut"
+        },
+        {
+          "sentence": "'deterministic' if lower == upper; 'harm' if upper < 0",
+          "test": "test_compare_deterministic_before_harm"
+        },
+        {
+          "sentence": "'admit' if lower > 0 and observed_exact >= Fraction(1, 20), with no tolerance",
+          "test": "test_compare_admit_at_threshold_example24"
+        },
+        {
+          "sentence": "'below_threshold' if lower > 0",
+          "test": "test_compare_below_threshold_example25"
+        },
+        {
+          "sentence": "'interval_includes_zero' otherwise",
+          "test": "test_compare_interval_includes_zero_example27"
+        },
+        {
+          "sentence": "It does not check the sample conditions of CHARTER 6",
+          "test": "test_meets_rule_ignores_sample_conditions_example30"
+        },
+        {
+          "sentence": "The boundaries themselves (0.05 and 0.95) are informative.",
+          "test": "test_degenerate_upper_boundary_informative"
+        },
+        {
+          "sentence": "Raises ValueError for ... a bool or non-numeric rate",
+          "test": "test_degenerate_bool"
+        }
+      ]
+    },
+    "test_functions": 103
+  },
+  "call": {
+    "draft": "work/c2/T.tester.a1/summary.json",
+    "model": "opus"
+  },
+  "claim": "If the tests pass, the module reproduces all 35 acceptance examples. It follows the stated sort order, fsum means, exact Fraction mean, drawing procedure (randrange n times per resample, in draw order), percentile interpolation formula, RESAMPLES = 2000, the all-equal shortcut returning floats, the label order of compare, and the decision-rule-only behaviour of meets_rule_against_both. It raises the stated ValueError/TypeError on the stated invalid inputs and does not modify the inputs of resample_means and percentile_interval.",
+  "cycle": 2,
+  "evidence": [],
+  "falsifier": "An implementation whose bootstrap_interval draws from the generator even when all diffs are equal (consuming randomness but still returning the equal value), or one whose functions mutate their dict inputs, would pass. So would a degenerate_level or validation routine that checks values in a different order but raises the same exception class.",
+  "hash": "a518c187873c5ecbfa78efa85a72230aba6bc6c9468674b92021d0388514f05e",
+  "id": "P1/c2/test-01",
+  "parents": [],
+  "schema_version": 1,
+  "seat": "T",
+  "seq": 170,
+  "status": "proposed",
+  "task_id": "P1",
+  "type": "test"
+}

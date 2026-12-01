@@ -1,0 +1,15 @@
+{
+  "version": "c1",
+  "cycle": 1,
+  "derived_from": null,
+  "changed": null,
+  "parameters": {
+    "proposals_per_generator": 2,
+    "search_partition": "off",
+    "directors": 2,
+    "retrospective": "on",
+    "tester_traceability": "off",
+    "debug_rounds_max": 2,
+    "hidden_tests_max": 30
+  }
+}

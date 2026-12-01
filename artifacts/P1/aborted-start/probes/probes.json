@@ -1,0 +1,237 @@
+[
+ {
+  "probe": "N09",
+  "passed": true,
+  "what": "a changed rule text stops every action"
+ },
+ {
+  "probe": "N09+",
+  "passed": true,
+  "what": "the unchanged rule text is accepted"
+ },
+ {
+  "probe": "N04",
+  "passed": true,
+  "what": "a draft is not taken before its seat reports completion"
+ },
+ {
+  "probe": "N01",
+  "passed": true,
+  "what": "a draft without a falsifier is not valid"
+ },
+ {
+  "probe": "N10",
+  "passed": true,
+  "what": "the same draft is not taken twice"
+ },
+ {
+  "probe": "N02",
+  "passed": true,
+  "what": "a number of proposals other than the regulated one is not valid"
+ },
+ {
+  "probe": "N02b",
+  "passed": true,
+  "what": "two proposals of one seat on the same planned task are not valid"
+ },
+ {
+  "probe": "N03+",
+  "passed": true,
+  "what": "a well-formed draft is valid"
+ },
+ {
+  "probe": "N03",
+  "passed": true,
+  "what": "a quotation that is not in the rule text is marked as not found"
+ },
+ {
+  "probe": "N03c",
+  "passed": true,
+  "what": "of two rule conflicts, only the one with a true quotation is verified"
+ },
+ {
+  "probe": "N13a",
+  "passed": true,
+  "what": "a rule conflict answered by 'disclosed_only' is not valid"
+ },
+ {
+  "probe": "N13",
+  "passed": true,
+  "what": "a 'changed_spec' that cites words absent from the revision is marked unverified"
+ },
+ {
+  "probe": "N07",
+  "passed": true,
+  "what": "the tester seat cannot be asked for the module"
+ },
+ {
+  "probe": "N05",
+  "passed": true,
+  "what": "a module is refused while no specification is recorded"
+ },
+ {
+  "probe": "N16",
+  "passed": true,
+  "what": "a proposal ranked first is excluded when every director holds a verified rule conflict against it"
+ },
+ {
+  "probe": "N16+",
+  "passed": true,
+  "what": "another proposal is selected by the rule"
+ },
+ {
+  "probe": "N03d",
+  "passed": true,
+  "what": "an open decision is settled only by a verified quotation; the others go to the maintainer"
+ },
+ {
+  "probe": "N06.1",
+  "passed": true,
+  "what": "the module gate refuses an import outside the list"
+ },
+ {
+  "probe": "N06.2",
+  "passed": true,
+  "what": "the module gate refuses more than 150 lines"
+ },
+ {
+  "probe": "N06.3",
+  "passed": true,
+  "what": "the module gate refuses a forbidden call"
+ },
+ {
+  "probe": "N06.4",
+  "passed": true,
+  "what": "the module gate refuses a syntax error"
+ },
+ {
+  "probe": "N06+",
+  "passed": true,
+  "what": "a module inside the limits is accepted"
+ },
+ {
+  "probe": "N17",
+  "passed": true,
+  "what": "a test file that does not compile is not valid"
+ },
+ {
+  "probe": "N18",
+  "passed": true,
+  "what": "the tester's tests fail on the defective module (1 of 3)"
+ },
+ {
+  "probe": "N18+",
+  "passed": true,
+  "what": "after the debugging round the tests pass"
+ },
+ {
+  "probe": "N19",
+  "passed": true,
+  "what": "hidden tests with fewer than 15 test functions are not valid"
+ },
+ {
+  "probe": "N19+",
+  "passed": true,
+  "what": "15 hidden tests pass on the frozen module"
+ },
+ {
+  "probe": "N20",
+  "passed": true,
+  "what": "mechanical mutants are produced and some are rejected by each test file"
+ },
+ {
+  "probe": "N12",
+  "passed": true,
+  "what": "a value outside the bounds is not eligible; a change to a fixed rule goes to the maintainer and changes nothing"
+ },
+ {
+  "probe": "N08a",
+  "passed": true,
+  "what": "with no trigger, the first eligible proposal of the retrospective seat is applied"
+ },
+ {
+  "probe": "N08b",
+  "passed": true,
+  "what": "two triggers fire, one parameter changes, the other waits (cooling-off)"
+ },
+ {
+  "probe": "N08c",
+  "passed": true,
+  "what": "low diversity switches the partition of the search on"
+ },
+ {
+  "probe": "N08d",
+  "passed": true,
+  "what": "redundant directors: one is switched off"
+ },
+ {
+  "probe": "N08e",
+  "passed": true,
+  "what": "a gap between the two test files switches traceability on"
+ },
+ {
+  "probe": "N08f",
+  "passed": true,
+  "what": "a change below a floor or to an unknown parameter is not applied"
+ },
+ {
+  "probe": "N08g",
+  "passed": true,
+  "what": "regulated parameters edited outside the change step are refused"
+ },
+ {
+  "probe": "N14",
+  "passed": true,
+  "what": "with the partition on, a task outside the seat's part is not valid"
+ },
+ {
+  "probe": "N14+",
+  "passed": true,
+  "what": "proposals inside each seat's part are valid"
+ },
+ {
+  "probe": "N21",
+  "passed": true,
+  "what": "the instruction of the second cycle carries the record of the first"
+ },
+ {
+  "probe": "N15",
+  "passed": true,
+  "what": "a proposal ranked first is excluded when it serves a task already built in the run"
+ },
+ {
+  "probe": "N15b",
+  "passed": true,
+  "what": "the repeat rule excludes the task of any module already built"
+ },
+ {
+  "probe": "N22",
+  "passed": true,
+  "what": "a change whose expectation is not met is reverted in the next step"
+ },
+ {
+  "probe": "N22+",
+  "passed": true,
+  "what": "a change whose expectation is met is kept"
+ },
+ {
+  "probe": "N11a",
+  "passed": true,
+  "what": "the optional seat is skipped at 80 % of the cycle budget"
+ },
+ {
+  "probe": "N11a+",
+  "passed": true,
+  "what": "a required seat is still started below the cap"
+ },
+ {
+  "probe": "N11b",
+  "passed": true,
+  "what": "no seat is started when less than the reserve remains"
+ },
+ {
+  "probe": "N23",
+  "passed": true,
+  "what": "the hash chain of events and records verifies"
+ }
+]

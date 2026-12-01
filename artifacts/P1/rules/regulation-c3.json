@@ -1,0 +1,22 @@
+{
+  "version": "c3",
+  "cycle": 3,
+  "derived_from": "91a3a9b72c5fdf5c4a9e39bb7945cdbed83238b0c6ecb81fe25ccbd21e930de8",
+  "changed": {
+    "parameter": "search_partition",
+    "from": "off",
+    "to": "on",
+    "trigger": "EV-DIVERSITY",
+    "reason": "EV-DIVERSITY: distinct_targets_share < 0.75",
+    "expects": "distinct_targets_share of the next cycle >= 0.75"
+  },
+  "parameters": {
+    "proposals_per_generator": 2,
+    "search_partition": "on",
+    "directors": 2,
+    "retrospective": "off",
+    "tester_traceability": "off",
+    "debug_rounds_max": 2,
+    "hidden_tests_max": 30
+  }
+}

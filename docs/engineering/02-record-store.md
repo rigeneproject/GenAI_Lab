@@ -1,6 +1,8 @@
 # Record store
 
-Status: specifying. Built for E2, not before ([`CHARTER.md`](../../CHARTER.md) R1).
+Status: specifying. Built for E2, not before ([`CHARTER.md`](../../CHARTER.md) R1). The
+schema carries corrections C2, C3, C6 and C7 of pilot P0 and C18 and C21 of pilot P1,
+adopted by the maintainer on 2026-11-29 ([`LEDGER.md`](../../LEDGER.md)).
 
 ## 1. Purpose
 
@@ -25,27 +27,43 @@ before interaction.
 | `claim` | string | what the record asserts or proposes, in one or two sentences |
 | `body` | object | content by type: code, test cases, defect list, execution result |
 | `evidence` | list | ids of execution records or public examples that support the claim |
+| `assumptions` | list of strings | what the seat took for granted when it wrote the draft; kept as written (C7) |
+| `open_decisions` | list | choices that the governing text leaves open: one entry per distinct decision, with the seats that raised it (C2, C18) |
+| `quotations` | list | every passage quoted from a governing document, each with the result of its check: found word for word, or not (C21) |
 | `falsifier` | string | the observation that would show the claim wrong |
 | `status` | enum | see §3 |
 | `call` | object | reference to the transcript, tokens and priced cost of the call (R23) |
 | `seq` | integer | position in the event log; the only clock |
 | `hash` | string | SHA-256 of the canonical JSON of all other fields |
 
-`claim` and `falsifier` are required for `proposal`, `review` and `revision`. A review whose
-falsifier is empty, or whose defect has no concrete failing input, is stored as a weak
-review and does not trigger a revision.
+`claim` and `falsifier` are required for `proposal`, `review` and `revision`, and for no
+other type (C7). A review whose falsifier is empty, or whose defect has no concrete failing
+input, is stored as a weak review and does not trigger a revision.
+
+A statement in a record about the result of a test has standing only if `evidence` names
+the execution record that shows it. What a seat says it ran is not a result (C6).
 
 | Type | Content of `body` | Derived from |
 |---|---|---|
 | `proposal` | a candidate solution | member output |
 | `test` | inputs with expected outputs | member output |
 | `execution` | result of running one candidate on one set of inputs | the sandbox |
-| `review` | defects found in one candidate, each with a failing input when possible | member output |
-| `revision` | a corrected candidate, with the reviews it answers as parents | member output |
+| `review` | defects found in one candidate, each with an identifier and a failing input when possible; one defect is marked as the strongest (C3) | member output |
+| `revision` | a corrected candidate, with the reviews it answers as parents, and one typed response per defect: `changed`, `disclosed_only` or `rejected` (C3) | member output |
 | `selection` | the chosen candidate and the scores that led to it | the selection rule |
 
 The verifier's verdict is not a record. It is written to the artifact of the run, outside
 the store, and is never served to a seat.
+
+The laboratory cycle ([`06-laboratory-cycle.md`](06-laboratory-cycle.md)) uses the same
+schema with four more types (C7):
+
+| Type | Content of `body` | Derived from |
+|---|---|---|
+| `ranking` | the order a director gives to the revised proposals, vetoes, and open decisions settled by a verified quotation | member output |
+| `specification` | the text from which coder, tester and author of the hidden tests work, with the maintainer's binding answers | the selection rule and the maintainer |
+| `code` | the accepted module and its SHA-256 | member output that passed the module gate |
+| `retrospective` | one proposal of change, in the form of that document's §10 | member output |
 
 ## 3. Status
 

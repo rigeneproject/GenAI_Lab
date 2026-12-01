@@ -1,0 +1,610 @@
+{
+  "source": {
+    "events": 208,
+    "events_sha256": "bf6c86d103159f70e74c6e4007b2f4ea8e16123d676eed125b384e2b95ab4f5b",
+    "bounds": {
+      "cycle_budget": 1150000,
+      "run_cap": 2300000,
+      "reserve_for_one_seat": 100000
+    }
+  },
+  "A_figures_of_the_review": {
+    "agent_runs": 24,
+    "total_tokens": 2370510,
+    "over_plan_cap": 70510,
+    "over_plan_cap_percent": 3.07,
+    "under_2_500_000": true,
+    "mean_deliberating": 107656,
+    "deliberating_runs": 17,
+    "mean_build": 77194,
+    "build_runs": 7,
+    "dearest_run": "c1/D-1.director.a1",
+    "dearest_run_tokens": 137452,
+    "cycle_2_tokens": 1140484,
+    "cycle_2_under_objective": true,
+    "debugger_runs": 0,
+    "rankings_identical": {
+      "c1": true,
+      "c2": true
+    },
+    "first_mutation_count_member": 40,
+    "first_mutation_count_of": 40
+  },
+  "B_c10_budget_check_that_looks_ahead": {
+    "c1": {
+      "gate_event": 64,
+      "runs_so_far_in_the_run": 8,
+      "used_in_cycle": 912400,
+      "used_in_run": 912400,
+      "spent_after_the_gate_as_it_ran": 317626,
+      "rows": [
+        {
+          "case": "as it ran",
+          "path": "mandatory seats",
+          "reserved_runs": 4,
+          "cost_model": "mean of the runs so far",
+          "reserve": 456200,
+          "cycle_budget_needed": 1368600,
+          "run_cap_needed": 1368600,
+          "verdict": "not built: budget (cycle budget)"
+        },
+        {
+          "case": "as it ran",
+          "path": "mandatory seats",
+          "reserved_runs": 4,
+          "cost_model": "means of P1 by function",
+          "reserve": 321276,
+          "cycle_budget_needed": 1233676,
+          "run_cap_needed": 1233676,
+          "verdict": "not built: budget (cycle budget)"
+        },
+        {
+          "case": "as it ran",
+          "path": "mandatory seats",
+          "reserved_runs": 4,
+          "cost_model": "maxima of P1 by function",
+          "reserve": 326265,
+          "cycle_budget_needed": 1238665,
+          "run_cap_needed": 1238665,
+          "verdict": "not built: budget (cycle budget)"
+        },
+        {
+          "case": "as it ran",
+          "path": "mandatory seats",
+          "reserved_runs": 4,
+          "cost_model": "dearest run of P1 for every seat",
+          "reserve": 549808,
+          "cycle_budget_needed": 1462208,
+          "run_cap_needed": 1462208,
+          "verdict": "not built: budget (cycle budget)"
+        },
+        {
+          "case": "as it ran",
+          "path": "complete path",
+          "reserved_runs": 7,
+          "cost_model": "mean of the runs so far",
+          "reserve": 798350,
+          "cycle_budget_needed": 1710750,
+          "run_cap_needed": 1710750,
+          "verdict": "not built: budget (cycle budget)"
+        },
+        {
+          "case": "as it ran",
+          "path": "complete path",
+          "reserved_runs": 7,
+          "cost_model": "means of P1 by function",
+          "reserve": 548323,
+          "cycle_budget_needed": 1460723,
+          "run_cap_needed": 1460723,
+          "verdict": "not built: budget (cycle budget)"
+        },
+        {
+          "case": "as it ran",
+          "path": "complete path",
+          "reserved_runs": 7,
+          "cost_model": "maxima of P1 by function",
+          "reserve": 566709,
+          "cycle_budget_needed": 1479109,
+          "run_cap_needed": 1479109,
+          "verdict": "not built: budget (cycle budget)"
+        },
+        {
+          "case": "as it ran",
+          "path": "complete path",
+          "reserved_runs": 7,
+          "cost_model": "dearest run of P1 for every seat",
+          "reserve": 962164,
+          "cycle_budget_needed": 1874564,
+          "run_cap_needed": 1874564,
+          "verdict": "not built: budget (cycle budget)"
+        }
+      ]
+    },
+    "c2": {
+      "gate_event": 165,
+      "runs_so_far_in_the_run": 20,
+      "used_in_cycle": 830328,
+      "used_in_run": 2060354,
+      "spent_after_the_gate_as_it_ran": 310156,
+      "rows": [
+        {
+          "case": "as it ran",
+          "path": "mandatory seats",
+          "reserved_runs": 3,
+          "cost_model": "mean of the runs so far",
+          "reserve": 309054,
+          "cycle_budget_needed": 1139382,
+          "run_cap_needed": 2369408,
+          "verdict": "not built: budget (run cap)"
+        },
+        {
+          "case": "as it ran",
+          "path": "mandatory seats",
+          "reserved_runs": 3,
+          "cost_model": "means of P1 by function",
+          "reserve": 233849,
+          "cycle_budget_needed": 1064177,
+          "run_cap_needed": 2294203,
+          "verdict": "build"
+        },
+        {
+          "case": "as it ran",
+          "path": "mandatory seats",
+          "reserved_runs": 3,
+          "cost_model": "maxima of P1 by function",
+          "reserve": 238838,
+          "cycle_budget_needed": 1069166,
+          "run_cap_needed": 2299192,
+          "verdict": "build"
+        },
+        {
+          "case": "as it ran",
+          "path": "mandatory seats",
+          "reserved_runs": 3,
+          "cost_model": "dearest run of P1 for every seat",
+          "reserve": 412356,
+          "cycle_budget_needed": 1242684,
+          "run_cap_needed": 2472710,
+          "verdict": "not built: budget (cycle budget and run cap)"
+        },
+        {
+          "case": "as it ran",
+          "path": "complete path",
+          "reserved_runs": 6,
+          "cost_model": "mean of the runs so far",
+          "reserve": 618108,
+          "cycle_budget_needed": 1448436,
+          "run_cap_needed": 2678462,
+          "verdict": "not built: budget (cycle budget and run cap)"
+        },
+        {
+          "case": "as it ran",
+          "path": "complete path",
+          "reserved_runs": 6,
+          "cost_model": "means of P1 by function",
+          "reserve": 460896,
+          "cycle_budget_needed": 1291224,
+          "run_cap_needed": 2521250,
+          "verdict": "not built: budget (cycle budget and run cap)"
+        },
+        {
+          "case": "as it ran",
+          "path": "complete path",
+          "reserved_runs": 6,
+          "cost_model": "maxima of P1 by function",
+          "reserve": 479282,
+          "cycle_budget_needed": 1309610,
+          "run_cap_needed": 2539636,
+          "verdict": "not built: budget (cycle budget and run cap)"
+        },
+        {
+          "case": "as it ran",
+          "path": "complete path",
+          "reserved_runs": 6,
+          "cost_model": "dearest run of P1 for every seat",
+          "reserve": 824712,
+          "cycle_budget_needed": 1655040,
+          "run_cap_needed": 2885066,
+          "verdict": "not built: budget (cycle budget and run cap)"
+        },
+        {
+          "case": "with the retrospective seat kept (C12)",
+          "path": "mandatory seats",
+          "reserved_runs": 4,
+          "cost_model": "mean of the runs so far",
+          "reserve": 412072,
+          "cycle_budget_needed": 1242400,
+          "run_cap_needed": 2472426,
+          "verdict": "not built: budget (cycle budget and run cap)"
+        },
+        {
+          "case": "with the retrospective seat kept (C12)",
+          "path": "mandatory seats",
+          "reserved_runs": 4,
+          "cost_model": "means of P1 by function",
+          "reserve": 321276,
+          "cycle_budget_needed": 1151604,
+          "run_cap_needed": 2381630,
+          "verdict": "not built: budget (cycle budget and run cap)"
+        },
+        {
+          "case": "with the retrospective seat kept (C12)",
+          "path": "mandatory seats",
+          "reserved_runs": 4,
+          "cost_model": "maxima of P1 by function",
+          "reserve": 326265,
+          "cycle_budget_needed": 1156593,
+          "run_cap_needed": 2386619,
+          "verdict": "not built: budget (cycle budget and run cap)"
+        },
+        {
+          "case": "with the retrospective seat kept (C12)",
+          "path": "mandatory seats",
+          "reserved_runs": 4,
+          "cost_model": "dearest run of P1 for every seat",
+          "reserve": 549808,
+          "cycle_budget_needed": 1380136,
+          "run_cap_needed": 2610162,
+          "verdict": "not built: budget (cycle budget and run cap)"
+        },
+        {
+          "case": "with the retrospective seat kept (C12)",
+          "path": "complete path",
+          "reserved_runs": 7,
+          "cost_model": "mean of the runs so far",
+          "reserve": 721126,
+          "cycle_budget_needed": 1551454,
+          "run_cap_needed": 2781480,
+          "verdict": "not built: budget (cycle budget and run cap)"
+        },
+        {
+          "case": "with the retrospective seat kept (C12)",
+          "path": "complete path",
+          "reserved_runs": 7,
+          "cost_model": "means of P1 by function",
+          "reserve": 548323,
+          "cycle_budget_needed": 1378651,
+          "run_cap_needed": 2608677,
+          "verdict": "not built: budget (cycle budget and run cap)"
+        },
+        {
+          "case": "with the retrospective seat kept (C12)",
+          "path": "complete path",
+          "reserved_runs": 7,
+          "cost_model": "maxima of P1 by function",
+          "reserve": 566709,
+          "cycle_budget_needed": 1397037,
+          "run_cap_needed": 2627063,
+          "verdict": "not built: budget (cycle budget and run cap)"
+        },
+        {
+          "case": "with the retrospective seat kept (C12)",
+          "path": "complete path",
+          "reserved_runs": 7,
+          "cost_model": "dearest run of P1 for every seat",
+          "reserve": 962164,
+          "cycle_budget_needed": 1792492,
+          "run_cap_needed": 3022518,
+          "verdict": "not built: budget (cycle budget and run cap)"
+        }
+      ]
+    }
+  },
+  "C_c11_budget_from_measured_costs": {
+    "by_function": {
+      "generator": {
+        "runs": 4,
+        "mean": 89203,
+        "min": 84926,
+        "max": 92512
+      },
+      "critic": {
+        "runs": 4,
+        "mean": 113954,
+        "min": 105512,
+        "max": 121211
+      },
+      "reviser": {
+        "runs": 4,
+        "mean": 112240,
+        "min": 103205,
+        "max": 121519
+      },
+      "director": {
+        "runs": 4,
+        "mean": 120286,
+        "min": 107630,
+        "max": 137452
+      },
+      "retro": {
+        "runs": 1,
+        "mean": 87427,
+        "min": 87427,
+        "max": 87427
+      },
+      "coder": {
+        "runs": 3,
+        "mean": 72659,
+        "min": 71268,
+        "max": 75390
+      },
+      "tester": {
+        "runs": 2,
+        "mean": 79919,
+        "min": 78916,
+        "max": 80921
+      },
+      "verifier": {
+        "runs": 2,
+        "mean": 81271,
+        "min": 80015,
+        "max": 82527
+      }
+    },
+    "debugger": "never ran in P1: its cost is assumed",
+    "cycle_with_2_director(s)": {
+      "runs_reserved": 15,
+      "at_means": 1419689,
+      "at_maxima": 1512097,
+      "every_run_at_the_dearest": 2061780
+    },
+    "cycle_with_1_director(s)": {
+      "runs_reserved": 14,
+      "at_means": 1299403,
+      "at_maxima": 1374645,
+      "every_run_at_the_dearest": 1924328
+    }
+  },
+  "D_c12_change_step_after_cycle_1": {
+    "measures_c1": {
+      "cycle_tokens": 1230026,
+      "distinct_targets_share": 0.75,
+      "directors": 2,
+      "directors_agree": true,
+      "director_new_findings": 24,
+      "mutation_gap": -0.075
+    },
+    "triggers_fired": [
+      "EV-BUDGET"
+    ],
+    "same_as_stored_objectives": true,
+    "applied_as_it_ran": {
+      "parameter": "retrospective",
+      "from": "on",
+      "to": "off",
+      "trigger": "EV-BUDGET",
+      "reason": "EV-BUDGET: cycle_tokens > cycle_budget",
+      "expects": "cycle_tokens of the next cycle <= cycle_budget"
+    },
+    "retrospective_proposals": [
+      {
+        "id": "P1/c1/retrospective-01",
+        "kind": "regulation",
+        "parameter": "directors",
+        "value": "1",
+        "eligible": true,
+        "expected_effect_first_sentence": "About 125,000 to 137,000 fewer tokens in cycle 2."
+      },
+      {
+        "id": "P1/c1/retrospective-02",
+        "kind": "protocol",
+        "parameter": "",
+        "value": "",
+        "eligible": false,
+        "expected_effect_first_sentence": "A budget shortfall is detected at the end of direction, where it can still be met by a recorded closure, and not after the build, where it forces a deviation."
+      },
+      {
+        "id": "P1/c1/retrospective-03",
+        "kind": "protocol",
+        "parameter": "",
+        "value": "",
+        "eligible": false,
+        "expected_effect_first_sentence": "The open-decision list for the maintainer is shorter and has one entry per choice."
+      }
+    ],
+    "carried_into_the_next_step_as_it_ran": [],
+    "applied_under_c12": {
+      "parameter": "directors",
+      "from": 2,
+      "to": 1,
+      "source": "P1/c1/retrospective-01"
+    },
+    "regulation_c2_under_c12": {
+      "proposals_per_generator": 2,
+      "search_partition": "off",
+      "directors": 1,
+      "retrospective": "on",
+      "tester_traceability": "off",
+      "debug_rounds_max": 2,
+      "hidden_tests_max": 30
+    },
+    "saving_as_it_ran": 87427,
+    "saving_under_c12_at_the_cost_recorded_in_c2": 107630,
+    "cycle_2_gates_with_one_director": [
+      {
+        "instruction": "c2/K.coder.a1",
+        "as_it_ran": "issued",
+        "used_in_cycle_with_one_director": 722698,
+        "used_in_run_with_one_director": 1952724,
+        "run_11_as_written_with_one_director": "starts"
+      },
+      {
+        "instruction": "c2/T.tester.a1",
+        "as_it_ran": "issued",
+        "used_in_cycle_with_one_director": 722698,
+        "used_in_run_with_one_director": 1952724,
+        "run_11_as_written_with_one_director": "starts"
+      },
+      {
+        "instruction": "c2/K.coder.a2",
+        "as_it_ran": "refused (budget), then issued",
+        "used_in_cycle_with_one_director": 874937,
+        "used_in_run_with_one_director": 2104963,
+        "run_11_as_written_with_one_director": "starts"
+      },
+      {
+        "instruction": "c2/X.debugger.a1",
+        "as_it_ran": "refused (budget)",
+        "used_in_cycle_with_one_director": 950327,
+        "used_in_run_with_one_director": 2180353,
+        "run_11_as_written_with_one_director": "starts"
+      },
+      {
+        "instruction": "c2/V.verifier.a1",
+        "as_it_ran": "issued",
+        "used_in_cycle_with_one_director": 950327,
+        "used_in_run_with_one_director": 2180353,
+        "run_11_as_written_with_one_director": "depends on the cost of the debugging round before it: see the two bounds below"
+      }
+    ],
+    "debugger_may_cost_at_most_for_the_hidden_tests_to_start": {
+      "by_the_cycle_budget": 99673,
+      "by_the_run_cap": 19647
+    }
+  },
+  "E_c13_expectation_on_a_complete_cycle": {
+    "expectation": "cycle_tokens of the next cycle <= cycle_budget",
+    "cycle_2_tokens": 1140484,
+    "cycle_budget": 1150000,
+    "as_it_ran": "met",
+    "under_c13": "not assessed",
+    "reasons": [
+      "a mandatory function was not served: 1 test of the tester failed on the accepted module and the debugger was refused (events [181, 182])",
+      "instruction c2/K.coder.a2 was issued beyond RUN-11 as written (run cap)",
+      "instruction c2/V.verifier.a1 was issued beyond RUN-11 as written (cycle budget)"
+    ],
+    "baseline_cycle_1_tokens": 1230026,
+    "baseline_also_beyond_the_rule": [
+      {
+        "event": 82,
+        "instruction": "c1/V.verifier.a1",
+        "cycle": 1,
+        "reason": "cycle budget"
+      },
+      {
+        "event": 92,
+        "instruction": "c1/R.retro.a1",
+        "cycle": 1,
+        "reason": "retrospective skipped at 80 % of the cycle budget"
+      }
+    ],
+    "difference_c2_minus_c1": -89542,
+    "attribution_by_phase": [
+      {
+        "phase": "1 proposals",
+        "c1": 183687,
+        "c2": 173125,
+        "difference": -10562
+      },
+      {
+        "phase": "2 review",
+        "c1": 230609,
+        "c2": 225206,
+        "difference": -5403
+      },
+      {
+        "phase": "3 revision",
+        "c1": 234960,
+        "c2": 213998,
+        "difference": -20962
+      },
+      {
+        "phase": "4 direction",
+        "c1": 263144,
+        "c2": 217999,
+        "difference": -45145
+      },
+      {
+        "phase": "6 build",
+        "c1": 150184,
+        "c2": 227629,
+        "difference": 77445
+      },
+      {
+        "phase": "7 verification",
+        "c1": 80015,
+        "c2": 82527,
+        "difference": 2512
+      },
+      {
+        "phase": "8 retrospective",
+        "c1": 87427,
+        "c2": 0,
+        "difference": -87427
+      }
+    ],
+    "note": "the debugging round that was due in cycle 2 did not run: its cost is missing from cycle 2"
+  },
+  "F_c16_mutants_and_threshold_tests": {
+    "same_mutants_in_both_counts": true,
+    "first_count_member": 40,
+    "counted_by_tests_that_pass_on_the_frozen_module": 36,
+    "hidden_identical_in_both_counts": true,
+    "failing_test_still_fails_on_n_mutants": 32,
+    "failing_test_passes_on_n_mutants": 8,
+    "survive_both_files": [
+      "M28 line 107 Eq -> NotEq",
+      "M32 line 92 1 -> 2",
+      "M33 line 122 Gt -> GtE",
+      "M40 line 120 20 -> 21"
+    ],
+    "threshold_tests": {
+      "frozen module": {
+        "difference 0.049: below the threshold": "below_threshold",
+        "difference exactly 1/20: admitted": "admit",
+        "difference 0.051: admitted": "admit",
+        "difference 0.053: admitted": "admit"
+      },
+      "threshold 1/21 (mutant M40)": {
+        "difference 0.049: below the threshold": "admit  <- test fails",
+        "difference exactly 1/20: admitted": "admit",
+        "difference 0.051: admitted": "admit",
+        "difference 0.053: admitted": "admit"
+      },
+      "threshold 1/19": {
+        "difference 0.049: below the threshold": "below_threshold",
+        "difference exactly 1/20: admitted": "below_threshold  <- test fails",
+        "difference 0.051: admitted": "below_threshold  <- test fails",
+        "difference 0.053: admitted": "admit"
+      }
+    }
+  },
+  "G_c17_executions_bound_to_a_hash": [
+    {
+      "cycle": 1,
+      "execution": "member-r0",
+      "module_sha256": "aa5195e4959b",
+      "under_c17": "allowed"
+    },
+    {
+      "cycle": 1,
+      "execution": "hidden",
+      "module_sha256": "aa5195e4959b",
+      "under_c17": "allowed"
+    },
+    {
+      "cycle": 2,
+      "execution": "member-r0",
+      "module_sha256": "2b92e9a054b7",
+      "under_c17": "refused: no accepted module has this hash"
+    },
+    {
+      "cycle": 2,
+      "execution": "member-r0b",
+      "module_sha256": "2d6ec8d0fc70",
+      "under_c17": "allowed"
+    },
+    {
+      "cycle": 2,
+      "execution": "hidden",
+      "module_sha256": "2d6ec8d0fc70",
+      "under_c17": "allowed"
+    },
+    {
+      "cycle": 2,
+      "execution": "member-baseline-for-mutants",
+      "module_sha256": "2d6ec8d0fc70",
+      "under_c17": "allowed"
+    }
+  ]
+}

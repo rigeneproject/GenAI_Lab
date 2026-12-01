@@ -1,0 +1,39 @@
+{
+  "assumptions": "(1) The 'reserve for one seat' of RUN-11 in this run is 100,000 tokens, as event 76 states, and the plan assumed about 95,000 tokens per run, as event 66 states. (2) The change rules for regulated parameters are in the plan, which I have not seen. I assume they allow `directors` to move from 2 to 1 on a recorded budget outcome. If they do not, proposal 1 stays a recommendation to the maintainer. (3) This retrospective seat runs only because of the deviation of event 80. Its proposals rest on cycle 1 records, and they do not claim that cycle 1 met RUN-11. (4) One cycle is a sample of one. Every expected effect below is a prediction to check in cycle 2, not a finding.",
+  "body": {
+    "change": "Change the reviser's output format. For every open decision a reviewer raises, the reviser states either 'same as <id>', naming an existing decision of the proposal, or 'new'. The orchestrator keeps one entry per distinct decision and lists all sources under it (for example P1-OD-1 with sources: author, reviewer A). The directors and the cycle report count only distinct decisions. Raw entries are still kept in the records, so nothing is deleted.",
+    "evidence": [
+      "measures.open_decisions_of_selected",
+      "measures.decisions",
+      "P1/c1/review-05",
+      "P1/c1/review-01",
+      "P1/c1/revision-03",
+      "P1/c1/ranking-01",
+      "P1/c1/ranking-02"
+    ],
+    "expected_effect": "The open-decision list for the maintainer is shorter and has one entry per choice. Each entry shows how many seats raised it independently, which says how salient the choice is but not how it should be settled. Directors spend fewer tokens re-deciding duplicates.",
+    "kind": "protocol",
+    "observation": "The selected proposal carries six open decisions, but only three are distinct. P1-OD-6 (reviewer A) repeats P1-OD-1 (author) on the unit of the caps. P1-OD-8 (reviewer A) repeats P1-OD-4 on the order of refusal reasons. P1-OD-10 (reviewer B) repeats P1-OD-5 on reading V8(d) as an aggregate charge. The cycle ends with 56 open decisions in total. RUN-12 needs these choices listed so the maintainer can act. A list with duplicate entries under different identifiers inflates the count, hides how many choices there really are, and invites two different answers to one question.",
+    "parameter": "",
+    "test": "In cycle 2, the reported open decisions of the selected proposal contain no pair with the same subject, checked by the maintainer or reviewer reading the list. The ratio of raw to distinct entries is recorded.",
+    "title": "Merge duplicate open decisions before they reach the maintainer",
+    "value": ""
+  },
+  "call": {
+    "draft": "outputs/c1/R.retro.a1.json",
+    "model": "opus"
+  },
+  "claim": "Change the reviser's output format. For every open decision a reviewer raises, the reviser states either 'same as <id>', naming an existing decision of the proposal, or 'new'. The orchestrator keeps one entry per distinct decision and lists all sources under it (for example P1-OD-1 with sources: author, reviewer A). The directors and the cycle report count only distinct decisions. Raw entries are still kept in the records, so nothing is deleted.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "The reviser marks as 'same as' two decisions that differ in substance. One example would be the order of cap refusals against the order of stop_flag and stopped, which P1-OD-8 covers together but P1-OD-4 lists as one sequence. The merge would then hide a choice from the maintainer. A wrong merge found in review shows the change is harmful unless the merges are checked.",
+  "hash": "6fb0e34cc4c89a7c84774602cc81725f7a61445f9bee33eb33485c42902ff70b",
+  "id": "P1/c1/retrospective-03",
+  "parents": [],
+  "schema_version": 1,
+  "seat": "R",
+  "seq": 96,
+  "status": "for-maintainer",
+  "task_id": "P1",
+  "type": "retrospective"
+}

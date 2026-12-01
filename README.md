@@ -22,13 +22,26 @@ If a requested task conflicts with a rule of the charter, stop and report the co
 
 ## Status
 
-- Charter 1.0-rc1 **proposed**, awaiting adoption by the maintainer (gate G0).
+- Charter 1.0-rc2 **proposed**, awaiting adoption by the maintainer (gate G0). It differs
+  from 1.0-rc1 by §11, the architecture of the rule module.
 - [`PREREG-E0`](prereg/PREREG-E0.md) **proposed**, awaiting approval (gate G1).
 - No element admitted. No experiment run. Nothing spent.
 - Exploratory pilot P0 run on 2026-11-29, outside the laboratory's code and outside the
   sequence of gates: one cycle with 14 agent runs in the builder's cloud session. It admits
   nothing. Its [report](reports/REPORT-P0.md) proposes nine corrections to the documents,
   which await the maintainer.
+- Exploratory pilot P1 run on 2026-11-29, also outside the code and the gates: two cycles
+  with 24 agent runs, governed by a rule module of fixed rules, regulated parameters and
+  change rules. It admits nothing. By the criteria of its plan the fixed rules, the
+  regulated parameters and the change rules acted, and the run as a whole did not meet the
+  criterion for "runs". Its [report](reports/REPORT-P1.md) proposes twelve more corrections
+  and lists the questions that its two builds left open for the maintainer.
+- A first reading of that report by someone other than its author is on record, checked
+  against the records, with a [decision sheet](reports/REVIEW-P1.md). On 2026-11-29 the
+  maintainer adopted its eighteen items, and the documents now carry them.
+- Pilot P2 is [planned](reports/PILOT-P2-PLAN.md) and not started: the maintainer starts it
+  and fixes its cap. Ten [questions](docs/science/05-open-questions.md) on the fixed texts
+  wait for his answers.
 - No harness, runtime or protocol code yet (R1): the packages are empty.
 
 ## Documentation
@@ -40,12 +53,14 @@ If a requested task conflicts with a rule of the charter, stop and report the co
 | [Hypotheses](docs/science/02-hypotheses.md) | H1–H5, what falsifies each, candidate elements |
 | [Method](docs/science/03-method.md) | budget accounting, arms, splits, statistics, cost model, threats to validity |
 | [Experiment plan](docs/science/04-experiment-plan.md) | design notes for E0–E7 |
+| [Open questions](docs/science/05-open-questions.md) | places where the fixed texts do not say what the code must do, one decision each |
 | [References](docs/science/references.md) | sources and what each is used for |
 | [Architecture](docs/engineering/01-architecture.md) | components, trust boundaries, interfaces, build order |
 | [Record store](docs/engineering/02-record-store.md) | the shared record: schema, states, views, event log |
 | [Cycle protocol](docs/engineering/03-cycle-protocol.md) | the minimal protocol: seats, phases, selection, null versions |
 | [Security and budget](docs/engineering/04-security-and-budget.md) | threat model, sandbox requirements, keys, spending controls |
 | [Coding standards](docs/engineering/05-coding-standards.md) | when and how code is written, tested and committed |
+| [Laboratory cycle and rule module](docs/engineering/06-laboratory-cycle.md) | the procedure of the pilots: seats, phases, gates, budget, verification, change step |
 | [Decision records](docs/engineering/decisions/README.md) | design decisions with their reasons |
 
 ## Layout

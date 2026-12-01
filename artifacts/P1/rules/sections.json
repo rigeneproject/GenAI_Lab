@@ -1,0 +1,182 @@
+[
+  {
+    "label": "CHARTER 1.3",
+    "file": "CHARTER.md",
+    "lines": [
+      63,
+      69
+    ],
+    "file_sha256": "f38a3bfb8086083ef3f433410250129dfcd3f20d76279f9d6f32c77090cc9af7",
+    "body_sha256": "dceaf90362a0101ceb74c0aa1bc07e913512f756a323fd11cb5650e9d9b56649",
+    "expressed_in": [
+      "deliberation"
+    ]
+  },
+  {
+    "label": "CHARTER 2",
+    "file": "CHARTER.md",
+    "lines": [
+      73,
+      99
+    ],
+    "file_sha256": "f38a3bfb8086083ef3f433410250129dfcd3f20d76279f9d6f32c77090cc9af7",
+    "body_sha256": "088f34b9e2027b9bd43243843fc3a80b9deec2aa6c20a27850ef8400a2c1d01e",
+    "expressed_in": [
+      "deliberation"
+    ]
+  },
+  {
+    "label": "CHARTER 3",
+    "file": "CHARTER.md",
+    "lines": [
+      103,
+      204
+    ],
+    "file_sha256": "f38a3bfb8086083ef3f433410250129dfcd3f20d76279f9d6f32c77090cc9af7",
+    "body_sha256": "69a1dec94d80987aff7bb1b116deca27a4199acbb223eaf8ca3e0c439696051e",
+    "expressed_in": [
+      "deliberation"
+    ]
+  },
+  {
+    "label": "CHARTER 5.4",
+    "file": "CHARTER.md",
+    "lines": [
+      259,
+      273
+    ],
+    "file_sha256": "f38a3bfb8086083ef3f433410250129dfcd3f20d76279f9d6f32c77090cc9af7",
+    "body_sha256": "7855eda70dda5dc1af037b35fe8e7150550d864e98f2e1dba436487b40609b8e",
+    "expressed_in": [
+      "deliberation"
+    ]
+  },
+  {
+    "label": "CHARTER 6",
+    "file": "CHARTER.md",
+    "lines": [
+      294,
+      315
+    ],
+    "file_sha256": "f38a3bfb8086083ef3f433410250129dfcd3f20d76279f9d6f32c77090cc9af7",
+    "body_sha256": "4aa81a0436a109c9b27f85375286fa96235aedd77fd91659fada05d00c343347",
+    "expressed_in": [
+      "deliberation"
+    ]
+  },
+  {
+    "label": "METHOD 2",
+    "file": "docs/science/03-method.md",
+    "lines": [
+      15,
+      32
+    ],
+    "file_sha256": "22208f95355aee0a9e9ee3a3f86867a6d4ac81d8212f2c2d112a128fe568e3e0",
+    "body_sha256": "da2919d378ed201a092ff81f6929bc1b2b70d419ebae21121ce44723f7ea7e5f",
+    "expressed_in": [
+      "deliberation"
+    ]
+  },
+  {
+    "label": "METHOD 6",
+    "file": "docs/science/03-method.md",
+    "lines": [
+      74,
+      114
+    ],
+    "file_sha256": "22208f95355aee0a9e9ee3a3f86867a6d4ac81d8212f2c2d112a128fe568e3e0",
+    "body_sha256": "ad000f724ea0af1b560b41eca83364a4ec0a5ded37807ca7bc3e671fff2eb855",
+    "expressed_in": [
+      "deliberation"
+    ]
+  },
+  {
+    "label": "PREREG-E0 2",
+    "file": "prereg/PREREG-E0.md",
+    "lines": [
+      21,
+      25
+    ],
+    "file_sha256": "0540ff251846aab7f50ca332cf571721eeb4a13a19062e6e084a1b04863e46f7",
+    "body_sha256": "c15a5f6d5e7cccafa1897884609ce95cf8dd25d01bd2d19744ac7324967c8e86",
+    "expressed_in": [
+      "deliberation"
+    ]
+  },
+  {
+    "label": "PREREG-E0 4",
+    "file": "prereg/PREREG-E0.md",
+    "lines": [
+      50,
+      87
+    ],
+    "file_sha256": "0540ff251846aab7f50ca332cf571721eeb4a13a19062e6e084a1b04863e46f7",
+    "body_sha256": "a7b8f2250e6d31baad84d92a4dce69b8a6897c79af74ca8044d84c3a6ced0f48",
+    "expressed_in": [
+      "deliberation"
+    ]
+  },
+  {
+    "label": "PREREG-E0 5",
+    "file": "prereg/PREREG-E0.md",
+    "lines": [
+      89,
+      100
+    ],
+    "file_sha256": "0540ff251846aab7f50ca332cf571721eeb4a13a19062e6e084a1b04863e46f7",
+    "body_sha256": "19ce583a79164aab58ae71a3b886278679a46e6d5aa60439a49bd911cefd5389",
+    "expressed_in": [
+      "deliberation"
+    ]
+  },
+  {
+    "label": "PREREG-E0 9",
+    "file": "prereg/PREREG-E0.md",
+    "lines": [
+      139,
+      154
+    ],
+    "file_sha256": "0540ff251846aab7f50ca332cf571721eeb4a13a19062e6e084a1b04863e46f7",
+    "body_sha256": "507680cb57650c3208ea0ab195de334ed8a3a0f9b0553607933c3e49d3952f9a",
+    "expressed_in": [
+      "deliberation"
+    ]
+  },
+  {
+    "label": "ROADMAP phases",
+    "file": "ROADMAP.md",
+    "lines": [
+      31,
+      53
+    ],
+    "file_sha256": "f5b3e04eee76f20a0cebf736dd02a507c9a4cac9bf3eed4df29a02e0376e3ba2",
+    "body_sha256": "37aee5c79eab45d5fc888409d9fe674b6f99a23fbe1fc6ecf8dbee6a1e302d9a",
+    "expressed_in": [
+      "deliberation"
+    ]
+  },
+  {
+    "label": "TASKS phase 1",
+    "file": "TASKS.md",
+    "lines": [
+      39,
+      56
+    ],
+    "file_sha256": "38eeecfa46d1f775d247009dd9f9039cd20b15f1b9244fc91d4af3699552bf31",
+    "body_sha256": "cea65a8f45f23319b8d28af1925244d05b45995217f6723afe6c327466f5b986",
+    "expressed_in": [
+      "deliberation"
+    ]
+  },
+  {
+    "label": "RUN",
+    "file": "rules/run-rules.md",
+    "lines": [],
+    "file_sha256": "",
+    "body_sha256": "287cdb3d36aa5a7a27d653813a4d392d944fa8e43cf4e2a84af5cd876703dd6d",
+    "expressed_in": [
+      "deliberation",
+      "build"
+    ]
+  }
+]

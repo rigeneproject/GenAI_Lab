@@ -96,11 +96,23 @@ def lock_problems(prereg_dir: Path) -> list[str]:
     return problems
 
 
+def is_run_record(relative: Path) -> bool:
+    """A file of a stored run directory other than that directory's README.
+
+    A run directory under artifacts/ is kept byte for byte. Its Markdown files are the
+    instructions and records of the run: they quote other documents, with links written for
+    the place of the original. Only its README is a document of the repository.
+    """
+    parts = relative.parts
+    return len(parts) > 2 and parts[0] == "artifacts" and parts[2:] != ("README.md",)
+
+
 def markdown_files(root: Path) -> list[Path]:
     return sorted(
         path
         for path in root.rglob("*.md")
         if not SKIPPED_DIRECTORIES.intersection(path.relative_to(root).parts)
+        and not is_run_record(path.relative_to(root))
     )
 
 
@@ -200,3 +212,16 @@ def test_link_checker_detects_a_broken_link(tmp_path: Path) -> None:
         encoding="utf-8",
     )
     assert broken_links(tmp_path) == ["index.md -> docs/absent.md"]
+
+
+def test_link_checker_reads_only_the_readme_of_a_run_directory(tmp_path: Path) -> None:
+    run = tmp_path / "artifacts" / "P9"
+    (run / "prompts").mkdir(parents=True)
+    (run / "README.md").write_text("[gone](../../absent.md)\n", encoding="utf-8")
+    (run / "digest.md").write_text("[quoted](docs/elsewhere.md)\n", encoding="utf-8")
+    (run / "prompts" / "01.md").write_text("[quoted](docs/elsewhere.md)\n", encoding="utf-8")
+    (tmp_path / "artifacts" / "README.md").write_text("[gone](absent.md)\n", encoding="utf-8")
+    assert broken_links(tmp_path) == [
+        "artifacts/P9/README.md -> ../../absent.md",
+        "artifacts/README.md -> absent.md",
+    ]

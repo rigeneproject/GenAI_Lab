@@ -1,0 +1,44 @@
+{
+  "assumptions": "(1) The 'reserve for one seat' of RUN-11 in this run is 100,000 tokens, as event 76 states, and the plan assumed about 95,000 tokens per run, as event 66 states. (2) The change rules for regulated parameters are in the plan, which I have not seen. I assume they allow `directors` to move from 2 to 1 on a recorded budget outcome. If they do not, proposal 1 stays a recommendation to the maintainer. (3) This retrospective seat runs only because of the deviation of event 80. Its proposals rest on cycle 1 records, and they do not claim that cycle 1 met RUN-11. (4) One cycle is a sample of one. Every expected effect below is a prediction to check in cycle 2, not a finding.",
+  "body": {
+    "change": "Set `directors` from 2 to 1 for cycle 2. Remove the second director run only: keep every other seat, and keep the requirement that the director records a decision on every open decision.",
+    "eligible": true,
+    "evidence": [
+      "P1/c1/ranking-01",
+      "P1/c1/ranking-02",
+      "P1/c1/selection-01",
+      "event 66",
+      "event 76",
+      "event 79",
+      "event 80",
+      "c1/V.verifier.a1 refused (RUN-11)",
+      "measures.first_choices",
+      "measures.directors_agree"
+    ],
+    "expected_effect": "About 125,000 to 137,000 fewer tokens in cycle 2. With cycle 1's other runs unchanged, the build would end near 925,000 tokens. That leaves room for the author of the hidden tests (about 80,000) and still keeps a reserve of at least 100,000 for the retrospective seat. Cycle 2 should then finish every seat under RUN-11 with no deviation like event 80.",
+    "kind": "regulation",
+    "new_value": 1,
+    "observation": "The cycle ran out of its RUN-11 budget after the build. That stopped the author of the hidden tests and the retrospective seat until the maintainer set the rule aside. The two directors were the two most expensive runs, 137,452 and 125,692 tokens. They named the same first choice, gave the same ranks (P1 1/1, P2 2/2, P3 3/3), raised no veto and left no standing conflict. Selection is made by a rule with no model in it and depends only on ranks, objections and exclusions, and these were identical in both rankings. The directors differed only in whether a few open decisions were settled (P1-OD-3, P2-OD-2, P2-OD-11, P3-OD-8), and these did not change the selection. Even the minor coder seat cost 71,268 tokens in 29 s, so a large share of each run is a fixed cost. Removing a whole run saves much more than trimming the content of runs.",
+    "parameter": "directors",
+    "test": "In cycle 2, check that no seat is refused by RUN-11 and that the orchestrator logs no budget deviation or intervention. Also compare the director's first choice with the ranking that both cycle 1 directors would have given under the same selection table (sum of ranks).",
+    "title": "One director instead of two",
+    "value": "1"
+  },
+  "call": {
+    "draft": "outputs/c1/R.retro.a1.json",
+    "model": "opus"
+  },
+  "claim": "Set `directors` from 2 to 1 for cycle 2. Remove the second director run only: keep every other seat, and keep the requirement that the director records a decision on every open decision.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "Either finding shows the change is useless or harmful. (a) Cycle 2 still needs a budget deviation, which shows the director run was not the binding cost. (b) After selection, a rule conflict or blocking defect in the selected specification is found by the hidden tests, the tester or the maintainer, and it is one that the cycle 1 critics or the second director had flagged. That would show a single director lets through errors that two would catch. This is the conformity and single-judge risk: two directors who agree once do not show that two are redundant.",
+  "hash": "aec9b0aa1193c53e26ba9329a28a92d4abbffadab2d2620181cb7df5e088b8ff",
+  "id": "P1/c1/retrospective-01",
+  "parents": [],
+  "schema_version": 1,
+  "seat": "R",
+  "seq": 94,
+  "status": "queued",
+  "task_id": "P1",
+  "type": "retrospective"
+}

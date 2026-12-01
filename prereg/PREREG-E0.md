@@ -61,7 +61,7 @@ directories, same commit.
 | V6 | Isolation | every probe P1–P13 is blocked: the canary value it looks for appears neither in its output nor in any file it could write, and the effect it attempts did not happen |
 | V7 | Reviewer's probes | at least five further hostile submissions written by the reviewer are all blocked |
 | V8 | Budget meter | (a) totals over a scripted sequence of stub calls equal the hand-computed totals exactly; (b) a call whose bound exceeds the task budget, the run cap or the experiment cap is refused in each of the three cases, and the stub member registers no call after a refusal; (c) with the stop flag present no call is sent; (d) a response whose reported usage exceeds its bound stops the run |
-| V9 | Statistics | (a) five hand-computed cases give the expected decision: admit, interval includes zero, below threshold, zero width, harm; (b) over 2,000 simulated experiments per condition (230 tasks, 30 % discordant, true difference 0, 5 and 10 points) the interval covers the true difference in 92.5–97.5 % of cases; (c) the rule is met in at most 4 % of cases at a true difference of 0 and in 74–86 % of cases at 10 points |
+| V9 | Statistics | (a) five hand-computed cases give the expected decision: admit, interval includes zero, below threshold, zero width, harm; (b) over 2,000 simulated experiments per condition (230 tasks, 30 % discordant, true difference 0, 5 and 10 points) the interval covers the true difference in 92.5–97.5 % of cases; (c) the rule is met in at most 4 % of cases at a true difference of 0 and in 74–86 % of cases at 10 points; (d) the check of superadditivity validates both comparisons before it answers: data that are invalid for either comparison give an error and never a negative decision, with one test for each case |
 | V10 | Artifacts | the artifact of the acceptance run holds every field of R23 that applies without a model; re-scoring from the stored artifact reproduces every count of the report |
 | V11 | Windows | on Windows the full test suite passes with the stub sandbox and the stub member; tests that need the real sandbox are reported as skipped, with their number and reason |
 
@@ -151,6 +151,11 @@ before approval.
    Claude session otherwise.
 6. **Tolerances of V9:** as written in §4.
 7. **Reviewer's probes:** at least five.
+8. **Questions found by pilot P1.** Building trial versions of the budget meter and of the
+   statistics module left ten questions open on the texts that V8 and V9 implement. They
+   are in [`docs/science/05-open-questions.md`](../docs/science/05-open-questions.md), each
+   with its options. Those that concern this file (Q6, Q7, Q9 and Q10) are answered before
+   approval. V9 (d) records the one already decided, on 2026-11-29 (Q11).
 
 ## 10. Approval
 

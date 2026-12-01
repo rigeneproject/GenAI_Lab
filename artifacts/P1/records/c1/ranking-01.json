@@ -1,0 +1,335 @@
+{
+  "assumptions": "Quotations that run across a line break in this file are taken as one clause of one paragraph, with the line break read as a space. Where an open decision has a part the text settles and a part it leaves open, it is marked 'open' unless the part the text settles is the whole question asked. P1-OD-3 and P1-OD-7 are marked settled only as to whether the stop takes effect for the run (V8(d)); carrying the stopped flag into a later run is the module's own choice, and the maintainer should confirm it. P1-OD-9 is marked settled because the text defines a run as a unit with its own fixed budget, so run spending is counted per run. Whether a pair of arms may be called uninformative when the rest of the experiment is not at floor is read against 'in all arms' in CHARTER 6. RUN-10 is not applied here because no module has been built in this run yet.",
+  "body": {
+    "conflicts": [
+      {
+        "id": "P2-B-RC1",
+        "note": "The revised decide_comparison no longer applies floor or ceiling, and experiment_range_flag tests the means of all arms of the experiment, as 'in all arms' requires.",
+        "status": "resolved"
+      }
+    ],
+    "decisions": [
+      {
+        "id": "P1-OD-1",
+        "quote": "",
+        "quote_found": false,
+        "rule": "",
+        "status": "open"
+      },
+      {
+        "id": "P1-OD-2",
+        "quote": "for the run and for the experiment are separate from the per-task budget and are approved by the maintainer in the prereg.",
+        "quote_found": true,
+        "rule": "METHOD 2",
+        "status": "settled"
+      },
+      {
+        "id": "P1-OD-3",
+        "quote": "a response whose reported usage exceeds its bound stops the run",
+        "quote_found": true,
+        "rule": "PREREG-E0 4",
+        "status": "settled"
+      },
+      {
+        "id": "P1-OD-4",
+        "quote": "",
+        "quote_found": false,
+        "rule": "",
+        "status": "open"
+      },
+      {
+        "id": "P1-OD-5",
+        "quote": "",
+        "quote_found": false,
+        "rule": "",
+        "status": "open"
+      },
+      {
+        "id": "P1-OD-6",
+        "quote": "",
+        "quote_found": false,
+        "rule": "",
+        "status": "open"
+      },
+      {
+        "id": "P1-OD-7",
+        "quote": "a response whose reported usage exceeds its bound stops the run",
+        "quote_found": true,
+        "rule": "PREREG-E0 4",
+        "status": "settled"
+      },
+      {
+        "id": "P1-OD-8",
+        "quote": "",
+        "quote_found": false,
+        "rule": "",
+        "status": "open"
+      },
+      {
+        "id": "P1-OD-9",
+        "quote": "A run has a fixed number of cycles and a fixed budget, is started by the maintainer, and checks a stop flag before every call.",
+        "quote_found": true,
+        "rule": "R25",
+        "status": "settled"
+      },
+      {
+        "id": "P1-OD-10",
+        "quote": "",
+        "quote_found": false,
+        "rule": "",
+        "status": "open"
+      },
+      {
+        "id": "P2-OD-1",
+        "quote": "",
+        "quote_found": false,
+        "rule": "",
+        "status": "open"
+      },
+      {
+        "id": "P2-OD-2",
+        "quote": "a zero-width interval is reported as \"deterministic\" and cannot admit an element.",
+        "quote_found": true,
+        "rule": "CHARTER 6",
+        "status": "settled"
+      },
+      {
+        "id": "P2-OD-3",
+        "quote": "",
+        "quote_found": false,
+        "rule": "",
+        "status": "open"
+      },
+      {
+        "id": "P2-OD-4",
+        "quote": "",
+        "quote_found": false,
+        "rule": "",
+        "status": "open"
+      },
+      {
+        "id": "P2-OD-5",
+        "quote": "",
+        "quote_found": false,
+        "rule": "",
+        "status": "open"
+      },
+      {
+        "id": "P2-OD-6",
+        "quote": "paired bootstrap over tasks (runs averaged within task), 2,000 resamples, 95 % percentile interval.",
+        "quote_found": true,
+        "rule": "CHARTER 6",
+        "status": "settled"
+      },
+      {
+        "id": "P2-OD-7",
+        "quote": "",
+        "quote_found": false,
+        "rule": "",
+        "status": "open"
+      },
+      {
+        "id": "P2-OD-8",
+        "quote": "",
+        "quote_found": false,
+        "rule": "",
+        "status": "open"
+      },
+      {
+        "id": "P2-OD-9",
+        "quote": "",
+        "quote_found": false,
+        "rule": "",
+        "status": "open"
+      },
+      {
+        "id": "P2-OD-10",
+        "quote": "",
+        "quote_found": false,
+        "rule": "",
+        "status": "open"
+      },
+      {
+        "id": "P2-OD-11",
+        "quote": "a zero-width interval is reported as \"deterministic\" and cannot admit an element.",
+        "quote_found": true,
+        "rule": "CHARTER 6",
+        "status": "settled"
+      },
+      {
+        "id": "P2-OD-12",
+        "quote": "",
+        "quote_found": false,
+        "rule": "",
+        "status": "open"
+      },
+      {
+        "id": "P2-OD-13",
+        "quote": "Results at floor (< 5 % solved in all arms) or ceiling (> 95 %) are uninformative.",
+        "quote_found": true,
+        "rule": "CHARTER 6",
+        "status": "settled"
+      },
+      {
+        "id": "P2-OD-14",
+        "quote": "",
+        "quote_found": false,
+        "rule": "",
+        "status": "open"
+      },
+      {
+        "id": "P2-OD-15",
+        "quote": "",
+        "quote_found": false,
+        "rule": "",
+        "status": "open"
+      },
+      {
+        "id": "P2-OD-16",
+        "quote": "Results at floor (< 5 % solved in all arms) or ceiling (> 95 %) are uninformative.",
+        "quote_found": true,
+        "rule": "CHARTER 6",
+        "status": "settled"
+      },
+      {
+        "id": "P2-OD-17",
+        "quote": "paired bootstrap over tasks (runs averaged within task), 2,000 resamples, 95 % percentile interval.",
+        "quote_found": true,
+        "rule": "CHARTER 6",
+        "status": "settled"
+      },
+      {
+        "id": "P3-OD-1",
+        "quote": "",
+        "quote_found": false,
+        "rule": "",
+        "status": "open"
+      },
+      {
+        "id": "P3-OD-2",
+        "quote": "",
+        "quote_found": false,
+        "rule": "",
+        "status": "open"
+      },
+      {
+        "id": "P3-OD-3",
+        "quote": "",
+        "quote_found": false,
+        "rule": "",
+        "status": "open"
+      },
+      {
+        "id": "P3-OD-4",
+        "quote": "",
+        "quote_found": false,
+        "rule": "",
+        "status": "open"
+      },
+      {
+        "id": "P3-OD-5",
+        "quote": "The random generator of the bootstrap is seeded with a value fixed in the prereg",
+        "quote_found": true,
+        "rule": "METHOD 6",
+        "status": "settled"
+      },
+      {
+        "id": "P3-OD-6",
+        "quote": "",
+        "quote_found": false,
+        "rule": "",
+        "status": "open"
+      },
+      {
+        "id": "P3-OD-7",
+        "quote": "",
+        "quote_found": false,
+        "rule": "",
+        "status": "open"
+      },
+      {
+        "id": "P3-OD-8",
+        "quote": "a zero-width interval is reported as \"deterministic\" and cannot admit an element.",
+        "quote_found": true,
+        "rule": "CHARTER 6",
+        "status": "settled"
+      },
+      {
+        "id": "P3-OD-9",
+        "quote": "",
+        "quote_found": false,
+        "rule": "",
+        "status": "open"
+      },
+      {
+        "id": "P3-OD-10",
+        "quote": "",
+        "quote_found": false,
+        "rule": "",
+        "status": "open"
+      },
+      {
+        "id": "P3-OD-11",
+        "quote": "",
+        "quote_found": false,
+        "rule": "",
+        "status": "open"
+      },
+      {
+        "id": "P3-OD-12",
+        "quote": "Results at floor (< 5 % solved in all arms) or ceiling (> 95 %) are uninformative.",
+        "quote_found": true,
+        "rule": "CHARTER 6",
+        "status": "settled"
+      }
+    ],
+    "new_findings": [
+      {
+        "proposal": "P3",
+        "quote": "Results at floor (< 5 % solved in all arms) or ceiling (> 95 %) are uninformative.",
+        "quote_found": true,
+        "rule": "CHARTER 6",
+        "why": "compare() sets scope 'floor' and informative False from the two compared arms only (mean_x < 1/20 and mean_y < 1/20). In an experiment with D = 0.03, B = 0.04 and C = 0.50 it marks D vs B uninformative although the experiment is not at floor. This is the same defect that was raised against P2 and fixed there. P3 discloses it as a risk but does not fix it."
+      }
+    ],
+    "ranking": [
+      {
+        "proposal": "P1",
+        "rank": 1,
+        "reason": "It follows R24, R25, METHOD 2 and V8(a)-(d), no conflict remains, and every behaviour has exact Fraction examples that I checked by hand (for example 21/2000 and the new_run/new_task case). It serves T1.5 directly and every reviewer defect was fixed. The only weak point is the 140-line estimate, close to the RUN-4 limit."
+      },
+      {
+        "proposal": "P2",
+        "rank": 2,
+        "reason": "The rule conflict is resolved. Floor and ceiling now cover all arms, the threshold is compared exactly, and the hand cases cover the five labels of V9(a) with margins that do not depend on the percentile convention. One response (P2-B-5) claims a fix that was not made: the truncated quotations remain. A zero-width harm is visible only through 'diff'."
+      },
+      {
+        "proposal": "P3",
+        "rank": 3,
+        "reason": "The specification is exact and testable and adds entirely_below_zero and superadditive. But compare() still decides floor and ceiling from the two compared arms, which contradicts 'in all arms'. It also covers the same task, T1.6, as P2 with that defect left in."
+      }
+    ],
+    "vetoes": []
+  },
+  "call": {
+    "draft": "outputs/c1/D-2.director.a1.json",
+    "model": "opus"
+  },
+  "claim": "first choice: P1",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "My first choice was wrong if the P1 build cannot meet its own specification within 150 lines: for example, if the type and value checks force a behaviour to be dropped, or if hidden tests written from the specification alone disagree with the module on any listed example (a currency/token cap case, the bound equal to a cap, or record without an approved call). It was also wrong if the orchestrator's V8 replay shows that the member interface of T1.5 needs state that a pure transition on MeterState cannot express, while a P2 build passes its hidden tests.",
+  "hash": "07de7786ca5e186ac9fce027c2bb736c63474ff94ac1127e539621927f183d9c",
+  "id": "P1/c1/ranking-01",
+  "parents": [
+    "P1/c1/revision-03",
+    "P1/c1/revision-01",
+    "P1/c1/revision-04"
+  ],
+  "schema_version": 1,
+  "seat": "D-2",
+  "seq": 53,
+  "status": "proposed",
+  "task_id": "P1",
+  "type": "ranking"
+}

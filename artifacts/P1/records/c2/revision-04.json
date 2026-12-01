@@ -1,0 +1,30 @@
+{
+  "assumptions": "No code can be executed by this seat (RUN-7), so acceptance examples whose values depend on the generator are stated either as an exact relation to an independent call of random.Random or as a label whose margin follows from the binomial spread of the resampled counts (for example 10 discordant tasks of 200 give a 2.5th percentile of about 4 to 5 tasks, well above 0). Scores of the primary metric are taken to be 0 or 1 per run, as the CHARTER 6 primary metric (fraction of tasks solved) implies. P2 is withdrawn rather than revised because its central claim fails under both strongest defects and its repair would require fixing an artifact schema that T1.8 has not fixed.",
+  "body": {
+    "reason": "Both reviewers' strongest defect holds (P2-A-1, P2-B-1): the module recounts stored verdict categories and re-scores nothing, so when the report is built from the same stored entries the check is true by construction, and its claim to implement V10 and the first condition of R23 is not shown (the proposal's own falsifier concedes it). The other major defects (no execution dimension for the two independent executions, verdict and category conflated, counts of the report that are not per-check category counts) can be repaired only by inventing the entry and report schema that T1.8 has not yet fixed, which would make silently a choice that RUN-12 requires to be left open. It is withdrawn and not replaced.",
+    "responses": [],
+    "revises": "P2",
+    "withdrawn": true
+  },
+  "call": {
+    "draft": "outputs/c2/G-S.reviser.a1.json",
+    "model": "opus"
+  },
+  "claim": "Both reviewers' strongest defect holds (P2-A-1, P2-B-1): the module recounts stored verdict categories and re-scores nothing, so when the report is built from the same stored entries the check is true by construction, and its claim to implement V10 and the first condition of R23 is not shown (the proposal's own falsifier concedes it). The other major defects (no execution dimension for the two independent executions, verdict and category conflated, counts of the report that are not per-check category counts) can be repaired only by inventing the entry and report schema that T1.8 has not yet fixed, which would make silently a choice that RUN-12 requires to be left open. It is withdrawn and not replaced.",
+  "cycle": 2,
+  "evidence": [],
+  "falsifier": "",
+  "hash": "87c4ee37ab423bd2fa12251ac5fdbf3107f5bfd3a2676b2005954ccd079e5883",
+  "id": "P1/c2/revision-04",
+  "parents": [
+    "P1/c2/proposal-02",
+    "P1/c2/review-02",
+    "P1/c2/review-06"
+  ],
+  "schema_version": 1,
+  "seat": "G-S",
+  "seq": 145,
+  "status": "withdrawn",
+  "task_id": "P1",
+  "type": "revision"
+}

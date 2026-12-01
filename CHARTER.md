@@ -1,10 +1,13 @@
 # GenAI Lab — Charter, Scientific Plan and Engineering Rules
 
-**Version:** 1.0-rc1 (proposed) · **Date:** 2026-11-29 · **Maintainer:** Roberto De Biase (Rigene Project)
+**Version:** 1.0-rc2 (proposed) · **Date:** 2026-11-29 · **Maintainer:** Roberto De Biase (Rigene Project)
 **Working name:** `genai-lab` (may be renamed; the rules do not depend on the name)
 **Status:** proposed. It becomes binding as v1.0 when the maintainer records its adoption in
 `LEDGER.md` (gate G0, §10). Until then it governs the foundation work as a draft. Every
 contributor, human or AI agent, reads it before any work.
+**Changes from 1.0-rc1:** §11 (rule module) with its three definitions in §2 and one row in
+§1.1, by the maintainer's decision of 2026-11-29 (ledger). No rule of §3 and no value of
+§10 changed.
 
 ---
 
@@ -42,6 +45,7 @@ charter keeps that direction and gives every part of it a form that can be measu
 | Last-instance directorate | deterministic **verifier** plus the maintainer's gate; model ranking only to prioritise | R9, R27 |
 | Continuous autonomous loop | **bounded runs**: fixed cycles and budget, each closed by a report | R25 |
 | Recursive self-improvement | outcome-weighted routing; member-proposed changes admitted like any other element | E5, E6 |
+| A module of rules that regulates structure, functioning and evolution (addition of 2026-11-29) | **rule module**: fixed rules, regulated parameters with bounds, change rules applied to recorded outcomes (§11) | architecture: §11; whether adaptation helps: E5, E6 |
 | Abilities that emerge from interaction | **superadditivity** at equal budget; adaptation gain across cycles | E2, E5 |
 
 ### 1.2 Evidence that shapes the rules
@@ -96,6 +100,12 @@ client project before a protocol is admitted (§5.5).
   metrics, thresholds and outcomes before any code touches the held-out split; hash-locked
   on approval.
 - **Ledger:** `LEDGER.md`, the append-only record of every experiment and decision.
+- **Fixed rule:** a rule of §3, a criterion of §6 or a rule of the plan of a run. It does
+  not change during a run (§11).
+- **Regulated parameter:** a named value of a procedure, with bounds fixed before the run,
+  that the run itself may change between cycles (§11).
+- **Change rule:** the procedure by which a regulated parameter is proposed for change,
+  tried, and then confirmed or restored (§11).
 
 ---
 
@@ -395,6 +405,42 @@ to decide.
    them earlier has to be decided now, not once the project is under way.
 6. **Reviewer:** a different provider is preferred, not mandatory (R6).
 7. **Language:** English for code, documents and commits (R19).
+
+---
+
+## 11. Rule module
+
+The laboratory is governed by a rule module in three parts (in the terms of the founding
+note: a genome, an epigenome and evolutionary rules). This section fixes its architecture.
+It fixes no value: the parameters, their bounds, the triggers and the cost estimates of a
+run belong to the plan of that run, and the procedure is in
+[`docs/engineering/06-laboratory-cycle.md`](docs/engineering/06-laboratory-cycle.md).
+
+1. **Fixed rules.** The rules of §3, the criteria of §6 and the rules of the plan of a run.
+   They are locked by hash for the duration of the run and delivered word for word to every
+   seat whose work they govern. Inside a run a change to a fixed rule can only be proposed.
+   It takes effect only with the maintainer's recorded approval: by §9 for this charter, by
+   a new plan for the rules of a run (R27).
+2. **Regulated parameters.** Each is declared before the run with the bounds inside which
+   it may move. The bounds, like the rest of the plan, are approved by the maintainer, so a
+   change inside them is not a change to the laboratory. No regulated parameter can remove
+   a function that verifies or the function that proposes changes.
+3. **Change rules.** A seat may propose a change to a regulated parameter. Which change is
+   made is computed from recorded outcomes by code with no model in it, one change at a
+   time. Every change records its source, the value it replaces and the expectation by
+   which it will be judged. The expectation is
+   judged only on a complete cycle; otherwise the change is "not assessed" and stays on
+   trial. A change that is not confirmed is restored to the value it replaced.
+
+**Budgets.** The maintainer fixes the cap of a run and its unit. Estimates of cost by
+function and the allocation among cycles are regulated values, updated from measured costs.
+A derogation from a budget rule is the maintainer's, and it is recorded before the call it
+permits, with its amount, the seats it covers and its expiry.
+
+**What this section does not say.** It does not say that adaptation improves results. That
+a change rule raises verified results at equal budget is a hypothesis, tested like any
+other element (R2, R18; E5 and E6 of §5.4). A pilot that exercises the rule module admits
+nothing.
 
 ---
 
