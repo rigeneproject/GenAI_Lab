@@ -1,6 +1,6 @@
 # The seven formulas
 
-Summary of the runs recorded under [`artifacts/`](../../artifacts/)
+Summary of the runs recorded under [`artifacts/`](../artifacts/)
 (`artifacts/M0` … `artifacts/M8`: scripts, `result.json`, READMEs, SHA-256 checksums). The
 numbers are those of the source document; the parameters are assumptions, so the
 comparisons are what counts. Runs of 60 cycles × 1,000 replicas, plus a control run of 600

@@ -18,8 +18,8 @@ the architecture, not the yield of a real laboratory.
 
 | Path | Content |
 |---|---|
-| [`SPEC.md`](SPEC.md) | The mathematical specification: state, equation, cycle operator, theorems, tests T1–T9, self-evolution, apparatuses |
-| [`HISTORY.md`](HISTORY.md) | The seven successive formulas (runs M0–M7) with their outcomes, and what each one taught |
+| [`docs/SPEC.md`](../SPEC.md) | The mathematical specification: state, equation, cycle operator, theorems, tests T1–T9, self-evolution, apparatuses |
+| [`docs/HISTORY.md`](../HISTORY.md) | The seven successive formulas (runs M0–M7) with their outcomes, and what each one taught |
 | [`ROADMAP.md`](ROADMAP.md) | The development rules and the next steps |
 | [`genai_lab/theory.py`](../../genai_lab/theory.py) | The closed forms (heterogeneity, error threshold, superadditivity, composition, drift…) |
 | [`genai_lab/operators.py`](../../genai_lab/operators.py) | The terms of the cycle operator: selection (b), plasticity (c), regulation (d), gate (e) |
