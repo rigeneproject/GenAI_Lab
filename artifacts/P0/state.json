@@ -1,0 +1,25 @@
+{
+  "counters": {
+    "code": 2,
+    "execution": 6,
+    "proposal": 4,
+    "ranking": 2,
+    "retrospective": 6,
+    "review": 8,
+    "revision": 4,
+    "selection": 1,
+    "specification": 1,
+    "test": 3
+  },
+  "labels": {
+    "P1": "P0/c1/proposal-04",
+    "P2": "P0/c1/proposal-03",
+    "P3": "P0/c1/proposal-02",
+    "P4": "P0/c1/proposal-01"
+  },
+  "prompts": 14,
+  "reviewers": {
+    "C-H": "A",
+    "C-S": "B"
+  }
+}

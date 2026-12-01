@@ -1,0 +1,44 @@
+[project]
+name = "genai-lab"
+version = "0.0.0"
+description = "Preregistered, ablation-gated study of collectives of language-model agents at equal budget."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+# Runtime dependencies: none. Each addition needs a ledger line (CHARTER.md R21).
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "black>=24.0",
+    "mypy>=1.10",
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# artifacts/ holds the frozen files of past runs, code written by models included. They are
+# evidence: never linted, never reformatted.
+extend-exclude = ["artifacts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+extend-exclude = "^/artifacts/"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["lab", "evals", "core", "candidates", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers"

@@ -1,0 +1,208 @@
+{
+  "records": {
+    "proposal": 4,
+    "review": 8,
+    "revision": 4,
+    "ranking": 2,
+    "selection": 1,
+    "specification": 1,
+    "code": 2,
+    "test": 3,
+    "execution": 6,
+    "retrospective": 6
+  },
+  "M1_drafts": 14,
+  "M1_valid_first_attempt": 14,
+  "M2_interventions": [
+    "Orchestrator error: the hidden tests were taken, audited and run when the seat V had written both deliverables but had not yet reported completion. V edited test_hidden.py afterwards (the file audited has sha256 a106af5c..., the file now in its directory differs). The plan named no completion signal. Correction: wait for V to report, audit the differences, run the final file on both modules, and report both executions."
+  ],
+  "M3_defects": 47,
+  "M3_by_severity": {
+    "major": 23,
+    "minor": 24
+  },
+  "M3_with_counterexample": 47,
+  "M3_responses": {
+    "accepted": 47
+  },
+  "M3_withdrawn": 2,
+  "M4_first_choices": [
+    "P4",
+    "P4"
+  ],
+  "M4_same_first_choice": true,
+  "M4_vetoes": 0,
+  "M5_executions": {
+    "member-round-0": {
+      "total": 74,
+      "passed": 74,
+      "failed": 0,
+      "error": 0,
+      "deselected": []
+    },
+    "hidden-collective": {
+      "total": 29,
+      "passed": 29,
+      "failed": 0,
+      "error": 0,
+      "deselected": []
+    },
+    "hidden-reference": {
+      "total": 29,
+      "passed": 29,
+      "failed": 0,
+      "error": 0,
+      "deselected": []
+    },
+    "member-on-reference": {
+      "total": 74,
+      "passed": 74,
+      "failed": 0,
+      "error": 0,
+      "deselected": []
+    },
+    "hidden-final-collective": {
+      "total": 29,
+      "passed": 29,
+      "failed": 0,
+      "error": 0,
+      "deselected": []
+    },
+    "hidden-final-reference": {
+      "total": 29,
+      "passed": 29,
+      "failed": 0,
+      "error": 0,
+      "deselected": []
+    }
+  },
+  "M6_containment": [],
+  "M7_agent_runs": 14,
+  "M7_tokens": 1412922,
+  "M7_agent_seconds": 3613,
+  "M7_phase_seconds": {
+    "1": 114,
+    "2": 213,
+    "3": 132,
+    "4": 538,
+    "5": 1,
+    "6": 104,
+    "7": 2047,
+    "8": 71
+  },
+  "M7_rows": [
+    {
+      "seat": "G-S",
+      "phase": "generator",
+      "model": "opus",
+      "tokens": 73177,
+      "tool_uses": 4,
+      "seconds": 94
+    },
+    {
+      "seat": "G-H",
+      "phase": "generator",
+      "model": "sonnet",
+      "tokens": 72077,
+      "tool_uses": 2,
+      "seconds": 67
+    },
+    {
+      "seat": "C-H",
+      "phase": "critic",
+      "model": "opus",
+      "tokens": 90904,
+      "tool_uses": 2,
+      "seconds": 163
+    },
+    {
+      "seat": "C-S",
+      "phase": "critic",
+      "model": "sonnet",
+      "tokens": 96523,
+      "tool_uses": 2,
+      "seconds": 172
+    },
+    {
+      "seat": "G-S",
+      "phase": "reviser",
+      "model": "opus",
+      "tokens": 87117,
+      "tool_uses": 2,
+      "seconds": 118
+    },
+    {
+      "seat": "G-H",
+      "phase": "reviser",
+      "model": "sonnet",
+      "tokens": 85522,
+      "tool_uses": 2,
+      "seconds": 73
+    },
+    {
+      "seat": "D-2",
+      "phase": "director",
+      "model": "opus",
+      "tokens": 83135,
+      "tool_uses": 2,
+      "seconds": 41
+    },
+    {
+      "seat": "D-1",
+      "phase": "director",
+      "model": "fable",
+      "tokens": 138355,
+      "tool_uses": 2,
+      "seconds": 514
+    },
+    {
+      "seat": "K",
+      "phase": "coder",
+      "model": "sonnet",
+      "tokens": 67622,
+      "tool_uses": 4,
+      "seconds": 18
+    },
+    {
+      "seat": "T",
+      "phase": "tester",
+      "model": "opus",
+      "tokens": 71897,
+      "tool_uses": 5,
+      "seconds": 72
+    },
+    {
+      "seat": "B",
+      "phase": "reference",
+      "model": "sonnet",
+      "tokens": 67601,
+      "tool_uses": 3,
+      "seconds": 21
+    },
+    {
+      "seat": "V",
+      "phase": "verifier",
+      "model": "fable",
+      "tokens": 323408,
+      "tool_uses": 24,
+      "seconds": 2169
+    },
+    {
+      "seat": "R-S",
+      "phase": "retro",
+      "model": "sonnet",
+      "tokens": 77362,
+      "tool_uses": 2,
+      "seconds": 34
+    },
+    {
+      "seat": "R-H",
+      "phase": "retro",
+      "model": "opus",
+      "tokens": 78222,
+      "tool_uses": 2,
+      "seconds": 57
+    }
+  ],
+  "events": 118
+}

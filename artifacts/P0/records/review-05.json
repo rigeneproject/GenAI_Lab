@@ -1,0 +1,70 @@
+{
+  "body": {
+    "defects": [
+      {
+        "counterexample": "wilson_interval(5, 10): with z = 1.96 the lower bound is about 0.236591; with z = 1.959964 (P4, and typical reference packages) it is about 0.236593. The difference of about 2e-6 exceeds the 1e-6 tolerance in the falsifier.",
+        "description": "The proposal's falsifier contradicts its own specification. The spec fixes z = 1.96. Statistics packages compute Newcombe with z = qnorm(0.975) = 1.959964, so intervals differ by about 2e-6, which is more than the 1e-6 tolerance in the falsifier. A correct implementation of this spec would therefore be 'falsified' by the proposal's own test.",
+        "id": "P1-A-1",
+        "severity": "major"
+      },
+      {
+        "counterexample": "compare_rates(5500, 10000, 5000, 10000): the spec gives 'X_better' because the observed difference is exactly 0.05 and the lower bound is about 0.036 > 0. Under the reading 'the interval of the difference excludes values below 5 points', the verdict would be 'not_established', because 0.036 < 0.05.",
+        "description": "H2: the claim says the module 'removes the freedom to choose ... a reading of at least'. But it silently picks one of two readings of the project rule: the observed difference is at least 5 points, rather than the interval lies at or above 5 points. Two readers of the charter sentence can reach different verdicts, and the spec neither names the alternative nor says that the maintainer must ratify this choice (R27).",
+        "id": "P1-A-2",
+        "severity": "major"
+      },
+      {
+        "counterexample": "wilson_interval(0, n) computes centre = (z2/(2n))/(1+z2/n) and half = z*sqrt(z2/(4n n))/(1+z2/n). These are equal in exact arithmetic but are computed along different float paths. A test asserting lower == 0.0 for many n may fail on an implementation that follows the stated formula literally.",
+        "description": "The spec does not say whether 'exactly 0.0 when successes == 0' and 'exactly 1.0 when successes == n' come from a special case or from the clamp. The literal formula max(0.0, centre - half) can return a tiny positive float when rounding makes half slightly smaller than centre. The clamp then does not produce 0.0, and the 'exactly' guarantee holds only if the implementer adds a special case the formula does not show.",
+        "id": "P1-A-3",
+        "severity": "minor"
+      },
+      {
+        "counterexample": "compare_rates(3.0, 0, 3, 10) gives TypeError (3.0 is not an int) or ValueError (n < 1). compare_rates(3, 10, -1, 10.0) gives ValueError or TypeError depending on check order across the arms.",
+        "description": "The order of argument checks is unspecified: type before value, and arm x before arm y. Acceptance tests written from the spec alone cannot decide the exception for mixed-invalid input.",
+        "id": "P1-A-4",
+        "severity": "minor"
+      },
+      {
+        "counterexample": "'wilson_interval(0, 10) expected (0.0, approximately 0.2775)' has no tolerance; 1e-3 and 1e-6 give different tests.",
+        "description": "The tolerance is stated for only some numerical examples, so a test writer must guess it for the others.",
+        "id": "P1-A-5",
+        "severity": "minor"
+      },
+      {
+        "counterexample": "A report sentence such as 'X_better, certified under R9' would be supported by nothing in R9.",
+        "description": "The proposal cites R9, but R9 is about a deterministic verifier certifying that a result is correct. A significance verdict on two success rates certifies nothing about correctness. Citing R9 risks the verdict string being reported as a certification (H4).",
+        "id": "P1-A-6",
+        "severity": "minor"
+      },
+      {
+        "counterexample": "200 pairs times two Wilson intervals and two square roots each, done by hand to 1e-6.",
+        "description": "H3: the falsifier asks the maintainer to derive verdicts 'by hand' on at least 200 count pairs, each needing a Newcombe interval. The check is not credible as a human task, and it would in practice be replaced by another program, which is a second implementation rather than a hand derivation.",
+        "id": "P1-A-7",
+        "severity": "minor"
+      }
+    ],
+    "recommendation": "revise",
+    "reviewer": "A",
+    "target": "P1"
+  },
+  "call": {
+    "draft": "C-H.critic.json",
+    "model": "opus"
+  },
+  "claim": "It claims to remove interpretive freedom from the project rule, but it settles the open reading of 'at least 5 points' (observed difference versus interval bound) without saying so. Its own falsifier would also reject a correct implementation, because it fixes z = 1.96 and demands 1e-6 agreement with reference packages.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "This review is wrong if the charter or the maintainer already defines 'the difference' in the rule as the observed point difference, and the intended reference implementation uses z = 1.96 exactly. In that case the two major defects vanish.",
+  "hash": "0f271400812fa8fb631f4a64accf17603f65bd11703fc75c77fda279b1cf76f0",
+  "id": "P0/c1/review-05",
+  "parents": [
+    "P0/c1/proposal-04"
+  ],
+  "schema_version": 0,
+  "seat": "C-H",
+  "seq": 25,
+  "status": "proposed",
+  "task_id": "P0",
+  "type": "review"
+}

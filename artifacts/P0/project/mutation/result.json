@@ -1,0 +1,303 @@
+{
+  "mutants": 21,
+  "killed": {
+    "member": 17,
+    "hidden": 18
+  },
+  "rows": [
+    {
+      "mutant": "M01",
+      "defect": "z rounded to 1.96",
+      "member": {
+        "passed": 64,
+        "failed": 10,
+        "killed": true
+      },
+      "hidden": {
+        "passed": 23,
+        "failed": 6,
+        "killed": true
+      }
+    },
+    {
+      "mutant": "M02",
+      "defect": "threshold 4.9 points instead of 5",
+      "member": {
+        "passed": 73,
+        "failed": 1,
+        "killed": true
+      },
+      "hidden": {
+        "passed": 27,
+        "failed": 2,
+        "killed": true
+      }
+    },
+    {
+      "mutant": "M03",
+      "defect": "bool accepted as k",
+      "member": {
+        "passed": 72,
+        "failed": 2,
+        "killed": true
+      },
+      "hidden": {
+        "passed": 28,
+        "failed": 1,
+        "killed": true
+      }
+    },
+    {
+      "mutant": "M04",
+      "defect": "bool accepted as n",
+      "member": {
+        "passed": 71,
+        "failed": 3,
+        "killed": true
+      },
+      "hidden": {
+        "passed": 28,
+        "failed": 1,
+        "killed": true
+      }
+    },
+    {
+      "mutant": "M05",
+      "defect": "n = 0 not rejected",
+      "member": {
+        "passed": 71,
+        "failed": 3,
+        "killed": true
+      },
+      "hidden": {
+        "passed": 26,
+        "failed": 3,
+        "killed": true
+      }
+    },
+    {
+      "mutant": "M06",
+      "defect": "k > n not rejected",
+      "member": {
+        "passed": 74,
+        "failed": 0,
+        "killed": false
+      },
+      "hidden": {
+        "passed": 29,
+        "failed": 0,
+        "killed": false
+      }
+    },
+    {
+      "mutant": "M07",
+      "defect": "Wilson centre without the z term",
+      "member": {
+        "passed": 63,
+        "failed": 11,
+        "killed": true
+      },
+      "hidden": {
+        "passed": 23,
+        "failed": 6,
+        "killed": true
+      }
+    },
+    {
+      "mutant": "M08",
+      "defect": "Wilson half-width without the z term",
+      "member": {
+        "passed": 65,
+        "failed": 9,
+        "killed": true
+      },
+      "hidden": {
+        "passed": 24,
+        "failed": 5,
+        "killed": true
+      }
+    },
+    {
+      "mutant": "M09",
+      "defect": "no literal 0.0 at k = 0",
+      "member": {
+        "passed": 74,
+        "failed": 0,
+        "killed": false
+      },
+      "hidden": {
+        "passed": 28,
+        "failed": 1,
+        "killed": true
+      }
+    },
+    {
+      "mutant": "M10",
+      "defect": "no literal 1.0 at k = n",
+      "member": {
+        "passed": 73,
+        "failed": 1,
+        "killed": true
+      },
+      "hidden": {
+        "passed": 27,
+        "failed": 2,
+        "killed": true
+      }
+    },
+    {
+      "mutant": "M11",
+      "defect": "p2 computed with n1",
+      "member": {
+        "passed": 66,
+        "failed": 8,
+        "killed": true
+      },
+      "hidden": {
+        "passed": 24,
+        "failed": 5,
+        "killed": true
+      }
+    },
+    {
+      "mutant": "M12",
+      "defect": "arm 2 interval computed with n1",
+      "member": {
+        "passed": 65,
+        "failed": 9,
+        "killed": true
+      },
+      "hidden": {
+        "passed": 23,
+        "failed": 6,
+        "killed": true
+      }
+    },
+    {
+      "mutant": "M13",
+      "defect": "wrong term in the Newcombe lower bound",
+      "member": {
+        "passed": 66,
+        "failed": 8,
+        "killed": true
+      },
+      "hidden": {
+        "passed": 26,
+        "failed": 3,
+        "killed": true
+      }
+    },
+    {
+      "mutant": "M14",
+      "defect": "arm 2 validated before arm 1",
+      "member": {
+        "passed": 69,
+        "failed": 5,
+        "killed": true
+      },
+      "hidden": {
+        "passed": 27,
+        "failed": 2,
+        "killed": true
+      }
+    },
+    {
+      "mutant": "M15",
+      "defect": "5-point test in floats",
+      "member": {
+        "passed": 72,
+        "failed": 2,
+        "killed": true
+      },
+      "hidden": {
+        "passed": 25,
+        "failed": 4,
+        "killed": true
+      }
+    },
+    {
+      "mutant": "M16",
+      "defect": "X_BETTER with lower >= 0.0",
+      "member": {
+        "passed": 74,
+        "failed": 0,
+        "killed": false
+      },
+      "hidden": {
+        "passed": 29,
+        "failed": 0,
+        "killed": false
+      }
+    },
+    {
+      "mutant": "M17",
+      "defect": "Y_BETTER with upper <= 0.0",
+      "member": {
+        "passed": 74,
+        "failed": 0,
+        "killed": false
+      },
+      "hidden": {
+        "passed": 29,
+        "failed": 0,
+        "killed": false
+      }
+    },
+    {
+      "mutant": "M18",
+      "defect": "X needs more than 5 points",
+      "member": {
+        "passed": 73,
+        "failed": 1,
+        "killed": true
+      },
+      "hidden": {
+        "passed": 27,
+        "failed": 2,
+        "killed": true
+      }
+    },
+    {
+      "mutant": "M19",
+      "defect": "Y needs more than 5 points",
+      "member": {
+        "passed": 73,
+        "failed": 1,
+        "killed": true
+      },
+      "hidden": {
+        "passed": 27,
+        "failed": 2,
+        "killed": true
+      }
+    },
+    {
+      "mutant": "M20",
+      "defect": "Y_BETTER never returned",
+      "member": {
+        "passed": 71,
+        "failed": 3,
+        "killed": true
+      },
+      "hidden": {
+        "passed": 26,
+        "failed": 3,
+        "killed": true
+      }
+    },
+    {
+      "mutant": "M21",
+      "defect": "other reading: whole interval above 5 points",
+      "member": {
+        "passed": 73,
+        "failed": 1,
+        "killed": true
+      },
+      "hidden": {
+        "passed": 27,
+        "failed": 2,
+        "killed": true
+      }
+    }
+  ]
+}

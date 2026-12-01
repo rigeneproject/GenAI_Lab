@@ -1,0 +1,99 @@
+{
+  "assumptions": "1. P3 is withdrawn rather than revised: both reviewers show that its schema rests on decisions the charter has not made (R27) and that the first planned experiment does not need it (R20); a revision would still have to invent the format. 2. The project rule 'the 95 % interval of the difference excludes zero and the difference is at least 5 percentage points' is read as: the Newcombe interval excludes zero AND the observed difference is at least 5 points. This reading is stated in the specification and must be approved or replaced by the maintainer (R27); the stricter reading (the whole interval at or above 5 points) is the alternative. 3. The two arms are independent samples. 4. The values of the new unequal-size acceptance example were computed by hand at roughly 1e-8 precision, without running code (this seat may use no tools); they must be checked against an independent reference implementation before the tests are frozen. 5. The verdict labels 'X_BETTER', 'Y_BETTER' and 'NOT_ESTABLISHED' are engineering names chosen here.",
+  "revisions": [
+    {
+      "revises": "P3",
+      "withdrawn": true,
+      "responses": [
+        {"defect": "P3-A-1", "decision": "accepted", "note": "The module checks form only and any non-empty falsifier passes, so calling it a gate against rule-breaking output overstates what it measures."},
+        {"defect": "P3-A-2", "decision": "accepted", "note": "R17/R18 forbid claiming AGI or emergence, not stating their absence, so a bare whole-word match rejects honest negative claims."},
+        {"defect": "P3-A-3", "decision": "accepted", "note": "'Emergency' does not contain 'emergence', so the example cannot tell whole-word matching from substring matching."},
+        {"defect": "P3-A-4", "decision": "accepted", "note": "The specification does not say whether empty and too_long are exclusive on one field, so two answers are compatible with it."},
+        {"defect": "P3-A-5", "decision": "accepted", "note": "Without Unicode normalisation, equal-looking records serialise to different strings, so the output is not canonical for text."},
+        {"defect": "P3-A-6", "decision": "accepted", "note": "Rendering str keys raw and other keys through repr lets the keys '1' and 1 collapse into one code after de-duplication."},
+        {"defect": "P3-A-7", "decision": "accepted", "note": "The id field, evidence as a list and the strict extra-key rule are my inventions, not charter decisions, and the harness experiment does not use records."},
+        {"defect": "P3-B-1", "decision": "accepted", "note": "A record of exactly claim, evidence and falsifier, the form the charter describes, is rejected by the specification."},
+        {"defect": "P3-B-2", "decision": "accepted", "note": "All valid examples use one-character fields, so an empty error list is easily misread as content validity."},
+        {"defect": "P3-B-3", "decision": "accepted", "note": "A lone surrogate passes validation and ensure_ascii=False emits it, so the canonical string can fail to encode as UTF-8."},
+        {"defect": "P3-B-4", "decision": "accepted", "note": "The term check misses trivial variants and ignores evidence and falsifier, which my own risks admitted but the specification did not address."},
+        {"defect": "P3-B-5", "decision": "accepted", "note": "The comparison is sensitive to internal whitespace and the rendering of non-str keys is ambiguous."}
+      ],
+      "reason": "The record format is not fixed by the charter, so every field rule (id, evidence type, length limit, extra keys, term list) would be a decision that belongs to the maintainer (R27), and the first planned experiment (the harness) does not exchange records, so building it now breaks R20. Its measurable quantity is form only (S1), and the reviewers show both false rejections (negated claims, records in the charter's own form) and false acceptances (vacuous falsifiers) that its tests cannot reveal (S5). It should be re-proposed only after the maintainer fixes the record format and a protocol that uses it exists."
+    },
+    {
+      "revises": "P4",
+      "withdrawn": false,
+      "responses": [
+        {"defect": "P4-A-1", "decision": "accepted", "note": "The threshold parameter is removed and the 5-point threshold becomes a fixed module constant, so no caller can choose it after seeing the data."},
+        {"defect": "P4-A-2", "decision": "accepted", "note": "The boolean is replaced by a three-way verdict, and the specification states that NOT_ESTABLISHED means neither 'equal' nor 'not worse'."},
+        {"defect": "P4-A-3", "decision": "accepted", "note": "The specification now names the reading it implements, names the alternative, marks the choice as a maintainer decision (R27), and keeps an example that separates the two readings."},
+        {"defect": "P4-A-4", "decision": "accepted", "note": "The exact boundary values are now produced by explicit special cases for k = 0 and k = n instead of being claimed from the formula plus clamp."},
+        {"defect": "P4-A-5", "decision": "accepted", "note": "The threshold argument is gone and the validation order of the counts is now fully specified (arm 1 before arm 2, type checks before value checks within an arm)."},
+        {"defect": "P4-A-6", "decision": "accepted", "note": "R9 is dropped from 'serves' because a significance verdict certifies no result's correctness, and z is fixed as a named constant; the overlap with another seat's proposal is for selection to settle."},
+        {"defect": "P4-B-1", "decision": "accepted", "note": "Same fix as P4-A-1: the threshold is the fixed constant MIN_DIFF = Fraction(5, 100) and is not a parameter."},
+        {"defect": "P4-B-2", "decision": "accepted", "note": "Acceptance examples with unequal group sizes (30/40 against 20/100, in both orders) are added, so an implementation that uses n1 for both arms or swaps n1 and n2 fails."},
+        {"defect": "P4-B-3", "decision": "accepted", "note": "Same fix as P4-A-4: wilson_interval returns the literals 0.0 and 1.0 at k = 0 and k = n."},
+        {"defect": "P4-B-4", "decision": "accepted", "note": "The verdict function reports X_BETTER, Y_BETTER or NOT_ESTABLISHED, so a Y-better result no longer looks like 'not established'."},
+        {"defect": "P4-B-5", "decision": "accepted", "note": "Same fix as P4-A-5: the threshold argument is gone and the order of count validation is specified with a discriminating example."}
+      ],
+      "title": "Deterministic three-way verdict for the project's rule 'X is better than Y'",
+      "claim": "A pure-function module that turns two independent success counts into the project's verdict: the Wilson 95 % interval of each proportion, the Newcombe 95 % interval of their difference, and a three-way verdict X_BETTER, Y_BETTER or NOT_ESTABLISHED under the rule 'the interval excludes zero and the observed difference is at least 5 percentage points'. The interval method, the constant z, the 5-point threshold and the boundary arithmetic are fixed in code with no parameter, so the comparison step of every experiment is computed by a rule with no model in it and cannot be retuned after the data are seen.",
+      "serves": "The project's statistical rule ('X is better than Y when the 95 % interval of the difference excludes zero and the difference is at least 5 percentage points'); the cycle step 'selection by a rule with no model in it'; the statistics component of the first planned experiment (harness: sandbox, verifier, budget meter, statistics). It does not serve R9: it decides a comparison between rates, not the correctness of any result.",
+      "specification": {
+        "module_name": "decision_rule.py",
+        "functions": [
+          {
+            "signature": "def wilson_interval(k: int, n: int) -> tuple[float, float]",
+            "behaviour": "Module constants: Z = 1.959963984540054 and MIN_DIFF = fractions.Fraction(5, 100); neither is a parameter of any function. Returns (lower, upper) of the 95 % Wilson score interval for k successes in n trials. Validation, in this order: TypeError if k is not an int or is a bool; TypeError if n is not an int or is a bool; ValueError if n < 1; ValueError if k < 0 or k > n. Computation: p = k/n, centre = (p + Z^2/(2n)) / (1 + Z^2/n), half = Z*sqrt(p(1-p)/n + Z^2/(4n^2)) / (1 + Z^2/n). If k == 0, lower is the literal 0.0; otherwise lower = max(0.0, centre - half). If k == n, upper is the literal 1.0; otherwise upper = min(1.0, centre + half). Properties: for 0 < k < n, 0 < lower < k/n < upper < 1; wilson_interval(n - k, n) == (1 - upper, 1 - lower) of wilson_interval(k, n) within 1e-12."
+          },
+          {
+            "signature": "def newcombe_difference(k1: int, n1: int, k2: int, n2: int) -> tuple[float, float, float]",
+            "behaviour": "Arm 1 is (k1, n1) and arm 2 is (k2, n2); the arms are assumed independent. Validation: arm 1 is validated completely by the rules of wilson_interval(k1, n1) before arm 2 is validated by the rules of wilson_interval(k2, n2); the first failing check raises. With p1 = k1/n1, p2 = k2/n2, (l1, u1) = wilson_interval(k1, n1), (l2, u2) = wilson_interval(k2, n2) and d = p1 - p2: lower = max(-1.0, d - sqrt((p1 - l1)^2 + (u2 - p2)^2)), upper = min(1.0, d + sqrt((u1 - p1)^2 + (p2 - l2)^2)). Returns (d, lower, upper). Properties: lower <= d <= upper; swapping the arms gives (-d, -upper, -lower) within 1e-12."
+          },
+          {
+            "signature": "def verdict(k1: int, n1: int, k2: int, n2: int) -> str",
+            "behaviour": "Validates exactly as newcombe_difference(k1, n1, k2, n2) and raises what it raises. Let (d, lower, upper) = newcombe_difference(k1, n1, k2, n2) and D = Fraction(k1, n1) - Fraction(k2, n2), computed exactly. Returns 'X_BETTER' if lower > 0.0 and D >= MIN_DIFF; returns 'Y_BETTER' if upper < 0.0 and -D >= MIN_DIFF; otherwise returns 'NOT_ESTABLISHED'. The 5-point condition is tested on the exact observed difference D, not on the interval bound; an observed difference of exactly 5 points satisfies it. This is the reading of the project rule that the module implements; the alternative reading (the whole interval at or above 5 points) is not implemented, and the choice requires maintainer approval (R27). 'NOT_ESTABLISHED' means only that neither arm is shown better under the rule; it must not be reported as 'equal', 'no difference' or 'not worse'."
+          }
+        ],
+        "acceptance_examples": [
+          {"call": "wilson_interval(0, 10)", "expected": "(0.0, 0.277533) within 1e-6; lower == 0.0 exactly"},
+          {"call": "wilson_interval(5, 10)", "expected": "(0.236593, 0.763407) within 1e-6"},
+          {"call": "wilson_interval(10, 10)", "expected": "(0.722467, 1.0) within 1e-6; upper == 1.0 exactly"},
+          {"call": "wilson_interval(20, 100)", "expected": "(0.133367, 0.288829) within 1e-6"},
+          {"call": "wilson_interval(30, 40)", "expected": "(0.598060, 0.858129) within 1e-6"},
+          {"call": "newcombe_difference(10, 10, 0, 10)", "expected": "(1.0, 0.607509, 1.0) within 1e-6"},
+          {"call": "newcombe_difference(5, 10, 5, 10)", "expected": "(0.0, -0.372514, 0.372514) within 1e-6"},
+          {"call": "newcombe_difference(30, 40, 20, 100)", "expected": "(0.55, 0.3739992, 0.6770110) within 1e-6 (unequal group sizes)"},
+          {"call": "newcombe_difference(20, 100, 30, 40)", "expected": "(-0.55, -0.6770110, -0.3739992) within 1e-6"},
+          {"call": "verdict(30, 40, 20, 100)", "expected": "'X_BETTER'"},
+          {"call": "verdict(20, 100, 30, 40)", "expected": "'Y_BETTER'"},
+          {"call": "verdict(600, 1000, 500, 1000)", "expected": "'X_BETTER'"},
+          {"call": "verdict(520000, 1000000, 500000, 1000000)", "expected": "'NOT_ESTABLISHED' (interval excludes zero but the difference is 2 points)"},
+          {"call": "verdict(150000, 1000000, 100000, 1000000)", "expected": "'X_BETTER' (difference exactly 5 points; a float test 0.15 - 0.1 >= 0.05 gives False, and the alternative interval-above-5-points reading gives 'NOT_ESTABLISHED' because the lower bound is about 0.0491)"},
+          {"call": "verdict(15, 100, 10, 100)", "expected": "'NOT_ESTABLISHED' (difference 5 points but the interval contains zero)"},
+          {"call": "verdict(0, 10, 10, 10)", "expected": "'Y_BETTER'"},
+          {"call": "verdict(5, 10, 5, 10)", "expected": "'NOT_ESTABLISHED'"},
+          {"call": "verdict(5, 10, 6, 10)", "expected": "'NOT_ESTABLISHED'"},
+          {"call": "wilson_interval(0, 0)", "expected": "ValueError"},
+          {"call": "wilson_interval(11, 10)", "expected": "ValueError"},
+          {"call": "wilson_interval(-1, 10)", "expected": "ValueError"},
+          {"call": "wilson_interval(True, 10)", "expected": "TypeError"},
+          {"call": "wilson_interval(5.0, 10)", "expected": "TypeError"},
+          {"call": "wilson_interval(5, 0.0)", "expected": "TypeError (type checks precede value checks)"},
+          {"call": "newcombe_difference(11, 10, 5.0, 10)", "expected": "ValueError (arm 1 is validated before arm 2)"},
+          {"call": "verdict(5, 10, 5, True)", "expected": "TypeError"}
+        ]
+      },
+      "estimated_lines": 70,
+      "risks": [
+        "Shared misconception: the acceptance values may have been computed with the same wrong formula as the code; the values for 20/100, 30/40 and the unequal-size difference were computed by hand without running code. Mitigation: before freezing the tests, check every value against an independent reference (a published Wilson/Newcombe table or a second implementation); 0/10 upper 0.2775, 5/10 (0.2366, 0.7634), 20/100 (0.1334, 0.2888) and 30/40 (0.5981, 0.8581) agree with standard textbook values at four decimals.",
+        "Reading of the rule: the module tests the observed difference, not the interval bound, against 5 points; if the maintainer adopts the stricter reading, verdict changes on cases like the exact-5-point example while all other tests still pass.",
+        "Paired designs: the interval assumes independent arms; if the first experiment gives both arms the same tasks, a paired method (for example on discordant pairs) is required and this module returns a valid-looking but wrong verdict while all its tests pass.",
+        "Multiplicity: applying verdict to many comparisons inflates false X_BETTER or Y_BETTER results; the module does not correct for this and reports must say how many comparisons were made.",
+        "Tolerance: a z rounded to 1.96 passes tests at 1e-3 but not at 1e-6; tests must use the stated tolerance.",
+        "Misreading: NOT_ESTABLISHED can still be reported as 'no difference' by a human or a model; the module cannot prevent that, only document it."
+      ],
+      "falsifier": "The project is not worth building if the maintainer decides that the experiments use a paired design or a different interval method or rule reading, so that this verdict function would never be called. It fails if any acceptance value differs by more than its stated tolerance from an independent reference implementation, if the exact-5-point example does not return 'X_BETTER', if either unequal-size example returns a different verdict, or if any listed invalid call raises a different exception."
+    }
+  ]
+}

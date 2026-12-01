@@ -1,0 +1,99 @@
+{
+  "assumptions": "1) The statistical rule compares success proportions of two independent arms (collective vs single agent), each given as an integer count of verified results k out of n tasks. 2) 'The 95 % interval of the difference' is taken as the Newcombe hybrid score interval (method 10, built from two Wilson score intervals) with z = 1.959963984540054; the project has not fixed an interval method, so naming one is itself part of the value. 3) 'Excludes zero' means lower bound strictly greater than 0 (only the direction 'X better than Y' is decided). 'At least 5 percentage points' applies to the point estimate p1 - p2 and is compared exactly with rational arithmetic, not floats. 4) For proposal 2, the record format (keys id, claim, evidence, falsifier) is a minimal assumption drawn from the description 'a claim, its evidence and a falsifier'; the forbidden-term list is a minimal reading of R17/R18. 5) Numeric acceptance values are to be checked with an absolute tolerance of 1e-6 unless stated as exact.",
+  "proposals": [
+    {
+      "title": "Deterministic decision rule for 'X is better than Y'",
+      "claim": "A pure-function module that turns two success counts into the project's verdict: the Newcombe 95 % interval of the difference of proportions and a boolean 'better' under the rule 'interval excludes zero and difference >= 5 percentage points'. It fixes the interval method and the boundary arithmetic in code, so that the verdict of every experiment is computed by a rule with no model in it.",
+      "serves": "The project's statistical rule; R9 (only a deterministic verifier decides); the statistics component of the first planned experiment (harness: sandbox, verifier, budget meter, statistics).",
+      "specification": {
+        "module_name": "decision_rule.py",
+        "functions": [
+          {
+            "signature": "def wilson_interval(k: int, n: int) -> tuple[float, float]",
+            "behaviour": "Returns (lower, upper) of the 95 % Wilson score interval for k successes in n trials, with z = 1.959963984540054, p = k/n, centre = (p + z^2/(2n)) / (1 + z^2/n), half = z*sqrt(p(1-p)/n + z^2/(4n^2)) / (1 + z^2/n), lower = centre - half, upper = centre + half, each then clamped to [0.0, 1.0]. Ordinary: 0 < k < n gives 0 < lower < k/n < upper < 1. Boundary: k = 0 gives lower == 0.0 exactly (after clamping); k = n gives upper == 1.0 exactly. Invalid: TypeError if k or n is not an int or is a bool; ValueError if n < 1, or k < 0, or k > n. Type checks come before value checks."
+          },
+          {
+            "signature": "def newcombe_difference(k1: int, n1: int, k2: int, n2: int) -> tuple[float, float, float]",
+            "behaviour": "Returns (d, lower, upper) where d = k1/n1 - k2/n2 and, with (l1, u1) = wilson_interval(k1, n1) and (l2, u2) = wilson_interval(k2, n2): lower = d - sqrt((p1 - l1)^2 + (u2 - p2)^2), upper = d + sqrt((u1 - p1)^2 + (p2 - l2)^2), each clamped to [-1.0, 1.0]. Always lower <= d <= upper. Swapping the arms negates and swaps the result: newcombe_difference(k2,n2,k1,n1) == (-d, -upper, -lower) within 1e-12. Invalid input raises exactly what wilson_interval raises for the offending pair (arm 1 checked first)."
+          },
+          {
+            "signature": "def is_better(k1: int, n1: int, k2: int, n2: int, min_diff_pp: int = 5) -> bool",
+            "behaviour": "Returns True if and only if (a) the lower bound from newcombe_difference(k1, n1, k2, n2) is strictly greater than 0.0 and (b) Fraction(k1, n1) - Fraction(k2, n2) >= Fraction(min_diff_pp, 100), compared exactly with fractions.Fraction. Otherwise False. Boundary: a difference of exactly min_diff_pp points satisfies (b). Invalid: count arguments as in newcombe_difference; TypeError if min_diff_pp is not an int or is a bool; ValueError if min_diff_pp < 0 or min_diff_pp > 100."
+          }
+        ],
+        "acceptance_examples": [
+          {"call": "wilson_interval(0, 10)", "expected": "(0.0, 0.277533) within 1e-6; lower is exactly 0.0"},
+          {"call": "wilson_interval(5, 10)", "expected": "(0.236593, 0.763407) within 1e-6"},
+          {"call": "wilson_interval(10, 10)", "expected": "(0.722467, 1.0) within 1e-6; upper is exactly 1.0"},
+          {"call": "newcombe_difference(10, 10, 0, 10)", "expected": "(1.0, 0.607509, 1.0) within 1e-6"},
+          {"call": "newcombe_difference(5, 10, 5, 10)", "expected": "(0.0, -0.372514, 0.372514) within 1e-6"},
+          {"call": "is_better(600, 1000, 500, 1000)", "expected": "True"},
+          {"call": "is_better(520000, 1000000, 500000, 1000000)", "expected": "False (interval excludes zero but difference is 2 points < 5)"},
+          {"call": "is_better(150000, 1000000, 100000, 1000000)", "expected": "True (difference is exactly 5 points; a float comparison 0.15 - 0.1 >= 0.05 would wrongly give False)"},
+          {"call": "is_better(15, 100, 10, 100)", "expected": "False (difference 5 points but interval contains zero)"},
+          {"call": "is_better(5, 10, 6, 10)", "expected": "False"},
+          {"call": "wilson_interval(0, 0)", "expected": "ValueError"},
+          {"call": "wilson_interval(11, 10)", "expected": "ValueError"},
+          {"call": "wilson_interval(-1, 10)", "expected": "ValueError"},
+          {"call": "wilson_interval(True, 10)", "expected": "TypeError"},
+          {"call": "wilson_interval(5.0, 10)", "expected": "TypeError"},
+          {"call": "is_better(6, 10, 5, 10, min_diff_pp=101)", "expected": "ValueError"}
+        ]
+      },
+      "estimated_lines": 70,
+      "risks": [
+        "The acceptance values could have been computed with the same wrong formula as the code (shared misconception); mitigation: check examples against an independent published Wilson/Newcombe table or a second implementation, e.g. 0/10 upper 0.2775 and 5/10 (0.2366, 0.7634) are standard textbook values.",
+        "A constant z rounded to 1.96 passes tests at tolerance 1e-3 but not 1e-6; tests must use the stated tolerance.",
+        "Clamping hides formula errors at the boundaries k = 0 and k = n: a wrong half-width can still yield the clamped 0.0 or 1.0, so tests must include interior values.",
+        "The rule assumes independent arms; if the experiment pairs collective and single agent on the same tasks, a paired method (e.g. on discordant pairs) is required and this module gives a valid-looking but wrong verdict while all its tests pass.",
+        "Repeated application of is_better across many comparisons inflates false positives; the module does not correct for multiplicity."
+      ],
+      "falsifier": "The project is not worth building if the maintainer decides that the experiments will use a paired design or a different interval method, so that this verdict function would never be called; it fails if any acceptance value differs by more than 1e-6 from an independent reference implementation, or if the exact-5-point example returns False."
+    },
+    {
+      "title": "Validator and canonical serialiser for claim-evidence-falsifier records",
+      "claim": "A pure-function module that checks a record exchanged between agents against a fixed minimal schema (id, claim, evidence, falsifier), returns a sorted list of machine-readable error codes, and produces a canonical JSON string only for valid records. It gives the deterministic code that writes the shared record a single gate, so malformed or rule-breaking model output is rejected before it is stored.",
+      "serves": "R26 (model output is untrusted; only deterministic code writes to the shared record), R17/R18 (no claim of AGI, consciousness or emergence), and the record format of the collective cycle (claim, evidence, falsifier).",
+      "specification": {
+        "module_name": "record_check.py",
+        "functions": [
+          {
+            "signature": "def validate_record(obj: object) -> list[str]",
+            "behaviour": "Raises TypeError if obj is not a dict (a dict subclass is accepted). Otherwise returns a list of error codes, without duplicates, sorted in ascending str order; [] means valid. Required keys are exactly id, claim, evidence, falsifier. Codes: 'missing_key:<k>' for each absent required key; 'extra_key:<k>' for each other key (non-str keys rendered with repr). For each present key: 'bad_type:<k>' if id, claim or falsifier is not a str, or if evidence is not a list or any element is not a str; when bad_type applies no other check runs on that key. 'bad_id' if id does not fully match the regex [a-z0-9][a-z0-9-]{0,63}. 'empty:<k>' if claim or falsifier is empty after str.strip(), or if evidence is an empty list or any element is empty after strip. 'too_long:<k>' if claim or falsifier, or any evidence element, has more than 2000 characters. 'falsifier_equals_claim' if both are valid str and claim.strip().casefold() == falsifier.strip().casefold() and both are non-empty. 'forbidden_term:<t>' for each term t in {agi, conscious, consciousness, emergence, emergent} that occurs in claim as a whole word, case-insensitive (regex word boundaries \\b on both sides)."
+          },
+          {
+            "signature": "def canonical_record(obj: object) -> str",
+            "behaviour": "Calls validate_record(obj) (propagating its TypeError). If the error list is non-empty, raises ValueError whose message is the error codes joined by ','. Otherwise returns json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(',', ':')). Output is identical for dicts that are equal regardless of key insertion order; the input is not modified."
+          }
+        ],
+        "acceptance_examples": [
+          {"call": "validate_record({'id': 'r-1', 'claim': 'Harness H exits 0 on task T', 'evidence': ['run log line 12'], 'falsifier': 'a rerun with seed 1 exits non-zero'})", "expected": "[]"},
+          {"call": "validate_record({'id': 'r-1', 'claim': 'c', 'evidence': ['e']})", "expected": "['missing_key:falsifier']"},
+          {"call": "validate_record({'id': 'r-1', 'claim': 'c', 'evidence': ['e'], 'falsifier': 'f', 'score': 9})", "expected": "['extra_key:score']"},
+          {"call": "validate_record({'id': 'r-1', 'claim': 'c', 'evidence': [], 'falsifier': 'f'})", "expected": "['empty:evidence']"},
+          {"call": "validate_record({'id': 'r-1', 'claim': 'c', 'evidence': 'e', 'falsifier': 'f'})", "expected": "['bad_type:evidence']"},
+          {"call": "validate_record({'id': 'R 1', 'claim': 'c', 'evidence': ['e'], 'falsifier': 'f'})", "expected": "['bad_id']"},
+          {"call": "validate_record({'id': 'r-1', 'claim': '   ', 'evidence': ['e'], 'falsifier': 'f'})", "expected": "['empty:claim']"},
+          {"call": "validate_record({'id': 'r-1', 'claim': 'x' * 2001, 'evidence': ['e'], 'falsifier': 'f'})", "expected": "['too_long:claim']"},
+          {"call": "validate_record({'id': 'r-1', 'claim': 'x' * 2000, 'evidence': ['e'], 'falsifier': 'f'})", "expected": "[]"},
+          {"call": "validate_record({'id': 'r-1', 'claim': 'The collective shows Emergence and AGI', 'evidence': ['e'], 'falsifier': 'f'})", "expected": "['forbidden_term:agi', 'forbidden_term:emergence']"},
+          {"call": "validate_record({'id': 'r-1', 'claim': 'Emergency stop works', 'evidence': ['e'], 'falsifier': 'f'})", "expected": "[] (no whole-word match)"},
+          {"call": "validate_record({'id': 'r-1', 'claim': 'Tests pass', 'evidence': ['e'], 'falsifier': ' tests PASS '})", "expected": "['falsifier_equals_claim']"},
+          {"call": "validate_record({})", "expected": "['missing_key:claim', 'missing_key:evidence', 'missing_key:falsifier', 'missing_key:id']"},
+          {"call": "validate_record([1, 2])", "expected": "TypeError"},
+          {"call": "canonical_record({'falsifier': 'f', 'id': 'r-1', 'evidence': ['e'], 'claim': 'c'})", "expected": "'{\"claim\":\"c\",\"evidence\":[\"e\"],\"falsifier\":\"f\",\"id\":\"r-1\"}'"},
+          {"call": "canonical_record({'id': 'r-1', 'claim': 'c', 'evidence': []})", "expected": "ValueError with message 'empty:evidence,missing_key:falsifier'"}
+        ]
+      },
+      "estimated_lines": 90,
+      "risks": [
+        "Schema validity is not content validity: a record with a vacuous falsifier ('it could be wrong') passes every check; the module measures form only and must not be reported as checking claims (R9).",
+        "The forbidden-term list is easy to evade (e.g. 'emerges', 'sentient', 'self-aware', Unicode homoglyphs or zero-width characters) while all tests pass; the list is a floor, not a filter.",
+        "The falsifier_equals_claim check only catches exact matches after strip and casefold; trivial rewordings pass.",
+        "If the real record format chosen by the maintainer differs (extra fields such as author role or cycle number), the strict 'extra_key' rule rejects valid records, and tests written from this spec will still pass.",
+        "Regex word boundaries treat '_' and digits as word characters, so 'AGI_v2' is not matched; tests that only use spaces will not reveal this."
+      ],
+      "falsifier": "The project is not worth building if the maintainer fixes a record format whose fields differ from id, claim, evidence, falsifier, or decides records are stored in a form that already enforces a schema; it fails if any acceptance example gives a different list or exception, or if canonical_record returns different strings for two equal dicts built in different key orders."
+    }
+  ]
+}

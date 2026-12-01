@@ -1,0 +1,58 @@
+{
+  "body": {
+    "defects": [
+      {
+        "counterexample": "Falsifier 'Nothing would change my mind unless I decide otherwise' has 8 tokens and contains 'unless', so it passes. 'If the claim is wrong the claim is wrong' also passes. Both are unfalsifiable.",
+        "description": "Acceptance tests only show that the code matches its own word lists. Nothing measures whether the linter detects overclaiming, circularity or unfalsifiability. The only validity check is a falsifier needing 20 or more labelled records from the pilot, which do not exist yet. The marker list for 'observable' is so loose that it is nearly a test for the word 'if'.",
+        "id": "P2-B-1",
+        "severity": "major"
+      },
+      {
+        "counterexample": "claim 'Test T3 proves the bug is fixed' returns ['OVERCLAIM'] even though it is a precise, checkable statement. claim 'We make no claim of emergence' also returns ['OVERCLAIM'].",
+        "description": "False positives on legitimate engineering claims and hedges. 'proves' and 'certainly' are not in R17 or R18 but are flagged. Negation is flagged too. This pushes agents to drop honest hedging or the maintainer to disable the check.",
+        "id": "P2-B-2",
+        "severity": "major"
+      },
+      {
+        "counterexample": "claim 'Это доказывает' gives tokens [] and the code MISSING_CLAIM for a non-empty claim. A falsifier in Italian, 'se la run 5 fallisce il claim è falso', gets FALSIFIER_NOT_OBSERVABLE because no English marker occurs. 'emer\\u200bgence' (zero-width space inside) splits into 'emer' and 'gence' and escapes OVERCLAIM.",
+        "description": "The tokenizer treats every non-ASCII letter as a separator. Non-English text is reported as missing or as unobservable, which gives wrong error codes, and a zero-width or lookalike character evades the word list.",
+        "id": "P2-B-3",
+        "severity": "major"
+      },
+      {
+        "counterexample": "claim 'The verifier is deterministic', evidence 'verifier is deterministic' (without 'The') returns []. claim 'The collective emerges as general intelligence' returns [] because 'emerges' is not listed.",
+        "description": "The circularity check is defeated by adding or removing one token, and the word lists miss common forms.",
+        "id": "P2-B-4",
+        "severity": "minor"
+      },
+      {
+        "counterexample": "falsifier 'If x fails' has 3 tokens and is rejected as TOO_SHORT, while 'If it is wrong then it is wrong' (8 tokens, has 'if') is accepted.",
+        "description": "The 5-token minimum for a falsifier and the marker list are arbitrary thresholds with no stated basis, and they can be tuned until the 20-record check passes.",
+        "id": "P2-B-5",
+        "severity": "minor"
+      }
+    ],
+    "recommendation": "drop",
+    "reviewer": "B",
+    "target": "P2"
+  },
+  "call": {
+    "draft": "C-S.critic.json",
+    "model": "sonnet"
+  },
+  "claim": "It is a keyword filter whose correctness cannot be measured by tests written from its specification, so green tests would be read as assurance the module does not give. It is also trivially gameable by the agents it gates, which sit close to R10 in that they can learn the word list from rejections.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "The review is wrong if the labelled-record check described in the proposal's own falsifier shows that the linter misses fewer than half of the maintainer's defects and flags fewer than a quarter of acceptable records, with codes the maintainer finds actionable.",
+  "hash": "c7bf09494d679a9b8fb15b439e03af451c98d0bbd4802e19929b33213dda5888",
+  "id": "P0/c1/review-02",
+  "parents": [
+    "P0/c1/proposal-03"
+  ],
+  "schema_version": 0,
+  "seat": "C-S",
+  "seq": 21,
+  "status": "proposed",
+  "task_id": "P0",
+  "type": "review"
+}

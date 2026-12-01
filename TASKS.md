@@ -1,0 +1,61 @@
+# Task register
+
+The work items of the open phase and of the next one; later phases are in
+[`ROADMAP.md`](ROADMAP.md) and are detailed when the gate before them is passed. Code is
+written only for a task listed here
+([coding standards](docs/engineering/05-coding-standards.md) §1).
+
+Status values: `todo`, `in progress`, `done`, `blocked`, `dropped`, and `waiting` for a gate
+or a decision that awaits the maintainer. A task is not started while something it depends
+on is not `done`. The structural tests check this file.
+
+## Phase 0 — Foundation
+
+| ID | Task | Depends on | Done when | Status |
+|---|---|---|---|---|
+| T0.1 | Propose the charter | — | `CHARTER.md` is the root commit on `main` | done |
+| T0.2 | Create the repository scaffold | T0.1 | the layout of charter §7.1 exists and `uv sync --locked` succeeds | done |
+| T0.3 | Write the scientific documentation | T0.1 | `docs/science/` covers evidence, hypotheses, method and experiment plan, with references | done |
+| T0.4 | Write the engineering documentation | T0.1 | `docs/engineering/` covers architecture, record store, cycle protocol, security and budget, coding standards, and the decision records exist | done |
+| T0.5 | Propose `PREREG-E0` | T0.3, T0.4 | `prereg/PREREG-E0.md` follows the charter's Appendix B as far as it applies and lists its open points | done |
+| T0.6 | Write the roadmap and this register | T0.3, T0.4, T0.5 | `ROADMAP.md` and `TASKS.md` exist and are consistent with the charter | done |
+| T0.7 | Add structural tests for the mechanical rules of the charter | T0.2, T0.3, T0.4, T0.5, T0.6 | ruff, black, mypy for Linux and Windows, and pytest pass; every check has a companion that fails on a violation | done |
+| G0 | The maintainer adopts the charter | T0.2, T0.3, T0.4, T0.5, T0.6, T0.7 | ledger line with the confirmed values of charter §10; foundation branch merged into `main` | waiting |
+| G1 | The maintainer approves `PREREG-E0` | G0 | its hash is in `prereg/LOCK` and in the ledger | waiting |
+
+## Pilot P0 — one exploratory cycle, outside the sequence of gates
+
+Requested by the maintainer on 2026-11-29. It admits nothing and replaces no gate (charter
+R2, R27). Plan, report and artifacts: [`reports/PILOT-P0-PLAN.md`](reports/PILOT-P0-PLAN.md),
+[`reports/REPORT-P0.md`](reports/REPORT-P0.md), [`artifacts/P0/`](artifacts/P0/README.md).
+
+| ID | Task | Depends on | Done when | Status |
+|---|---|---|---|---|
+| T0.8 | Run pilot P0 and report | T0.7 | the plan is fixed before the run; the report lists every agent run, every deviation and the corrections proposed; the artifacts are stored and their event chain verifies | done |
+| T0.9 | The maintainer decides on the corrections C1–C9 of `REPORT-P0` | T0.8 | a ledger line accepts, changes or rejects each correction | waiting |
+| T0.10 | Apply the accepted corrections to the documents | T0.9 | the documents named in `REPORT-P0` §6 carry the accepted changes and the checks pass | todo |
+
+## Phase 1 — E0, harness soundness
+
+No model is called and nothing is spent in this phase. Check and probe numbers refer to
+[`PREREG-E0`](prereg/PREREG-E0.md) §4.
+
+| ID | Task | Depends on | Done when | Status |
+|---|---|---|---|---|
+| T1.1 | Choose the sandbox mechanism on the maintainer's WSL2 | G1 | a mechanism passes P1–P13 in a prototype; the choice is a decision record | todo |
+| T1.2 | Build the sandbox runner and the stub sandbox | T1.1 | every fixture submission gets its expected category; the stub has the same interface | todo |
+| T1.3 | Build the verifier and the task loader | T1.2 | the process model of ADR-0002 is in place; V1–V3 pass on the calibration material | todo |
+| T1.4 | Write the in-house fixtures and shared submissions | G1 | twelve tasks with reference and wrong solutions; null, limit and probe submissions | todo |
+| T1.5 | Build the budget meter, the member interface and the stub member | G1 | V8 passes | todo |
+| T1.6 | Build the statistics module | G1 | V9 passes | todo |
+| T1.7 | Load the calibration instrument | T1.3 | licence confirmed; eligible tasks converted and counted; calibration part runs | todo |
+| T1.8 | Build the runner and the artifact writer | T1.3, T1.5 | V10 passes on the calibration material | todo |
+| T1.9 | Acceptance run and `REPORT-E0` | T1.2, T1.3, T1.4, T1.5, T1.6, T1.7, T1.8 | two independent executions; report with every attempt | todo |
+| T1.10 | Independent review of E0 | T1.9 | review note with the reviewer's probes (V7) and the charter's Appendix C | todo |
+| G2 | The maintainer records the decision on E0 | T1.10 | ledger line | waiting |
+
+## Phase 2 — E1, baselines (outline)
+
+Detailed when G2 is passed. In order: choice of members and admission suite with the
+maintainer; `PREREG-E1` with price table, budget and cap; member adapters; baselines A, B
+and C with the selection rule; calibration; held-out run; report; review; decision.

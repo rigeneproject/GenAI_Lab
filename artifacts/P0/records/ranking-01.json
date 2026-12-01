@@ -1,0 +1,37 @@
+{
+  "body": {
+    "ranking": [
+      {
+        "proposal": "P4",
+        "rank": 1,
+        "reason": "Its listed known answers pin the numerical core at 1e-6, including unequal group sizes in both arm orders, and its constant is the standard normal quantile, so they can be checked against published tables and standard statistics software and not only against a second program written for the purpose; my hand recomputation of the values the author derived by hand agrees within that tolerance. It serves the statistical rule and the statistics part of the first experiment exactly as P1 does, in about 70 lines, and what remains is minor: no exact-threshold example in the Y direction, no verdict example close to a zero lower bound, and a 'serves' text that stretches to the cycle's selection step."
+      },
+      {
+        "proposal": "P1",
+        "rank": 2,
+        "reason": "Same function and same use, with the better verdict examples (exact threshold in both directions, the neighbour just below it, a pair on either side of a zero lower bound), but its numeric examples at 1e-4 and 1e-3 do not separate the specified z = 1.96 from 1.959964 and give no interval value for unequal group sizes, so the numerical core is pinned only by a reference program written for the purpose. Its z = 1.96 departs from standard statistics software from the sixth decimal on, and building it beside P4 would give the project two rules that disagree there."
+      }
+    ],
+    "vetoes": []
+  },
+  "call": {
+    "draft": "D-1.director.json",
+    "model": "fable"
+  },
+  "claim": "first choice: P4",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "P4 was the wrong first choice if the build shows any of these. (a) A module written from P4's specification alone and an independently written reference using Z = 1.959963984540054 agree with each other within 1e-9 but miss an expected value listed in P4 by more than its 1e-6 tolerance: the listed known answers, my main reason for preferring P4, would then be wrong. (b) Two modules written independently from the specification return different verdicts or raise different exceptions for some input on a grid of at least 200 count quadruples (group sizes from 1 to 1000000, equal and unequal) or on the listed invalid calls: the specification would then be too loose to test from. (c) The built module passes every example listed in P4 and still returns a verdict that contradicts the specification's own rule on a case that only P1 lists (100000/1000000 against 150000/1000000, 149999/1000000 against 100000/1000000, 65/100 against 50/100, 63/100 against 50/100; by the rule these are 'Y_BETTER', 'NOT_ESTABLISHED', 'X_BETTER' and 'NOT_ESTABLISHED' in that order): P1's examples would then have been the better guard. (d) Meeting the specification takes more than 150 lines or anything outside the standard library.",
+  "hash": "beea146cc1b39ec28c9fbdc382de8d120c734923bd008ee7a4b4c87af08d9930",
+  "id": "P0/c1/ranking-01",
+  "parents": [
+    "P0/c1/revision-03",
+    "P0/c1/revision-02"
+  ],
+  "schema_version": 0,
+  "seat": "D-1",
+  "seq": 53,
+  "status": "proposed",
+  "task_id": "P0",
+  "type": "ranking"
+}

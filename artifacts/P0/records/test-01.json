@@ -1,0 +1,41 @@
+{
+  "body": {
+    "files": {
+      "test_member.py": {
+        "lines": 289,
+        "sha256": "67e007250398ab464a3514a17c71fba3d8a6d2a46168d89448c151986b6fa75f"
+      }
+    },
+    "summary": {
+      "assumptions": [
+        "Test count includes parametrized cases (55 test functions, 74 collected cases).",
+        "The module constants Z and MIN_DIFF are accessible as decision_rule.Z and decision_rule.MIN_DIFF, since the specification names them as module constants.",
+        "'Literal 0.0' and 'literal 1.0' are checked as float values equal to 0.0 / 1.0; identity of the float object is not tested.",
+        "Only exception types are tested, not messages, since the specification states no messages; therefore the relative order of the two ValueError checks (n < 1 vs k range) is not distinguishable and is not tested.",
+        "Extra known answers beyond the acceptance examples are derived from stated properties (complement symmetry, swap symmetry, ordering), the stated formulas, or by symmetry from acceptance examples (e.g. verdict(100000,1000000,150000,1000000) == 'Y_BETTER' as the mirror of example 14).",
+        "Tolerances: 1e-6 for acceptance examples and 1e-12 for symmetry properties, as stated; the formula-consistency test for newcombe_difference uses 1e-12 against values computed from the module's own wilson_interval."
+      ],
+      "claim": "If the tests pass, decision_rule exposes Z and MIN_DIFF with the stated values; wilson_interval reproduces the stated Wilson intervals, the exact 0.0/1.0 endpoints, the strict interior ordering and complement symmetry, and validates type before value in the stated order (k type, n type, then values); newcombe_difference reproduces the stated Newcombe intervals, is consistent with the stated formula over wilson_interval, satisfies ordering and swap symmetry, and validates arm 1 completely before arm 2; verdict returns X_BETTER / Y_BETTER / NOT_ESTABLISHED for all acceptance examples, including the exact-5-point case that a float comparison or the interval-above-5-points reading would get wrong, and raises as newcombe_difference does.",
+      "falsifier": "An implementation that checks n < 1 after the k range check (indistinguishable because both raise ValueError), or one whose verdict uses a threshold slightly below 5 points (e.g. D >= Fraction(49, 1000)) when the interval excludes zero, would not be caught, since no case has an exact observed difference between 4.9 and 5 points with an interval that excludes zero.",
+      "test_file": "test_member.py",
+      "tests": 74
+    }
+  },
+  "call": {
+    "draft": "work/T/summary.json",
+    "model": "opus"
+  },
+  "claim": "If the tests pass, decision_rule exposes Z and MIN_DIFF with the stated values; wilson_interval reproduces the stated Wilson intervals, the exact 0.0/1.0 endpoints, the strict interior ordering and complement symmetry, and validates type before value in the stated order (k type, n type, then values); newcombe_difference reproduces the stated Newcombe intervals, is consistent with the stated formula over wilson_interval, satisfies ordering and swap symmetry, and validates arm 1 completely before arm 2; verdict returns X_BETTER / Y_BETTER / NOT_ESTABLISHED for all acceptance examples, including the exact-5-point case that a float comparison or the interval-above-5-points reading would get wrong, and raises as newcombe_difference does.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "An implementation that checks n < 1 after the k range check (indistinguishable because both raise ValueError), or one whose verdict uses a threshold slightly below 5 points (e.g. D >= Fraction(49, 1000)) when the interval excludes zero, would not be caught, since no case has an exact observed difference between 4.9 and 5 points with an interval that excludes zero.",
+  "hash": "2a3e6c6c10a3c1281c1a0f4559b90f6f2d26e33c5c11e994068cb353d20adcdf",
+  "id": "P0/c1/test-01",
+  "parents": [],
+  "schema_version": 0,
+  "seat": "T",
+  "seq": 72,
+  "status": "proposed",
+  "task_id": "P0",
+  "type": "test"
+}

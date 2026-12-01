@@ -1,0 +1,137 @@
+{
+  "assumptions": "No code was run in this seat; numeric checks were done by hand to about 1e-6 and are marked approximate where they matter. I assume the first experiment compares a collective and a single agent on the same task set unless a proposal says otherwise, because the pilot brief does not say the tasks differ per arm. I read 'the 95 % interval of the difference' as a two-sided interval for a difference of two proportions.",
+  "reviews": [
+    {
+      "target": "P1",
+      "defects": [
+        {
+          "severity": "major",
+          "description": "The headline requirement (the size test uses integers only, never floats) is not protected by any acceptance example. The two boundary examples pass with a naive float implementation too.",
+          "counterexample": "compare_rates(5500, 10000, 5000, 10000): in IEEE doubles 0.55 - 0.5 = 0.050000000000000044, which is >= 0.05, so a float implementation also returns 'X_better'. compare_rates(5499, ...) gives 0.0499 in floats as well. A float version passes all 17 examples while violating the spec. A discriminating case is one like P4's 150000/1000000 vs 100000/1000000, where floats give 0.04999999999999999."
+        },
+        {
+          "severity": "major",
+          "description": "The falsifier contradicts the spec. It asks for agreement with a reference Newcombe implementation to 1e-6, but the spec fixes z = 1.96. Reference packages use z = norm.ppf(0.975) = 1.959964. The two differ by about 3.6e-5, which moves a Wilson bound by about 5e-6. The acceptance examples use tolerance 1e-3, so the two tolerances disagree.",
+          "counterexample": "wilson_interval(5, 10): upper is about 0.763420 with z = 1.96 and 0.763407 with z = 1.959964. A correct implementation of the spec fails the falsifier's 1e-6 check on the very first grid point."
+        },
+        {
+          "severity": "major",
+          "description": "Every example with a numeric interval or a verdict uses equal group sizes (10/10, 100/100, 10000/10000). An implementation that uses nx for both arms, or swaps nx and ny in one place, passes all of them. No verdict example lies near the lower = 0 boundary, so an interval that is a few percent too wide or too narrow also passes.",
+          "counterexample": "compare_rates(65, 100, 50, 100): the correct lower bound is about +0.013, so 'X_better'. A z of 2.1 or a wider interval flips it and no listed example detects that. Unequal n, such as compare_rates(30, 40, 20, 100), is never tested."
+        },
+        {
+          "severity": "minor",
+          "description": "The order of validation between the two arms and between TypeError and ValueError is unspecified, so tests written from the spec alone can disagree with the code.",
+          "counterexample": "compare_rates(11, 10, 3.0, 10): the first arm gives ValueError and the second gives TypeError. Which is raised is not defined. The same applies to compare_rates(3.0, 0, 3, 10)."
+        },
+        {
+          "severity": "minor",
+          "description": "The spec says the lower bound is exactly 0.0 when successes == 0, but also gives the formula max(0.0, centre-half). Mathematically centre-half is 0 there. In floating point it can be +1e-17, so the formula and the exact-value rule can disagree unless a special case is added. The spec states both without saying which wins.",
+          "counterexample": "wilson_interval(0, 10)[0] computed only by the formula may return 1.1e-17, not 0.0. The spec's special-case sentence resolves it, but a reader implementing only the formula would fail the test."
+        }
+      ],
+      "strongest_objection": "The module fixes an independent-samples interval before the experiment design exists. If the first experiment gives the same tasks to the collective and to the single agent (the natural design for 'same resources'), the data are paired and this verdict is valid-looking but wrong, with every test green. The proposal's own falsifier admits it. The value to the lab is therefore conditional on a design decision not yet made. It also duplicates P4 (same Wilson and Newcombe functions) with weaker tests.",
+      "recommendation": "revise",
+      "falsifier": "The review is wrong if the first experiment is specified with independent task samples per arm, and if the float and int implementations are shown to differ on a listed example. The 1e-6 objection is wrong if the reference implementation is configured with z = 1.96 exactly."
+    },
+    {
+      "target": "P2",
+      "defects": [
+        {
+          "severity": "major",
+          "description": "Acceptance tests only show that the code matches its own word lists. Nothing measures whether the linter detects overclaiming, circularity or unfalsifiability. The only validity check is a falsifier needing 20 or more labelled records from the pilot, which do not exist yet. The marker list for 'observable' is so loose that it is nearly a test for the word 'if'.",
+          "counterexample": "Falsifier 'Nothing would change my mind unless I decide otherwise' has 8 tokens and contains 'unless', so it passes. 'If the claim is wrong the claim is wrong' also passes. Both are unfalsifiable."
+        },
+        {
+          "severity": "major",
+          "description": "False positives on legitimate engineering claims and hedges. 'proves' and 'certainly' are not in R17 or R18 but are flagged. Negation is flagged too. This pushes agents to drop honest hedging or the maintainer to disable the check.",
+          "counterexample": "claim 'Test T3 proves the bug is fixed' returns ['OVERCLAIM'] even though it is a precise, checkable statement. claim 'We make no claim of emergence' also returns ['OVERCLAIM']."
+        },
+        {
+          "severity": "major",
+          "description": "The tokenizer treats every non-ASCII letter as a separator. Non-English text is reported as missing or as unobservable, which gives wrong error codes, and a zero-width or lookalike character evades the word list.",
+          "counterexample": "claim 'Это доказывает' gives tokens [] and the code MISSING_CLAIM for a non-empty claim. A falsifier in Italian, 'se la run 5 fallisce il claim è falso', gets FALSIFIER_NOT_OBSERVABLE because no English marker occurs. 'emer\\u200bgence' (zero-width space inside) splits into 'emer' and 'gence' and escapes OVERCLAIM."
+        },
+        {
+          "severity": "minor",
+          "description": "The circularity check is defeated by adding or removing one token, and the word lists miss common forms.",
+          "counterexample": "claim 'The verifier is deterministic', evidence 'verifier is deterministic' (without 'The') returns []. claim 'The collective emerges as general intelligence' returns [] because 'emerges' is not listed."
+        },
+        {
+          "severity": "minor",
+          "description": "The 5-token minimum for a falsifier and the marker list are arbitrary thresholds with no stated basis, and they can be tuned until the 20-record check passes.",
+          "counterexample": "falsifier 'If x fails' has 3 tokens and is rejected as TOO_SHORT, while 'If it is wrong then it is wrong' (8 tokens, has 'if') is accepted."
+        }
+      ],
+      "strongest_objection": "It is a keyword filter whose correctness cannot be measured by tests written from its specification, so green tests would be read as assurance the module does not give. It is also trivially gameable by the agents it gates, which sit close to R10 in that they can learn the word list from rejections.",
+      "recommendation": "drop",
+      "falsifier": "The review is wrong if the labelled-record check described in the proposal's own falsifier shows that the linter misses fewer than half of the maintainer's defects and flags fewer than a quarter of acceptable records, with codes the maintainer finds actionable."
+    },
+    {
+      "target": "P3",
+      "defects": [
+        {
+          "severity": "major",
+          "description": "The schema adds decisions the charter does not contain: a required 'id' with a regex, evidence as a list of strings, a 2000-character limit, and a strict ban on extra keys. The charter and the pilot cycle describe a record as claim, evidence and falsifier. A record in that form is rejected.",
+          "counterexample": "validate_record({'claim': 'c', 'evidence': ['e'], 'falsifier': 'f'}) returns ['missing_key:id']. validate_record({'id': 'r-1', 'claim': 'c', 'evidence': 'run log line 12', 'falsifier': 'f'}) returns ['bad_type:evidence'] although the evidence is a plain statement."
+        },
+        {
+          "severity": "major",
+          "description": "The gate accepts vacuous content, so green output can be read as validity. All the 'valid' examples use one-character fields.",
+          "counterexample": "validate_record({'id': 'r-1', 'claim': 'c', 'evidence': ['e'], 'falsifier': 'f'}) returns [] (the spec's own example). A falsifier of 'f' or 'it could be wrong' passes."
+        },
+        {
+          "severity": "major",
+          "description": "canonical_record is not canonical for strings that cannot be stored. A lone surrogate passes validation, and ensure_ascii=False emits it, so encoding the result to UTF-8 later fails. Unicode normalisation forms also give different strings for visually equal records, which weakens the 'canonical' claim.",
+          "counterexample": "claim '\\ud800' is a non-empty str, so validate_record returns []. canonical_record returns a str that raises UnicodeEncodeError on .encode('utf-8'). 'e\\u0301' and '\\u00e9' give different outputs."
+        },
+        {
+          "severity": "minor",
+          "description": "The forbidden-term check flags negated or hedged use and misses trivial variants. It applies to 'claim' only, not to evidence or falsifier.",
+          "counterexample": "claim 'No emergence was observed' returns ['forbidden_term:emergence']. claim 'AGI_v2 passes' is not matched because '_' is a word character. claim 'The collective emerges' passes."
+        },
+        {
+          "severity": "minor",
+          "description": "The statement that no other check runs on a key with bad_type leaves the rendering of non-str keys and repeated codes loosely defined. The comparison is also sensitive to internal whitespace.",
+          "counterexample": "claim 'Tests  pass' (two spaces) and falsifier 'Tests pass' do not give 'falsifier_equals_claim'. A dict with keys 1 and '1' both give 'extra_key:1' under repr/str rendering, so the code is ambiguous."
+        }
+      ],
+      "strongest_objection": "It fixes a record format that the charter has not fixed, and it enforces form only. The first conflict with the maintainer's real format makes it dead code or a blocker, and tests written from this spec cannot detect that. R20 (build only what an experiment needs) is not met until a protocol exists that uses it.",
+      "recommendation": "revise",
+      "falsifier": "The review is wrong if the maintainer confirms id, claim, evidence (list of strings) and falsifier as the record format, and no surrogate or normalisation case occurs in the stored records."
+    },
+    {
+      "target": "P4",
+      "defects": [
+        {
+          "severity": "major",
+          "description": "The optional parameter min_diff_pp reintroduces the freedom the claim says is removed. The threshold can be chosen after the data are seen, which contradicts 'fixes the interval method and the boundary arithmetic in code'. The claim is stated as if the 5-point rule were fixed.",
+          "counterexample": "is_better(520000, 1000000, 500000, 1000000) is False by default, and is_better(520000, 1000000, 500000, 1000000, min_diff_pp=2) is True. The caller picks whichever value gives the wanted answer."
+        },
+        {
+          "severity": "major",
+          "description": "All newcombe_difference and is_better examples use equal group sizes, and newcombe_difference(5,10,5,10) is symmetric in the two arms. An implementation that uses n1 for both arms, or swaps n1 and n2 in the Wilson call, passes every acceptance example. The symmetry property in the spec does not catch it either, because swapping arms is applied consistently.",
+          "counterexample": "newcombe_difference(30, 40, 20, 100) is never tested. A version that computes the second Wilson interval with n1 gives wrong bounds and passes all listed examples."
+        },
+        {
+          "severity": "major",
+          "description": "The spec promises exact boundary values (lower == 0.0 when k = 0, upper == 1.0 when k = n), but the formula plus clamp does not guarantee it. Clamping only fixes a result that overshoots. If centre-half comes out as +1e-17, or centre+half as 0.9999999999999999, the exactness test fails for a faithful implementation.",
+          "counterexample": "wilson_interval(10, 10)[1] may be 0.9999999999999999 and wilson_interval(0, 10)[0] may be 1e-17. P1 avoids this with an explicit special case; P4 does not."
+        },
+        {
+          "severity": "minor",
+          "description": "is_better returns a bool for X-better only. 'Y is better' and 'not established' both give False, which invites reading False as 'equal'. A Y-better test requires swapped arguments, and the module cannot report the three-way outcome the rule implies.",
+          "counterexample": "is_better(50, 100, 90, 100) returns False, the same as is_better(52, 100, 50, 100)."
+        },
+        {
+          "severity": "minor",
+          "description": "Validation order between the count arguments and min_diff_pp is unspecified.",
+          "counterexample": "is_better(11, 10, 3, 10, min_diff_pp=5.0): ValueError from the counts or TypeError from the threshold?"
+        }
+      ],
+      "strongest_objection": "It hard-codes an independent-samples interval, so if the first experiment gives both arms the same tasks the verdict is wrong while all tests pass, and the min_diff_pp parameter means the 'fixed rule' can still be changed after seeing data. The fixes are small, but as specified the main claim of the proposal is not true.",
+      "recommendation": "keep",
+      "falsifier": "The review is wrong if min_diff_pp is removed or made a module constant, an unequal-n example is added, and a hand-checked reference value (for example newcombe_difference(30, 40, 20, 100)) agrees with the code to 1e-6. It is also wrong if the first experiment uses independent task samples."
+    }
+  ]
+}

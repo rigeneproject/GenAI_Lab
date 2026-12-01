@@ -1,0 +1,37 @@
+{
+  "body": {
+    "change": "In the brief for generators, critics and directors, add a verbatim excerpt (a fixed list of charter sections: rules that fix a design or statistical choice, here section 6 and R9, R10, R20, R26, R27). Add one required field to the proposal record, 'charter_dependencies': the list of charter statements the project assumes, each quoted. The orchestrator, by a deterministic string check against the excerpt, rejects a proposal whose list is empty or quotes text that is not in the charter. Nothing else is added: no new seat and no new phase.",
+    "evidence": [
+      "event 15",
+      "event 31",
+      "event 62",
+      "P0/c1/review-01",
+      "P0/c1/review-04",
+      "P0/c1/revision-02",
+      "P0/c1/revision-03",
+      "P0/c1/ranking-01",
+      "P0/c1/ranking-02"
+    ],
+    "expected_effect": "A project whose core assumption contradicts a stated charter decision is caught in phase 1 or 2 instead of being recorded as an open question in a falsifier. Directors rank on the real charter, not on a guess.",
+    "observation": "The charter's design (paired bootstrap over tasks, section 6) contradicts the independent-samples Newcombe interval that all four proposals centred on (P1, P4). The brief quoted the statistical rule but not the test. Reviewer C-S found the conflict without the charter text and the falsifiers of P1 and P4 name it. Both directors treated 'independent or paired' as an open maintainer decision because they lacked the text. The module that was built, selected and verified (58 lines, 74 plus 29 tests all green) may therefore never be called. Green tests cannot reveal this (S5).",
+    "test": "In the next run, count the proposals and rankings whose falsifier or ranking text names a design question that the quoted excerpt already settles. The target is zero. Also count proposals rejected by the string check for an invalid dependency quote, to confirm that the check does something.",
+    "title": "Quote the charter's fixed design decisions in the seat brief and require each proposal to list its charter dependencies"
+  },
+  "call": {
+    "draft": "R-S.retro.json",
+    "model": "sonnet"
+  },
+  "claim": "In the brief for generators, critics and directors, add a verbatim excerpt (a fixed list of charter sections: rules that fix a design or statistical choice, here section 6 and R9, R10, R20, R26, R27). Add one required field to the proposal record, 'charter_dependencies': the list of charter statements the project assumes, each quoted. The orchestrator, by a deterministic string check against the excerpt, rejects a proposal whose list is empty or quotes text that is not in the charter. Nothing else is added: no new seat and no new phase.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "Seats given the excerpt still select a project that contradicts a charter decision, or the dependency lists are filled with generic quotes that constrain nothing (all proposals list the same quotes). Then the change only lengthens the brief.",
+  "hash": "37f578fff22b3ff4c58ca26540c04c473c1dbdd870b3c0515d0a8044bf0a8aba",
+  "id": "P0/c1/retrospective-01",
+  "parents": [],
+  "schema_version": 0,
+  "seat": "R-S",
+  "seq": 107,
+  "status": "proposed",
+  "task_id": "P0",
+  "type": "retrospective"
+}

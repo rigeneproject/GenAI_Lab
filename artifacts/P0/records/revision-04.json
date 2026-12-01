@@ -1,0 +1,90 @@
+{
+  "body": {
+    "reason": "The reviewers' central objection holds: the module would check wording, not the epistemic properties it is named after (falsifiability, non-circularity, modesty), so a clean result would be read as assurance the module cannot give (H4), and a rejected record would tell the maintainer the wrong thing to fix (H3). Every repair either needs a judgement of meaning, which R9 and R26 forbid to a model and which a word list cannot supply, or adds language handling and thresholds that make the module larger and still easy to game by the agents it gates. The record format is also not yet decided by the maintainer, and the first planned experiment does not need it (R20, R27). P1 serves the planned first experiment directly and is the better use of the pilot.",
+    "responses": [
+      {
+        "decision": "accepted",
+        "defect": "P2-A-1",
+        "note": "A good concrete falsifier without a listed marker word is flagged as 'not observable', so the code names a property the check does not test."
+      },
+      {
+        "decision": "accepted",
+        "defect": "P2-A-2",
+        "note": "Common hedging words in the marker list let an unfalsifiable falsifier pass, so a pass can be mistaken for epistemic quality."
+      },
+      {
+        "decision": "accepted",
+        "defect": "P2-A-3",
+        "note": "OVERCLAIM fires on mention of a word, so it penalises honest negative reports that the laboratory wants."
+      },
+      {
+        "decision": "accepted",
+        "defect": "P2-A-4",
+        "note": "The word list is both under-inclusive (inflections, synonyms) and over-inclusive (words the charter does not name), and the specification gave no basis for it."
+      },
+      {
+        "decision": "accepted",
+        "defect": "P2-A-5",
+        "note": "Treating non-ASCII letters as separators allows homoglyph and invisible-character evasion that the risks did not mention."
+      },
+      {
+        "decision": "accepted",
+        "defect": "P2-A-6",
+        "note": "The record format is not yet fixed by the maintainer and nothing in the first planned experiment needs it, so the proposal fixes a choice early and adds code the experiment does not need (R20, R27)."
+      },
+      {
+        "decision": "accepted",
+        "defect": "P2-A-7",
+        "note": "The falsifier relied on maintainer labels with no stated criteria, so its thresholds measure an undefined standard."
+      },
+      {
+        "decision": "accepted",
+        "defect": "P2-B-1",
+        "note": "Tests written from the specification can only show that the code matches its own word lists, not that it detects overclaiming, circularity or unfalsifiability."
+      },
+      {
+        "decision": "accepted",
+        "defect": "P2-B-2",
+        "note": "Precise, checkable claims and negated hedges are flagged, which pushes agents away from honest hedging or the maintainer toward disabling the check."
+      },
+      {
+        "decision": "accepted",
+        "defect": "P2-B-3",
+        "note": "Non-English records get wrong codes and zero-width characters evade the list, which is a misleading failure mode for a gate."
+      },
+      {
+        "decision": "accepted",
+        "defect": "P2-B-4",
+        "note": "The circularity check is defeated by adding or removing one token, and the word lists miss common forms."
+      },
+      {
+        "decision": "accepted",
+        "defect": "P2-B-5",
+        "note": "The 5-token minimum and the marker list are arbitrary thresholds that could be tuned until the validation check passes."
+      }
+    ],
+    "revises": "P2",
+    "withdrawn": true
+  },
+  "call": {
+    "draft": "G-H.reviser.json",
+    "model": "sonnet"
+  },
+  "claim": "The reviewers' central objection holds: the module would check wording, not the epistemic properties it is named after (falsifiability, non-circularity, modesty), so a clean result would be read as assurance the module cannot give (H4), and a rejected record would tell the maintainer the wrong thing to fix (H3). Every repair either needs a judgement of meaning, which R9 and R26 forbid to a model and which a word list cannot supply, or adds language handling and thresholds that make the module larger and still easy to game by the agents it gates. The record format is also not yet decided by the maintainer, and the first planned experiment does not need it (R20, R27). P1 serves the planned first experiment directly and is the better use of the pilot.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "",
+  "hash": "b45d7d0c7802612490b30ace0638ae20c7a5a0c631e989e04cf2672fa716e714",
+  "id": "P0/c1/revision-04",
+  "parents": [
+    "P0/c1/proposal-03",
+    "P0/c1/review-06",
+    "P0/c1/review-02"
+  ],
+  "schema_version": 0,
+  "seat": "G-H",
+  "seq": 42,
+  "status": "withdrawn",
+  "task_id": "P0",
+  "type": "revision"
+}

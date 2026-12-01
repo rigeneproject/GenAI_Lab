@@ -1,0 +1,64 @@
+{
+  "body": {
+    "defects": [
+      {
+        "counterexample": "is_better(520000, 1000000, 500000, 1000000) gives False, while is_better(520000, 1000000, 500000, 1000000, min_diff_pp=2) gives True on the same data.",
+        "description": "H4: the parameter min_diff_pp reintroduces the post-hoc freedom the module is meant to remove. The project rule fixes 5 points; exposing the threshold lets a caller choose it after seeing the data, and the value 0 makes condition (b) almost vacuous.",
+        "id": "P4-A-1",
+        "severity": "major"
+      },
+      {
+        "counterexample": "is_better(0, 10, 10, 10) gives False (Y is clearly better), and is_better(5, 10, 5, 10) gives False (no evidence either way). The outputs are identical.",
+        "description": "H3 and H5: a bare boolean merges 'Y is better', 'not established' and 'no difference', and the spec does not warn that False must not be read as 'equal' or 'not worse'. Readers of a report cannot tell these cases apart.",
+        "id": "P4-A-2",
+        "severity": "major"
+      },
+      {
+        "counterexample": "is_better(150000, 1000000, 100000, 1000000) gives True with an observed difference of exactly 0.05. Under the other reading, the lower bound of about 0.0491 is below 0.05, so the result would be False.",
+        "description": "H2: the spec settles the ambiguous project rule by testing the observed difference against 5 points rather than requiring the interval to lie above 5 points, and it does not mention the alternative reading or ask the maintainer to fix it (R27).",
+        "id": "P4-A-3",
+        "severity": "major"
+      },
+      {
+        "counterexample": "For k = 0, centre and half are equal in exact arithmetic but are computed by different float paths (one through sqrt). A literal implementation may return about 1e-17 for some n and fail the 'exactly 0.0' test.",
+        "description": "'lower == 0.0 exactly (after clamping)' for k = 0 does not follow from the stated formula. The clamp to [0, 1] does not turn a tiny positive rounding residue of centre - half into 0.0, so the guarantee requires an unstated special case.",
+        "id": "P4-A-4",
+        "severity": "minor"
+      },
+      {
+        "counterexample": "is_better(5.0, 10, 5, 10, min_diff_pp=101) gives TypeError (count first) or ValueError (min_diff_pp first).",
+        "description": "The validation order inside is_better between the count arguments and min_diff_pp is unspecified.",
+        "id": "P4-A-5",
+        "severity": "minor"
+      },
+      {
+        "counterexample": "wilson_interval(5, 10) gives a lower bound of 0.236593 here and about 0.236591 with z = 1.96.",
+        "description": "The proposal cites R9 (the verifier certifies correctness), but a significance verdict certifies nothing about correctness. It also duplicates the other rate-comparison proposal and uses a different z (1.959963984540054 against 1.96), so building both would give two 'project rules' that disagree in the sixth decimal.",
+        "id": "P4-A-6",
+        "severity": "minor"
+      }
+    ],
+    "recommendation": "revise",
+    "reviewer": "A",
+    "target": "P4"
+  },
+  "call": {
+    "draft": "C-H.critic.json",
+    "model": "opus"
+  },
+  "claim": "A tunable threshold and a one-sided boolean turn a fixed decision rule back into an adjustable one. A False is also easily read as 'no difference', which is the overclaiming of absence that the rule should prevent.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "This review is wrong if the module is only ever called through a fixed wrapper that hard-codes min_diff_pp = 5, reports both directions, and labels False as 'not established', with the maintainer having fixed 'difference' to mean the observed difference. The three major defects would then not reach any reader.",
+  "hash": "8d1db0200edee459a642b717c7a023ffa78a8723b76e01439dce601970fddb18",
+  "id": "P0/c1/review-08",
+  "parents": [
+    "P0/c1/proposal-01"
+  ],
+  "schema_version": 0,
+  "seat": "C-H",
+  "seq": 28,
+  "status": "proposed",
+  "task_id": "P0",
+  "type": "review"
+}

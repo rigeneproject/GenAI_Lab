@@ -1,0 +1,58 @@
+{
+  "body": {
+    "defects": [
+      {
+        "counterexample": "is_better(520000, 1000000, 500000, 1000000) is False by default, and is_better(520000, 1000000, 500000, 1000000, min_diff_pp=2) is True. The caller picks whichever value gives the wanted answer.",
+        "description": "The optional parameter min_diff_pp reintroduces the freedom the claim says is removed. The threshold can be chosen after the data are seen, which contradicts 'fixes the interval method and the boundary arithmetic in code'. The claim is stated as if the 5-point rule were fixed.",
+        "id": "P4-B-1",
+        "severity": "major"
+      },
+      {
+        "counterexample": "newcombe_difference(30, 40, 20, 100) is never tested. A version that computes the second Wilson interval with n1 gives wrong bounds and passes all listed examples.",
+        "description": "All newcombe_difference and is_better examples use equal group sizes, and newcombe_difference(5,10,5,10) is symmetric in the two arms. An implementation that uses n1 for both arms, or swaps n1 and n2 in the Wilson call, passes every acceptance example. The symmetry property in the spec does not catch it either, because swapping arms is applied consistently.",
+        "id": "P4-B-2",
+        "severity": "major"
+      },
+      {
+        "counterexample": "wilson_interval(10, 10)[1] may be 0.9999999999999999 and wilson_interval(0, 10)[0] may be 1e-17. P1 avoids this with an explicit special case; P4 does not.",
+        "description": "The spec promises exact boundary values (lower == 0.0 when k = 0, upper == 1.0 when k = n), but the formula plus clamp does not guarantee it. Clamping only fixes a result that overshoots. If centre-half comes out as +1e-17, or centre+half as 0.9999999999999999, the exactness test fails for a faithful implementation.",
+        "id": "P4-B-3",
+        "severity": "major"
+      },
+      {
+        "counterexample": "is_better(50, 100, 90, 100) returns False, the same as is_better(52, 100, 50, 100).",
+        "description": "is_better returns a bool for X-better only. 'Y is better' and 'not established' both give False, which invites reading False as 'equal'. A Y-better test requires swapped arguments, and the module cannot report the three-way outcome the rule implies.",
+        "id": "P4-B-4",
+        "severity": "minor"
+      },
+      {
+        "counterexample": "is_better(11, 10, 3, 10, min_diff_pp=5.0): ValueError from the counts or TypeError from the threshold?",
+        "description": "Validation order between the count arguments and min_diff_pp is unspecified.",
+        "id": "P4-B-5",
+        "severity": "minor"
+      }
+    ],
+    "recommendation": "keep",
+    "reviewer": "B",
+    "target": "P4"
+  },
+  "call": {
+    "draft": "C-S.critic.json",
+    "model": "sonnet"
+  },
+  "claim": "It hard-codes an independent-samples interval, so if the first experiment gives both arms the same tasks the verdict is wrong while all tests pass, and the min_diff_pp parameter means the 'fixed rule' can still be changed after seeing data. The fixes are small, but as specified the main claim of the proposal is not true.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "The review is wrong if min_diff_pp is removed or made a module constant, an unequal-n example is added, and a hand-checked reference value (for example newcombe_difference(30, 40, 20, 100)) agrees with the code to 1e-6. It is also wrong if the first experiment uses independent task samples.",
+  "hash": "2f7ab7fabbe6b3f4eaf2e6d4d31fc86b15602c2acb2f777dc23182078e189983",
+  "id": "P0/c1/review-04",
+  "parents": [
+    "P0/c1/proposal-01"
+  ],
+  "schema_version": 0,
+  "seat": "C-S",
+  "seq": 23,
+  "status": "proposed",
+  "task_id": "P0",
+  "type": "review"
+}

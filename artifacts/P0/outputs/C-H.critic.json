@@ -1,0 +1,172 @@
+{
+  "assumptions": "Numerical claims in this review were checked by hand arithmetic only, because the seat rules forbid running code; values quoted to about 1e-5 may carry rounding in the last digit. I assume the project rule's phrase 'the difference is at least 5 percentage points' is not yet fixed by the charter to mean either the observed difference or the lower interval bound, since the rule text given does not say. I assume the record format 'claim, evidence, falsifier' has no fixed schema yet (field types, id field), since the laboratory holds no protocol code. P1 and P4 are near duplicates, as are P2 and P3; each is reviewed on its own terms, and the overlap is noted where it matters for the recommendation.",
+  "reviews": [
+    {
+      "target": "P1",
+      "defects": [
+        {
+          "severity": "major",
+          "description": "The proposal's falsifier contradicts its own specification. The spec fixes z = 1.96. Statistics packages compute Newcombe with z = qnorm(0.975) = 1.959964, so intervals differ by about 2e-6, which is more than the 1e-6 tolerance in the falsifier. A correct implementation of this spec would therefore be 'falsified' by the proposal's own test.",
+          "counterexample": "wilson_interval(5, 10): with z = 1.96 the lower bound is about 0.236591; with z = 1.959964 (P4, and typical reference packages) it is about 0.236593. The difference of about 2e-6 exceeds the 1e-6 tolerance in the falsifier."
+        },
+        {
+          "severity": "major",
+          "description": "H2: the claim says the module 'removes the freedom to choose ... a reading of at least'. But it silently picks one of two readings of the project rule: the observed difference is at least 5 points, rather than the interval lies at or above 5 points. Two readers of the charter sentence can reach different verdicts, and the spec neither names the alternative nor says that the maintainer must ratify this choice (R27).",
+          "counterexample": "compare_rates(5500, 10000, 5000, 10000): the spec gives 'X_better' because the observed difference is exactly 0.05 and the lower bound is about 0.036 > 0. Under the reading 'the interval of the difference excludes values below 5 points', the verdict would be 'not_established', because 0.036 < 0.05."
+        },
+        {
+          "severity": "minor",
+          "description": "The spec does not say whether 'exactly 0.0 when successes == 0' and 'exactly 1.0 when successes == n' come from a special case or from the clamp. The literal formula max(0.0, centre - half) can return a tiny positive float when rounding makes half slightly smaller than centre. The clamp then does not produce 0.0, and the 'exactly' guarantee holds only if the implementer adds a special case the formula does not show.",
+          "counterexample": "wilson_interval(0, n) computes centre = (z2/(2n))/(1+z2/n) and half = z*sqrt(z2/(4n n))/(1+z2/n). These are equal in exact arithmetic but are computed along different float paths. A test asserting lower == 0.0 for many n may fail on an implementation that follows the stated formula literally."
+        },
+        {
+          "severity": "minor",
+          "description": "The order of argument checks is unspecified: type before value, and arm x before arm y. Acceptance tests written from the spec alone cannot decide the exception for mixed-invalid input.",
+          "counterexample": "compare_rates(3.0, 0, 3, 10) gives TypeError (3.0 is not an int) or ValueError (n < 1). compare_rates(3, 10, -1, 10.0) gives ValueError or TypeError depending on check order across the arms."
+        },
+        {
+          "severity": "minor",
+          "description": "The tolerance is stated for only some numerical examples, so a test writer must guess it for the others.",
+          "counterexample": "'wilson_interval(0, 10) expected (0.0, approximately 0.2775)' has no tolerance; 1e-3 and 1e-6 give different tests."
+        },
+        {
+          "severity": "minor",
+          "description": "The proposal cites R9, but R9 is about a deterministic verifier certifying that a result is correct. A significance verdict on two success rates certifies nothing about correctness. Citing R9 risks the verdict string being reported as a certification (H4).",
+          "counterexample": "A report sentence such as 'X_better, certified under R9' would be supported by nothing in R9."
+        },
+        {
+          "severity": "minor",
+          "description": "H3: the falsifier asks the maintainer to derive verdicts 'by hand' on at least 200 count pairs, each needing a Newcombe interval. The check is not credible as a human task, and it would in practice be replaced by another program, which is a second implementation rather than a hand derivation.",
+          "counterexample": "200 pairs times two Wilson intervals and two square roots each, done by hand to 1e-6."
+        }
+      ],
+      "strongest_objection": "It claims to remove interpretive freedom from the project rule, but it settles the open reading of 'at least 5 points' (observed difference versus interval bound) without saying so. Its own falsifier would also reject a correct implementation, because it fixes z = 1.96 and demands 1e-6 agreement with reference packages.",
+      "recommendation": "revise",
+      "falsifier": "This review is wrong if the charter or the maintainer already defines 'the difference' in the rule as the observed point difference, and the intended reference implementation uses z = 1.96 exactly. In that case the two major defects vanish."
+    },
+    {
+      "target": "P2",
+      "defects": [
+        {
+          "severity": "major",
+          "description": "H2 and H3: the code 'FALSIFIER_NOT_OBSERVABLE' names a semantic property but tests only for marker words from a fixed list. Good, observable falsifiers without a marker word are flagged, and the code tells the maintainer the wrong thing about them.",
+          "counterexample": "falsifier 'A rerun with seed 1 exits non-zero' has the tokens a, rerun, with, seed, 1, exits, non, zero, none of them a marker, so it gets ['FALSIFIER_NOT_OBSERVABLE']. This is a concrete, observable falsifier, and it is the one used in another proposal's valid example."
+        },
+        {
+          "severity": "major",
+          "description": "H4: the marker check is trivially gamed by unfalsifiable text, so a pass can be mistaken for epistemic quality. This goes beyond the 'if the claim is wrong' case listed in the risks, because common hedging words are themselves markers.",
+          "counterexample": "falsifier 'More data could show otherwise someday' has 6 tokens and contains 'more', so the result is []. This statement cannot be falsified."
+        },
+        {
+          "severity": "major",
+          "description": "H1: OVERCLAIM fires on mention rather than on claim. R17 and R18 forbid claiming emergence or consciousness as a result, not reporting their absence. The check penalises exactly the modest negative records the laboratory wants. The risk is listed, but the design keeps it, and the falsifier would not isolate it.",
+          "counterexample": "claim 'No emergent behaviour was observed in run 4' gives ['OVERCLAIM']."
+        },
+        {
+          "severity": "major",
+          "description": "The word list is both under- and over-inclusive relative to the charter. It misses common inflections, and it adds words ('proves', 'proven', 'certainly') that the charter does not name, without saying why. The claim that the linter catches overclaiming is asserted, not shown.",
+          "counterexample": "claim 'Intelligence emerges from the swarm' gives [], because 'emerges' is not listed. claim 'Self-aware agents' gives []. claim 'The test certainly ran' gives ['OVERCLAIM']."
+        },
+        {
+          "severity": "minor",
+          "description": "Non-ASCII letters are separators, which allows evasion by homoglyphs, while str.lower() maps some non-ASCII capitals onto ASCII. The behaviour on mixed scripts is deterministic but surprising, and the risks do not mention it.",
+          "counterexample": "claim 'AGΙ' (Greek capital iota) gives tokens ['ag'], so no OVERCLAIM. Text with the Kelvin sign U+212A lower-cases to ASCII 'k' and becomes part of a token."
+        },
+        {
+          "severity": "minor",
+          "description": "The record format is assumed and conflicts with the other record proposal. Here evidence is a str; in P3 it is a list of str, and P3 also requires an id. The laboratory has not fixed the format, so a test suite written now encodes a choice the maintainer has not made (R27). Nothing in the first planned experiment (the harness) needs records, so the value to it is not shown (R20).",
+          "counterexample": "lint_record({'claim': 'c x y', 'evidence': ['log 1'], 'falsifier': '...'}) raises TypeError here, while P3 would accept that evidence."
+        },
+        {
+          "severity": "minor",
+          "description": "H2: the proposal's falsifier depends on the maintainer labelling records 'acceptable or defective' with no stated criteria, so two maintainers could label the same 20 records differently. The 'more than half' and 'a quarter' thresholds are then measured against an undefined standard.",
+          "counterexample": "A record whose falsifier is 'If the budget is exceeded the run stops' may be labelled acceptable by one reader and defective (no threshold named) by another."
+        }
+      ],
+      "strongest_objection": "Its wording checks stand in for epistemic properties. They flag a good, concrete falsifier as 'not observable', pass an unfalsifiable hedge that contains 'more', and flag honest negative claims as OVERCLAIM. Its codes would therefore misinform the maintainer, and agents would be trained to satisfy a word list.",
+      "recommendation": "revise",
+      "falsifier": "This review is wrong if, on records actually produced in the pilot, falsifiers without marker words and negated mentions of the listed terms almost never occur. Concretely, if fewer than 1 in 20 records hits either of the counterexample patterns above, the false positives would not matter in practice."
+    },
+    {
+      "target": "P3",
+      "defects": [
+        {
+          "severity": "major",
+          "description": "The claim overstates what the gate does. It says 'rule-breaking model output is rejected before it is stored'. But any non-empty string is accepted as a falsifier, and the only content check on the falsifier is exact equality with the claim, a failure that agents rarely produce. As specified, the module does almost nothing against the epistemic risk the record format exists for (H1: unfalsifiable statements).",
+          "counterexample": "validate_record({'id': 'r-1', 'claim': 'c', 'evidence': ['e'], 'falsifier': 'f'}) gives [] (implied by the 'score' example, whose only error is extra_key). A record whose falsifier is 'it might be wrong' also gives []."
+        },
+        {
+          "severity": "major",
+          "description": "H1: forbidden_term fires on any mention in the claim, including negation. R17 and R18 forbid claiming AGI or emergence as a result, not stating their absence. Unlike the sibling proposal, this one does not list the risk.",
+          "counterexample": "claim 'No emergence was observed in run 4' gives ['forbidden_term:emergence']."
+        },
+        {
+          "severity": "minor",
+          "description": "The acceptance example meant to test whole-word matching does not discriminate. 'emergence' is not a substring of 'Emergency', which reads e-m-e-r-g-e-n-c-y, so a naive substring implementation also passes it.",
+          "counterexample": "An implementation using 'agi' in claim.lower() passes 'Emergency stop works' but wrongly flags claim 'Agile process works' as forbidden_term:agi. No acceptance example catches this."
+        },
+        {
+          "severity": "minor",
+          "description": "The spec does not say whether 'empty:<k>' and 'too_long:<k>' are exclusive for the same field.",
+          "counterexample": "claim ' ' * 2001 is empty after strip and has more than 2000 characters, so the result is ['empty:claim'] or ['empty:claim', 'too_long:claim']."
+        },
+        {
+          "severity": "minor",
+          "description": "The canonical form is not canonical for text. There is no Unicode normalisation, so the same visible claim yields different stored strings and different hashes, which weakens the promise of 'a single gate'.",
+          "counterexample": "claim 'café' and claim 'café' look identical but give different canonical_record outputs."
+        },
+        {
+          "severity": "minor",
+          "description": "The rendering of extra_key codes can collide: str keys appear raw and non-str keys appear through repr, so two different extra keys can produce one code after de-duplication.",
+          "counterexample": "validate_record({'id': 'r-1', 'claim': 'c', 'evidence': ['e'], 'falsifier': 'f', '1': 0, 1: 0}) gives ['extra_key:1'] once for two distinct keys."
+        },
+        {
+          "severity": "minor",
+          "description": "The record format is assumed rather than given. The proposal invents an id field and evidence as a list, which conflicts with the sibling record proposal (evidence as a str) and is not fixed by the charter. The strict extra_key rule makes every future field addition a breaking change. The first planned experiment (the harness) does not need records, so the R20 value to it is not shown.",
+          "counterexample": "A record that adds a 'role' field gives ['extra_key:role'], even if the maintainer later decides that role is required."
+        }
+      ],
+      "strongest_objection": "It is presented as the gate that keeps rule-breaking output out of the shared record. But it accepts any one-character falsifier and wrongly rejects honest negative claims about emergence, so its main effect is schema hygiene for a schema the laboratory has not yet decided.",
+      "recommendation": "revise",
+      "falsifier": "This review is wrong if the maintainer has already fixed the record schema to exactly id, claim, evidence (list of str) and falsifier, and the project explicitly scopes this module to form-only checking with the claim sentence corrected. The schema objection and the overclaim objection would then fall away."
+    },
+    {
+      "target": "P4",
+      "defects": [
+        {
+          "severity": "major",
+          "description": "H4: the parameter min_diff_pp reintroduces the post-hoc freedom the module is meant to remove. The project rule fixes 5 points; exposing the threshold lets a caller choose it after seeing the data, and the value 0 makes condition (b) almost vacuous.",
+          "counterexample": "is_better(520000, 1000000, 500000, 1000000) gives False, while is_better(520000, 1000000, 500000, 1000000, min_diff_pp=2) gives True on the same data."
+        },
+        {
+          "severity": "major",
+          "description": "H3 and H5: a bare boolean merges 'Y is better', 'not established' and 'no difference', and the spec does not warn that False must not be read as 'equal' or 'not worse'. Readers of a report cannot tell these cases apart.",
+          "counterexample": "is_better(0, 10, 10, 10) gives False (Y is clearly better), and is_better(5, 10, 5, 10) gives False (no evidence either way). The outputs are identical."
+        },
+        {
+          "severity": "major",
+          "description": "H2: the spec settles the ambiguous project rule by testing the observed difference against 5 points rather than requiring the interval to lie above 5 points, and it does not mention the alternative reading or ask the maintainer to fix it (R27).",
+          "counterexample": "is_better(150000, 1000000, 100000, 1000000) gives True with an observed difference of exactly 0.05. Under the other reading, the lower bound of about 0.0491 is below 0.05, so the result would be False."
+        },
+        {
+          "severity": "minor",
+          "description": "'lower == 0.0 exactly (after clamping)' for k = 0 does not follow from the stated formula. The clamp to [0, 1] does not turn a tiny positive rounding residue of centre - half into 0.0, so the guarantee requires an unstated special case.",
+          "counterexample": "For k = 0, centre and half are equal in exact arithmetic but are computed by different float paths (one through sqrt). A literal implementation may return about 1e-17 for some n and fail the 'exactly 0.0' test."
+        },
+        {
+          "severity": "minor",
+          "description": "The validation order inside is_better between the count arguments and min_diff_pp is unspecified.",
+          "counterexample": "is_better(5.0, 10, 5, 10, min_diff_pp=101) gives TypeError (count first) or ValueError (min_diff_pp first)."
+        },
+        {
+          "severity": "minor",
+          "description": "The proposal cites R9 (the verifier certifies correctness), but a significance verdict certifies nothing about correctness. It also duplicates the other rate-comparison proposal and uses a different z (1.959963984540054 against 1.96), so building both would give two 'project rules' that disagree in the sixth decimal.",
+          "counterexample": "wilson_interval(5, 10) gives a lower bound of 0.236593 here and about 0.236591 with z = 1.96."
+        }
+      ],
+      "strongest_objection": "A tunable threshold and a one-sided boolean turn a fixed decision rule back into an adjustable one. A False is also easily read as 'no difference', which is the overclaiming of absence that the rule should prevent.",
+      "recommendation": "revise",
+      "falsifier": "This review is wrong if the module is only ever called through a fixed wrapper that hard-codes min_diff_pp = 5, reports both directions, and labels False as 'not established', with the maintainer having fixed 'difference' to mean the observed difference. The three major defects would then not reach any reader."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "body": {
+    "label": "P4",
+    "module_name": "decision_rule.py",
+    "sha256": "b36d7029187f833a34eb786814ef5690b3c644ddf1ce6706c324916b2fa7bc01"
+  },
+  "call": {
+    "draft": "",
+    "model": "none"
+  },
+  "claim": "spec.md is the specification of P4, unchanged",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "spec.md contains a statement that the selected record does not contain",
+  "hash": "374c5521c65bd1ff4283362f658405379f4a9b4917e72dd793671cf447acc56e",
+  "id": "P0/c1/specification-01",
+  "parents": [
+    "P0/c1/revision-02"
+  ],
+  "schema_version": 0,
+  "seat": "orchestrator",
+  "seq": 60,
+  "status": "selected",
+  "task_id": "P0",
+  "type": "specification"
+}

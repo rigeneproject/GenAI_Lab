@@ -1,0 +1,58 @@
+{
+  "body": {
+    "defects": [
+      {
+        "counterexample": "compare_rates(5500, 10000, 5000, 10000): in IEEE doubles 0.55 - 0.5 = 0.050000000000000044, which is >= 0.05, so a float implementation also returns 'X_better'. compare_rates(5499, ...) gives 0.0499 in floats as well. A float version passes all 17 examples while violating the spec. A discriminating case is one like P4's 150000/1000000 vs 100000/1000000, where floats give 0.04999999999999999.",
+        "description": "The headline requirement (the size test uses integers only, never floats) is not protected by any acceptance example. The two boundary examples pass with a naive float implementation too.",
+        "id": "P1-B-1",
+        "severity": "major"
+      },
+      {
+        "counterexample": "wilson_interval(5, 10): upper is about 0.763420 with z = 1.96 and 0.763407 with z = 1.959964. A correct implementation of the spec fails the falsifier's 1e-6 check on the very first grid point.",
+        "description": "The falsifier contradicts the spec. It asks for agreement with a reference Newcombe implementation to 1e-6, but the spec fixes z = 1.96. Reference packages use z = norm.ppf(0.975) = 1.959964. The two differ by about 3.6e-5, which moves a Wilson bound by about 5e-6. The acceptance examples use tolerance 1e-3, so the two tolerances disagree.",
+        "id": "P1-B-2",
+        "severity": "major"
+      },
+      {
+        "counterexample": "compare_rates(65, 100, 50, 100): the correct lower bound is about +0.013, so 'X_better'. A z of 2.1 or a wider interval flips it and no listed example detects that. Unequal n, such as compare_rates(30, 40, 20, 100), is never tested.",
+        "description": "Every example with a numeric interval or a verdict uses equal group sizes (10/10, 100/100, 10000/10000). An implementation that uses nx for both arms, or swaps nx and ny in one place, passes all of them. No verdict example lies near the lower = 0 boundary, so an interval that is a few percent too wide or too narrow also passes.",
+        "id": "P1-B-3",
+        "severity": "major"
+      },
+      {
+        "counterexample": "compare_rates(11, 10, 3.0, 10): the first arm gives ValueError and the second gives TypeError. Which is raised is not defined. The same applies to compare_rates(3.0, 0, 3, 10).",
+        "description": "The order of validation between the two arms and between TypeError and ValueError is unspecified, so tests written from the spec alone can disagree with the code.",
+        "id": "P1-B-4",
+        "severity": "minor"
+      },
+      {
+        "counterexample": "wilson_interval(0, 10)[0] computed only by the formula may return 1.1e-17, not 0.0. The spec's special-case sentence resolves it, but a reader implementing only the formula would fail the test.",
+        "description": "The spec says the lower bound is exactly 0.0 when successes == 0, but also gives the formula max(0.0, centre-half). Mathematically centre-half is 0 there. In floating point it can be +1e-17, so the formula and the exact-value rule can disagree unless a special case is added. The spec states both without saying which wins.",
+        "id": "P1-B-5",
+        "severity": "minor"
+      }
+    ],
+    "recommendation": "revise",
+    "reviewer": "B",
+    "target": "P1"
+  },
+  "call": {
+    "draft": "C-S.critic.json",
+    "model": "sonnet"
+  },
+  "claim": "The module fixes an independent-samples interval before the experiment design exists. If the first experiment gives the same tasks to the collective and to the single agent (the natural design for 'same resources'), the data are paired and this verdict is valid-looking but wrong, with every test green. The proposal's own falsifier admits it. The value to the lab is therefore conditional on a design decision not yet made. It also duplicates P4 (same Wilson and Newcombe functions) with weaker tests.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "The review is wrong if the first experiment is specified with independent task samples per arm, and if the float and int implementations are shown to differ on a listed example. The 1e-6 objection is wrong if the reference implementation is configured with z = 1.96 exactly.",
+  "hash": "0c8a2e09ac9403ec477b6ffb036c198a399951a3909e9d71046150b96e4540e7",
+  "id": "P0/c1/review-01",
+  "parents": [
+    "P0/c1/proposal-04"
+  ],
+  "schema_version": 0,
+  "seat": "C-S",
+  "seq": 20,
+  "status": "proposed",
+  "task_id": "P0",
+  "type": "review"
+}

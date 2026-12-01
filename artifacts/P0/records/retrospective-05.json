@@ -1,0 +1,36 @@
+{
+  "body": {
+    "change": "Record format of reviews: the strongest objection is recorded as a defect with its own identifier and the flag 'strongest'. Record format of revisions: each defect response takes exactly one of three values. 'changed_spec' must cite the changed sentence of the specification. 'disclosed_only' means the defect is now named in risks, limits or falsifier, but the specification is unchanged. 'rejected' must give a reason that can be checked. A deterministic check refuses a revision that lacks a response to the 'strongest' defect, or that answers 'changed_spec' without a cited sentence. Directors receive the counts of each value per proposal. Remove the single value 'accepted'.",
+    "evidence": [
+      "event 45",
+      "event 46",
+      "P0/c1/revision-01",
+      "P0/c1/revision-02",
+      "P0/c1/revision-03",
+      "P0/c1/revision-04",
+      "P0/c1/review-01",
+      "P0/c1/review-04"
+    ],
+    "expected_effect": "The record shows which objections changed the artefact and which were only acknowledged. In this run, the paired-data objection would have appeared as 'disclosed_only' on both P1 and P4, so directors and maintainer would see in one place that the main objection was still open.",
+    "observation": "Authors accepted all 47 defects and rejected none. The format required no response to the strongest objection of each review, because it had no identifier. The paired-data objection, the most consequential one in the run, was absorbed into a falsifier sentence ('not worth building if ... paired design'). It did not change the specification, and nobody checked whether it was resolved. Every recorded response being 'accepted' is the pattern conformity (or deference to reviewers) produces. It hides which acceptances changed the specification and which only added text (H1, H2: 'accepted' is not defined well enough that two readers would apply it the same way).",
+    "test": "In the next run, compute for each revision the share of 'disclosed_only' and 'rejected' responses, and check that every 'strongest' defect has a response. The change helps if at least one strongest objection that stays unresolved is visible as 'disclosed_only' or 'rejected' in the record that directors see, instead of appearing only in free text.",
+    "title": "Give the strongest objection an identifier and allow a 'rejected with reason' response"
+  },
+  "call": {
+    "draft": "R-H.retro.json",
+    "model": "opus"
+  },
+  "claim": "Record format of reviews: the strongest objection is recorded as a defect with its own identifier and the flag 'strongest'. Record format of revisions: each defect response takes exactly one of three values. 'changed_spec' must cite the changed sentence of the specification. 'disclosed_only' means the defect is now named in risks, limits or falsifier, but the specification is unchanged. 'rejected' must give a reason that can be checked. A deterministic check refuses a revision that lacks a response to the 'strongest' defect, or that answers 'changed_spec' without a cited sentence. Directors receive the counts of each value per proposal. Remove the single value 'accepted'.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "The change is useless if authors still mark nearly every response 'changed_spec' and the cited sentences turn out to be cosmetic on inspection (the cited sentence does not address the defect's counterexample). It is harmful if authors start rejecting valid defects to look independent, which a later execution or maintainer review would show as a defect that was rejected and then confirmed.",
+  "hash": "14784a6bd7b6a3e623c006296474dd21ac8c154702a40459753e9e2050fc9f47",
+  "id": "P0/c1/retrospective-05",
+  "parents": [],
+  "schema_version": 0,
+  "seat": "R-H",
+  "seq": 112,
+  "status": "proposed",
+  "task_id": "P0",
+  "type": "retrospective"
+}

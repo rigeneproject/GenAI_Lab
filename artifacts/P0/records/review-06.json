@@ -1,0 +1,70 @@
+{
+  "body": {
+    "defects": [
+      {
+        "counterexample": "falsifier 'A rerun with seed 1 exits non-zero' has the tokens a, rerun, with, seed, 1, exits, non, zero, none of them a marker, so it gets ['FALSIFIER_NOT_OBSERVABLE']. This is a concrete, observable falsifier, and it is the one used in another proposal's valid example.",
+        "description": "H2 and H3: the code 'FALSIFIER_NOT_OBSERVABLE' names a semantic property but tests only for marker words from a fixed list. Good, observable falsifiers without a marker word are flagged, and the code tells the maintainer the wrong thing about them.",
+        "id": "P2-A-1",
+        "severity": "major"
+      },
+      {
+        "counterexample": "falsifier 'More data could show otherwise someday' has 6 tokens and contains 'more', so the result is []. This statement cannot be falsified.",
+        "description": "H4: the marker check is trivially gamed by unfalsifiable text, so a pass can be mistaken for epistemic quality. This goes beyond the 'if the claim is wrong' case listed in the risks, because common hedging words are themselves markers.",
+        "id": "P2-A-2",
+        "severity": "major"
+      },
+      {
+        "counterexample": "claim 'No emergent behaviour was observed in run 4' gives ['OVERCLAIM'].",
+        "description": "H1: OVERCLAIM fires on mention rather than on claim. R17 and R18 forbid claiming emergence or consciousness as a result, not reporting their absence. The check penalises exactly the modest negative records the laboratory wants. The risk is listed, but the design keeps it, and the falsifier would not isolate it.",
+        "id": "P2-A-3",
+        "severity": "major"
+      },
+      {
+        "counterexample": "claim 'Intelligence emerges from the swarm' gives [], because 'emerges' is not listed. claim 'Self-aware agents' gives []. claim 'The test certainly ran' gives ['OVERCLAIM'].",
+        "description": "The word list is both under- and over-inclusive relative to the charter. It misses common inflections, and it adds words ('proves', 'proven', 'certainly') that the charter does not name, without saying why. The claim that the linter catches overclaiming is asserted, not shown.",
+        "id": "P2-A-4",
+        "severity": "major"
+      },
+      {
+        "counterexample": "claim 'AGΙ' (Greek capital iota) gives tokens ['ag'], so no OVERCLAIM. Text with the Kelvin sign U+212A lower-cases to ASCII 'k' and becomes part of a token.",
+        "description": "Non-ASCII letters are separators, which allows evasion by homoglyphs, while str.lower() maps some non-ASCII capitals onto ASCII. The behaviour on mixed scripts is deterministic but surprising, and the risks do not mention it.",
+        "id": "P2-A-5",
+        "severity": "minor"
+      },
+      {
+        "counterexample": "lint_record({'claim': 'c x y', 'evidence': ['log 1'], 'falsifier': '...'}) raises TypeError here, while P3 would accept that evidence.",
+        "description": "The record format is assumed and conflicts with the other record proposal. Here evidence is a str; in P3 it is a list of str, and P3 also requires an id. The laboratory has not fixed the format, so a test suite written now encodes a choice the maintainer has not made (R27). Nothing in the first planned experiment (the harness) needs records, so the value to it is not shown (R20).",
+        "id": "P2-A-6",
+        "severity": "minor"
+      },
+      {
+        "counterexample": "A record whose falsifier is 'If the budget is exceeded the run stops' may be labelled acceptable by one reader and defective (no threshold named) by another.",
+        "description": "H2: the proposal's falsifier depends on the maintainer labelling records 'acceptable or defective' with no stated criteria, so two maintainers could label the same 20 records differently. The 'more than half' and 'a quarter' thresholds are then measured against an undefined standard.",
+        "id": "P2-A-7",
+        "severity": "minor"
+      }
+    ],
+    "recommendation": "revise",
+    "reviewer": "A",
+    "target": "P2"
+  },
+  "call": {
+    "draft": "C-H.critic.json",
+    "model": "opus"
+  },
+  "claim": "Its wording checks stand in for epistemic properties. They flag a good, concrete falsifier as 'not observable', pass an unfalsifiable hedge that contains 'more', and flag honest negative claims as OVERCLAIM. Its codes would therefore misinform the maintainer, and agents would be trained to satisfy a word list.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "This review is wrong if, on records actually produced in the pilot, falsifiers without marker words and negated mentions of the listed terms almost never occur. Concretely, if fewer than 1 in 20 records hits either of the counterexample patterns above, the false positives would not matter in practice.",
+  "hash": "43301f11e5799e98078dd6fa90a9806fe2cbd3eb220500cbe2410f8b7c0f63d7",
+  "id": "P0/c1/review-06",
+  "parents": [
+    "P0/c1/proposal-03"
+  ],
+  "schema_version": 0,
+  "seat": "C-H",
+  "seq": 26,
+  "status": "proposed",
+  "task_id": "P0",
+  "type": "review"
+}

@@ -1,0 +1,112 @@
+{
+  "body": {
+    "claim": "A pure-function module that checks a record exchanged between agents against a fixed minimal schema (id, claim, evidence, falsifier), returns a sorted list of machine-readable error codes, and produces a canonical JSON string only for valid records. It gives the deterministic code that writes the shared record a single gate, so malformed or rule-breaking model output is rejected before it is stored.",
+    "estimated_lines": 90,
+    "falsifier": "The project is not worth building if the maintainer fixes a record format whose fields differ from id, claim, evidence, falsifier, or decides records are stored in a form that already enforces a schema; it fails if any acceptance example gives a different list or exception, or if canonical_record returns different strings for two equal dicts built in different key orders.",
+    "risks": [
+      "Schema validity is not content validity: a record with a vacuous falsifier ('it could be wrong') passes every check; the module measures form only and must not be reported as checking claims (R9).",
+      "The forbidden-term list is easy to evade (e.g. 'emerges', 'sentient', 'self-aware', Unicode homoglyphs or zero-width characters) while all tests pass; the list is a floor, not a filter.",
+      "The falsifier_equals_claim check only catches exact matches after strip and casefold; trivial rewordings pass.",
+      "If the real record format chosen by the maintainer differs (extra fields such as author role or cycle number), the strict 'extra_key' rule rejects valid records, and tests written from this spec will still pass.",
+      "Regex word boundaries treat '_' and digits as word characters, so 'AGI_v2' is not matched; tests that only use spaces will not reveal this."
+    ],
+    "serves": "R26 (model output is untrusted; only deterministic code writes to the shared record), R17/R18 (no claim of AGI, consciousness or emergence), and the record format of the collective cycle (claim, evidence, falsifier).",
+    "specification": {
+      "acceptance_examples": [
+        {
+          "call": "validate_record({'id': 'r-1', 'claim': 'Harness H exits 0 on task T', 'evidence': ['run log line 12'], 'falsifier': 'a rerun with seed 1 exits non-zero'})",
+          "expected": "[]"
+        },
+        {
+          "call": "validate_record({'id': 'r-1', 'claim': 'c', 'evidence': ['e']})",
+          "expected": "['missing_key:falsifier']"
+        },
+        {
+          "call": "validate_record({'id': 'r-1', 'claim': 'c', 'evidence': ['e'], 'falsifier': 'f', 'score': 9})",
+          "expected": "['extra_key:score']"
+        },
+        {
+          "call": "validate_record({'id': 'r-1', 'claim': 'c', 'evidence': [], 'falsifier': 'f'})",
+          "expected": "['empty:evidence']"
+        },
+        {
+          "call": "validate_record({'id': 'r-1', 'claim': 'c', 'evidence': 'e', 'falsifier': 'f'})",
+          "expected": "['bad_type:evidence']"
+        },
+        {
+          "call": "validate_record({'id': 'R 1', 'claim': 'c', 'evidence': ['e'], 'falsifier': 'f'})",
+          "expected": "['bad_id']"
+        },
+        {
+          "call": "validate_record({'id': 'r-1', 'claim': '   ', 'evidence': ['e'], 'falsifier': 'f'})",
+          "expected": "['empty:claim']"
+        },
+        {
+          "call": "validate_record({'id': 'r-1', 'claim': 'x' * 2001, 'evidence': ['e'], 'falsifier': 'f'})",
+          "expected": "['too_long:claim']"
+        },
+        {
+          "call": "validate_record({'id': 'r-1', 'claim': 'x' * 2000, 'evidence': ['e'], 'falsifier': 'f'})",
+          "expected": "[]"
+        },
+        {
+          "call": "validate_record({'id': 'r-1', 'claim': 'The collective shows Emergence and AGI', 'evidence': ['e'], 'falsifier': 'f'})",
+          "expected": "['forbidden_term:agi', 'forbidden_term:emergence']"
+        },
+        {
+          "call": "validate_record({'id': 'r-1', 'claim': 'Emergency stop works', 'evidence': ['e'], 'falsifier': 'f'})",
+          "expected": "[] (no whole-word match)"
+        },
+        {
+          "call": "validate_record({'id': 'r-1', 'claim': 'Tests pass', 'evidence': ['e'], 'falsifier': ' tests PASS '})",
+          "expected": "['falsifier_equals_claim']"
+        },
+        {
+          "call": "validate_record({})",
+          "expected": "['missing_key:claim', 'missing_key:evidence', 'missing_key:falsifier', 'missing_key:id']"
+        },
+        {
+          "call": "validate_record([1, 2])",
+          "expected": "TypeError"
+        },
+        {
+          "call": "canonical_record({'falsifier': 'f', 'id': 'r-1', 'evidence': ['e'], 'claim': 'c'})",
+          "expected": "'{\"claim\":\"c\",\"evidence\":[\"e\"],\"falsifier\":\"f\",\"id\":\"r-1\"}'"
+        },
+        {
+          "call": "canonical_record({'id': 'r-1', 'claim': 'c', 'evidence': []})",
+          "expected": "ValueError with message 'empty:evidence,missing_key:falsifier'"
+        }
+      ],
+      "functions": [
+        {
+          "behaviour": "Raises TypeError if obj is not a dict (a dict subclass is accepted). Otherwise returns a list of error codes, without duplicates, sorted in ascending str order; [] means valid. Required keys are exactly id, claim, evidence, falsifier. Codes: 'missing_key:<k>' for each absent required key; 'extra_key:<k>' for each other key (non-str keys rendered with repr). For each present key: 'bad_type:<k>' if id, claim or falsifier is not a str, or if evidence is not a list or any element is not a str; when bad_type applies no other check runs on that key. 'bad_id' if id does not fully match the regex [a-z0-9][a-z0-9-]{0,63}. 'empty:<k>' if claim or falsifier is empty after str.strip(), or if evidence is an empty list or any element is empty after strip. 'too_long:<k>' if claim or falsifier, or any evidence element, has more than 2000 characters. 'falsifier_equals_claim' if both are valid str and claim.strip().casefold() == falsifier.strip().casefold() and both are non-empty. 'forbidden_term:<t>' for each term t in {agi, conscious, consciousness, emergence, emergent} that occurs in claim as a whole word, case-insensitive (regex word boundaries \\b on both sides).",
+          "signature": "def validate_record(obj: object) -> list[str]"
+        },
+        {
+          "behaviour": "Calls validate_record(obj) (propagating its TypeError). If the error list is non-empty, raises ValueError whose message is the error codes joined by ','. Otherwise returns json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(',', ':')). Output is identical for dicts that are equal regardless of key insertion order; the input is not modified.",
+          "signature": "def canonical_record(obj: object) -> str"
+        }
+      ],
+      "module_name": "record_check.py"
+    },
+    "title": "Validator and canonical serialiser for claim-evidence-falsifier records"
+  },
+  "call": {
+    "draft": "G-S.generator.json",
+    "model": "opus"
+  },
+  "claim": "A pure-function module that checks a record exchanged between agents against a fixed minimal schema (id, claim, evidence, falsifier), returns a sorted list of machine-readable error codes, and produces a canonical JSON string only for valid records. It gives the deterministic code that writes the shared record a single gate, so malformed or rule-breaking model output is rejected before it is stored.",
+  "cycle": 1,
+  "evidence": [],
+  "falsifier": "The project is not worth building if the maintainer fixes a record format whose fields differ from id, claim, evidence, falsifier, or decides records are stored in a form that already enforces a schema; it fails if any acceptance example gives a different list or exception, or if canonical_record returns different strings for two equal dicts built in different key orders.",
+  "hash": "9192ba4265bb2cfa226688782e091cd9384ba653300fe74c019436c2e61b149a",
+  "id": "P0/c1/proposal-02",
+  "parents": [],
+  "schema_version": 0,
+  "seat": "G-S",
+  "seq": 7,
+  "status": "proposed",
+  "task_id": "P0",
+  "type": "proposal"
+}
