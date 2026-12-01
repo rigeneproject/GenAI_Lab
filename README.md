@@ -48,7 +48,12 @@ If a requested task conflicts with a rule of the charter, stop and report the co
   six statements about this repository match its records. On the maintainer's instruction
   twelve items were carried here: one into the structural tests, ten into documents, and
   one as an eleventh question, Q12. No code of that laboratory was copied (R1).
-- No harness, runtime or protocol code yet (R1): the packages are empty.
+- No harness, runtime or protocol code yet (R1): the four packages of the layout are empty.
+- On 2026-12-01 the mathematical form of the laboratory (version 1 of the document in
+  `docs/`) was written as a tested package, `genai_lab/`, outside the four packages and
+  outside the sequence of gates: closed forms, the terms of the cycle operator, the
+  self-evolution of the formula and the first apparatus. Its tests recompute every worked
+  example of the document. It calls no model and admits nothing.
 
 ## Documentation
 
@@ -68,6 +73,9 @@ If a requested task conflicts with a rule of the charter, stop and report the co
 | [Coding standards](docs/engineering/05-coding-standards.md) | when and how code is written, tested and committed |
 | [Laboratory cycle and rule module](docs/engineering/06-laboratory-cycle.md) | the procedure of the pilots: seats, phases, gates, budget, verification, change step |
 | [Decision records](docs/engineering/decisions/README.md) | design decisions with their reasons |
+| [Mathematical specification](docs/SPEC.md) | the laboratory as a stochastic dynamical system on three time scales: state, criterion, cycle operator, theorems, tests T1–T9, self-evolution, apparatuses |
+| [History of the formulas](docs/HISTORY.md) | the seven formulas of runs M0–M7, their outcomes and what each one taught |
+| [Mathematical form](docs/mathematical-form/README.md) | the package `genai_lab/`, its use and its roadmap |
 
 ## Layout
 
@@ -80,6 +88,7 @@ If a requested task conflicts with a rule of the charter, stop and report the co
 | `prereg/` | preregistrations, hash-locked on approval |
 | `reports/` | experiment reports and review notes |
 | `artifacts/` | result JSON and transcripts with the metadata of R23 |
+| `genai_lab/` | the laboratory in mathematical form: closed forms and operators, standard library only; outside the layout of charter §7.1 |
 | `tests/` | unit, regression and structural tests |
 
 ## Development
