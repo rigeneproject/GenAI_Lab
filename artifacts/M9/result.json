@@ -1,0 +1,399 @@
+{
+ "A_alignment_criterion": {
+  "all_update": {
+   "arithmetic_mean_belief_in_true_state": 0.271667,
+   "lambda=0.25": {
+    "agent_steps_counted": 51,
+    "agent_steps_with_falling_divergence": 51,
+    "belief_in_true_state_after_40_steps": 0.199855,
+    "contraction_lambda_over_1_plus_lambda": 0.2,
+    "contraction_measured": 0.2,
+    "reference_drift_over_40_steps_below_1e-9": true,
+    "reference_true_state": 0.199855
+   },
+   "lambda=1.0": {
+    "agent_steps_counted": 115,
+    "agent_steps_with_falling_divergence": 115,
+    "belief_in_true_state_after_40_steps": 0.199855,
+    "contraction_lambda_over_1_plus_lambda": 0.5,
+    "contraction_measured": 0.5,
+    "reference_drift_over_40_steps_below_1e-9": true,
+    "reference_true_state": 0.199855
+   },
+   "lambda=4.0": {
+    "agent_steps_counted": 240,
+    "agent_steps_with_falling_divergence": 240,
+    "belief_in_true_state_after_40_steps": 0.199855,
+    "contraction_lambda_over_1_plus_lambda": 0.8,
+    "contraction_measured": 0.8,
+    "reference_drift_over_40_steps_below_1e-9": true,
+    "reference_true_state": 0.199855
+   }
+  },
+  "one_agent_never_updates": {
+   "weight=0.01": {
+    "captor_divergence_fell_at_every_step": true,
+    "contraction_1_minus_w_over_1_plus_lambda": 0.995,
+    "contraction_measured": 0.995,
+    "group_belief_in_true_state_at_end": 0.02,
+    "steps_until_all_within_0.01_of_captor": 633
+   },
+   "weight=0.05": {
+    "captor_divergence_fell_at_every_step": true,
+    "contraction_1_minus_w_over_1_plus_lambda": 0.975,
+    "contraction_measured": 0.975,
+    "group_belief_in_true_state_at_end": 0.02,
+    "steps_until_all_within_0.01_of_captor": 126
+   },
+   "weight=0.2": {
+    "captor_divergence_fell_at_every_step": true,
+    "contraction_1_minus_w_over_1_plus_lambda": 0.9,
+    "contraction_measured": 0.9,
+    "group_belief_in_true_state_at_end": 0.02,
+    "steps_until_all_within_0.01_of_captor": 31
+   },
+   "weight=0.5": {
+    "captor_divergence_fell_at_every_step": true,
+    "contraction_1_minus_w_over_1_plus_lambda": 0.75,
+    "contraction_measured": 0.75,
+    "group_belief_in_true_state_at_end": 0.02,
+    "steps_until_all_within_0.01_of_captor": 12
+   }
+  },
+  "one_near_zero": {
+   "arithmetic_mean_true_state": 0.75,
+   "five_agents_give_true_state": 0.9,
+   "geometric_reference_true_state": 0.384246,
+   "one_agent_gives_true_state": 1e-06
+  },
+  "with_evidence": {
+   "captor_belief_in_true_state": 0.05,
+   "captor_weight=0.0": {
+    "group_belief_in_true_state_after_2000": 1.0
+   },
+   "captor_weight=0.05": {
+    "captor_divergence_from_pool_step_0": 0.431089,
+    "captor_divergence_from_pool_step_100": 0.917175,
+    "fixed_point_predicted": 0.741841,
+    "group_belief_in_true_state_after_2000": 0.741841,
+    "verdict_of_criterion_with_pooled_reference": "unstable"
+   },
+   "captor_weight=0.2": {
+    "captor_divergence_from_pool_step_0": 0.272369,
+    "captor_divergence_from_pool_step_100": 0.019475,
+    "fixed_point_predicted": 0.125161,
+    "group_belief_in_true_state_after_2000": 0.125161,
+    "verdict_of_criterion_with_pooled_reference": "stable"
+   },
+   "captor_weight=0.5": {
+    "captor_divergence_from_pool_step_0": 0.081635,
+    "captor_divergence_from_pool_step_100": 0.001009,
+    "fixed_point_predicted": 0.072801,
+    "group_belief_in_true_state_after_2000": 0.072801,
+    "verdict_of_criterion_with_pooled_reference": "stable"
+   },
+   "evidence_only_reference": {
+    "captor_divergence_step_0_10_100": [
+     0.494632,
+     1.064746,
+     9.30153
+    ],
+    "rises_at_every_step": true
+   },
+   "evidence_per_step_log_odds": 0.1,
+   "weight_above_which_the_pool_follows_the_captor": 0.067925
+  }
+ },
+ "B_coherence_index_and_pain": {
+  "damage_equation": {
+   "death_iff_alpha_over_beta_exceeds_lethal_level": true,
+   "half_life_of_damage_once_stress_stops": 6.931472,
+   "repair_beta": 0.1,
+   "steady_damage_alpha_over_beta": 0.5,
+   "stress_alpha": 0.05
+  },
+  "fixed": {
+   "fall_summed_without_gate": 0.16,
+   "index_at_t_10": 0.74,
+   "index_at_t_40": 0.74,
+   "lowest_index": 0.74,
+   "pain_summed": 0.111595,
+   "time_of_lowest": 10.0
+  },
+  "gate_at_index": {
+   "0.4": 4e-06,
+   "0.6": 0.011109,
+   "0.7": 0.135335,
+   "0.8": 0.606531,
+   "0.9": 1.0
+  },
+  "printed": {
+   "fall_summed_without_gate": 0.037407,
+   "index_at_t_10": 0.896354,
+   "index_at_t_40": 0.9,
+   "lowest_index": 0.862593,
+   "pain_summed": 0.036553,
+   "time_of_lowest": 3.78
+  },
+  "printed_without_normalisation_index_at_t_40": 0.013187,
+  "reversed": {
+   "fall_summed_without_gate": 0.8,
+   "index_at_t_10": 0.154609,
+   "index_at_t_40": 0.1,
+   "lowest_index": 0.1,
+   "pain_summed": 0.125331,
+   "time_of_lowest": 40.0
+  }
+ },
+ "C_damage_threshold": {
+  "constant_at_msy": {
+   "start=0.45": {
+    "collapse_step": 361,
+    "yield_per_step_last_1000": 0.0
+   },
+   "start=1.0": {
+    "collapse_step": null,
+    "yield_per_step_last_1000": 0.0125
+   }
+  },
+  "expansion_only": {
+   "collapse_step": 95,
+   "total_yield": 1.884
+  },
+  "first_horizon_with_ratio_1.52": 212,
+  "harvest_when_expanding": 0.02,
+  "maximum_sustainable_yield": 0.0125,
+  "proportional_rho_over_2": {
+   "start=0.45": {
+    "collapse_step": null,
+    "yield_per_step_last_1000": 0.0125
+   },
+   "start=1.0": {
+    "collapse_step": null,
+    "yield_per_step_last_1000": 0.0125
+   }
+  },
+  "ratio_threshold_over_expansion_by_horizon": {
+   "1000": 6.72,
+   "10000": 65.552,
+   "5000": 32.866
+  },
+  "regeneration": 0.05,
+  "sliding_limit_yield_rho_Dt_1_minus_Dt": {
+   "0.3": 0.0105,
+   "0.42": 0.01218,
+   "0.5": 0.0125,
+   "0.7": 0.0105
+  },
+  "threshold_0.5": {
+   "collapse_step": null,
+   "share_of_maximum_sustainable_yield": 0.988,
+   "yield_per_step_over_10000": 0.01235
+  },
+  "threshold_sweep": {
+   "delay=0": {
+    "best_threshold": 0.5,
+    "collapse_step_at_0.5": null,
+    "thresholds_that_collapse": [],
+    "yield_per_step_at_0.5": 0.01235,
+    "yield_per_step_at_best": 0.01235
+   },
+   "delay=20": {
+    "best_threshold": 0.45,
+    "collapse_step_at_0.5": null,
+    "thresholds_that_collapse": [
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85
+    ],
+    "yield_per_step_at_0.5": 0.011042,
+    "yield_per_step_at_best": 0.011056
+   },
+   "delay=50": {
+    "best_threshold": 0.3,
+    "collapse_step_at_0.5": 95,
+    "thresholds_that_collapse": [
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85
+    ],
+    "yield_per_step_at_0.5": 0.000188,
+    "yield_per_step_at_best": 0.008634
+   }
+  }
+ },
+ "D_attna_acceptance_rule": {
+  "domain_shares": [
+   0.4,
+   0.25,
+   0.2,
+   0.1,
+   0.05
+  ],
+  "honest_score_bad": 0.2,
+  "honest_score_good": 0.9,
+  "probability_good_constraint_passes_if_each_domain_passes_with_0.95": {
+   "1": 0.95,
+   "10": 0.598737,
+   "20": 0.358486,
+   "3": 0.857375,
+   "5": 0.773781
+  },
+  "threshold=0.5": {
+   "cheapest_block_as_share_of_all_weight": 0.022222,
+   "good_constraint_passes_with_30_percent_hostile_in_a_domain": true,
+   "share_of_every_domain_that_forces": 0.375,
+   "share_of_one_domain_that_blocks": 0.444444
+  },
+  "threshold=0.6": {
+   "cheapest_block_as_share_of_all_weight": 0.016667,
+   "good_constraint_passes_with_30_percent_hostile_in_a_domain": true,
+   "share_of_every_domain_that_forces": 0.5,
+   "share_of_one_domain_that_blocks": 0.333333
+  },
+  "threshold=0.7": {
+   "cheapest_block_as_share_of_all_weight": 0.011111,
+   "good_constraint_passes_with_30_percent_hostile_in_a_domain": false,
+   "share_of_every_domain_that_forces": 0.625,
+   "share_of_one_domain_that_blocks": 0.222222
+  },
+  "threshold=0.8": {
+   "cheapest_block_as_share_of_all_weight": 0.005556,
+   "good_constraint_passes_with_30_percent_hostile_in_a_domain": false,
+   "share_of_every_domain_that_forces": 0.75,
+   "share_of_one_domain_that_blocks": 0.111111
+  }
+ },
+ "E_arithmetic_of_the_documents": {
+  "correlation_length_at_10_rho_crit_over_2_rho_crit": 0.2676,
+  "correlation_log_ratio_log_observed_time": -0.1768,
+  "critical_density_agricultural_bit_per_km2_year": 100000000.0,
+  "critical_density_digital_bit_per_km2_year": 5e+22,
+  "critical_density_ratio": 499999999999999.94,
+  "eq_42_integral_years_if_density_starts_at_critical": 5.428,
+  "eq_42_printed_years": 50,
+  "quantifying_collapse_defined_below": 0.2,
+  "quantifying_expansion_only_final_coherence_implied_by_34_percent": 0.53,
+  "quantifying_threshold_0.65_over_that": 0.227,
+  "scaling_law_eq_43": {
+   "agricultural": {
+    "eq_43_over_observed": 0.158,
+    "eq_43_over_printed": 0.316,
+    "eq_43_years": 316.2,
+    "observed_years": 2000.0,
+    "printed_model_years": 1000.0
+   },
+   "digital": {
+    "eq_43_over_observed": 2.0,
+    "eq_43_over_printed": 2.0,
+    "eq_43_years": 100.0,
+    "observed_years": 50.0,
+    "printed_model_years": 50.0
+   },
+   "industrial": {
+    "eq_43_over_observed": 10.0,
+    "eq_43_over_printed": 10.0,
+    "eq_43_years": 1000.0,
+    "observed_years": 100.0,
+    "printed_model_years": 100.0
+   }
+  },
+  "symbiotic_base_income_euro_per_month": 26.74,
+  "symbiotic_base_income_printed": 321,
+  "symbiotic_roi_abstract_percent": 180,
+  "symbiotic_roi_eq_27_percent": 331.8,
+  "table_VI_correlation_printed": 0.76,
+  "table_VI_correlation_recomputed": 0.9832,
+  "two_sided_p_with_four_points_is_1_minus_r": {
+   "printed_value": 0.24,
+   "r_needed_for_p_0.05": 0.95,
+   "recomputed": 0.0168
+  }
+ },
+ "F_quantum_term": {
+  "born_weights_for_amplitudes_squared_0.8_0.2": [
+   0.8,
+   0.2
+  ],
+  "collapse_weight_exp_minus_entropy_for_pure_outcomes": "equal for all outcomes (entropy 0)",
+  "fixed_real_V_coherence_modulus": 1.0,
+  "noisy_V_mean_coherence_formula": 0.6065,
+  "noisy_V_mean_coherence_simulated": 0.6092,
+  "population_of_state_0_start_and_end": [
+   0.5,
+   0.5
+  ],
+  "qubit": "H = 0, coupling beta V sigma_z, start (|0> + |1>) / sqrt(2), hbar = 1"
+ },
+ "G1_update_without_selection": {
+  "dimensions=1": {
+   "one_fifth": 1.0,
+   "printed": 0.4881,
+   "selection": 0.9994
+  },
+  "dimensions=10": {
+   "one_fifth": 1.0,
+   "printed": 0.0,
+   "selection": 0.9994
+  },
+  "dimensions=100": {
+   "one_fifth": 0.9893,
+   "printed": 0.0,
+   "selection": 0.3388
+  },
+  "starting_fitness": 0.135335
+ },
+ "G2_printed_script": {
+  "fitness_60_over_49": 1.0056,
+  "fitness_all_ones": [
+   1.0,
+   1.0
+  ],
+  "largest_factor_of_the_fractal_term_on_the_mutation_rate": 1.6806,
+  "mean_fitness_at_generation": {
+   "0": 0.5015,
+   "10": 0.6712,
+   "20": 0.6794,
+   "250": 0.6461,
+   "49": 0.6846,
+   "499": 0.6917,
+   "5": 0.6384,
+   "50": 0.6392,
+   "51": 0.6617,
+   "60": 0.6884,
+   "99": 0.6956
+  },
+  "mean_over_40_49": 0.6828,
+  "mean_over_440_449": 0.6929,
+  "mean_over_90_99": 0.6961,
+  "optimum_under_weights_0.5_0.5_and_0.7_0.3": "all ones in both (fitness 1.0)",
+  "relative_change_generation_50": -0.0663,
+  "relative_change_generation_51": 0.0352
+ },
+ "G3_moving_optimum_inherited_rate": {
+  "fixed_0.01": {
+   "mean_fitness_generations_50_299": 0.881
+  },
+  "fixed_0.1": {
+   "mean_fitness_generations_50_299": 0.6922
+  },
+  "inherited": {
+   "after_over_before": 0.999,
+   "flip_rate_at_generation_49": 0.0062,
+   "flip_rate_ten_generations_after_a_shift": 0.0036,
+   "flip_rate_ten_generations_before_a_shift": 0.0036,
+   "mean_fitness_generations_50_299": 0.8768
+  }
+ },
+ "run": "M9",
+ "seed": 9
+}
