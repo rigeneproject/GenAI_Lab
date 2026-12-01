@@ -72,6 +72,27 @@ returns scripted results, makes the rest of the harness testable on Windows (cha
   prereg of each experiment names the providers used, and no confidential material is sent
   to any of them. A client project (charter §5.5) decides this again for its own data.
 
+A member adapter, when it is built (E1; no adapter exists yet, R1), meets these
+requirements (G7):
+
+- It calls one configured endpoint over HTTPS. Plain HTTP is accepted only for a local
+  member on the loopback interface. It follows no redirect, so that a key and the text of a
+  task reach no other host.
+- The configuration names the environment variable that holds a key, never the key. The
+  key is read at the call.
+- The size of a response is bounded. An error raised by the adapter carries the status the
+  provider returned, and never the body of the response or the key.
+- It does not retry. A second attempt is a call like any other: it passes the meter and is
+  transcribed.
+- It returns the text, the model identifier that the provider returned (R16) and the usage
+  that the provider reports (R23). A call whose usage is missing is charged at its
+  pre-flight bound (§6).
+
+The first four are the behaviour of the transport of a parallel laboratory, which has
+tests for each [GenAILabGPT2026]. That transport counts calls and returns no usage, so the
+fifth is added here. Its code is not copied: an adapter is written for its task, under an
+approved prereg ([coding standards](05-coding-standards.md) §1).
+
 ## 6. Spending controls
 
 1. **Price table.** A file with the list prices of each member on the freeze date; its hash

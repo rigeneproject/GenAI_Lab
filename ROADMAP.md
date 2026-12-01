@@ -65,6 +65,13 @@ procedure of the pilots is now a document of its own
 a third pilot is planned and not started:
 [`reports/PILOT-P2-PLAN.md`](reports/PILOT-P2-PLAN.md).
 
+On 2026-11-30, also outside this sequence, the orchestrator read the parallel laboratory
+GenAI Lab_GPT and checked the review of this repository that its builder wrote
+([`reports/REVIEW-GPT-LAB.md`](reports/REVIEW-GPT-LAB.md)). On the maintainer's instruction
+its items were carried into the documents and the structural tests. No phase, gate or
+experiment changed, and the code that three of the items describe is written by the tasks
+of E1, E2 and of the tooling of P2, not before (R1).
+
 ## Decisions the maintainer makes
 
 | When | Decision | Where it is recorded |
@@ -74,7 +81,8 @@ a third pilot is planned and not started:
 | After pilot P0 | accept, change or reject each correction C1–C9 of `REPORT-P0` (decided on 2026-11-29) | ledger |
 | After pilot P1 | accept, change or reject each correction C10–C21 of `REPORT-P1` and say whether the rule module enters the charter (decided on 2026-11-29: decision sheet of [`reports/REVIEW-P1.md`](reports/REVIEW-P1.md) §6) | ledger |
 | Before pilot P2 | start it and fix its cap ([`reports/PILOT-P2-PLAN.md`](reports/PILOT-P2-PLAN.md) §7, §15) | ledger |
-| Before T1.5 and T1.6 close | answer questions Q1 to Q10 ([`docs/science/05-open-questions.md`](docs/science/05-open-questions.md)) | that file, ledger, and the text concerned |
+| After the review of the parallel laboratory | change or reject any of the items G1–G12 of [`reports/REVIEW-GPT-LAB.md`](reports/REVIEW-GPT-LAB.md) §6 (their integration was instructed on 2026-11-30; the wording of each stays his to change) | ledger |
+| Before T1.5 and T1.6 close | answer questions Q1 to Q10 and Q12 ([`docs/science/05-open-questions.md`](docs/science/05-open-questions.md)) | that file, ledger, and the text concerned |
 | Any time | a remote repository with the CI workflow installed from its template, so that R22 runs through pull requests | ledger |
 | Before phase 2 | members: which providers and models, remote or local | `PREREG-E1` |
 | Before phase 2 | the admission suite | `PREREG-E1` |

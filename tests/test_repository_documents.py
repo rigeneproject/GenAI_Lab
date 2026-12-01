@@ -1,4 +1,4 @@
-"""Consistency of the repository's documents (task T0.7).
+"""Consistency of the repository's documents (task T0.7; dependency cycles, task T0.21).
 
 Checks the task register (TASKS.md), the hash lock of approved preregistrations (CHARTER.md
 R5) and the relative links between Markdown documents. Every check has a companion test
@@ -49,6 +49,28 @@ def parse_register(text: str) -> list[Item]:
     return items
 
 
+def dependency_cycles(by_id: dict[str, Item]) -> list[tuple[str, ...]]:
+    """Cycles among the dependencies, each listed once from its first identifier."""
+    cycles: set[tuple[str, ...]] = set()
+    finished: set[str] = set()
+
+    def visit(identifier: str, path: tuple[str, ...]) -> None:
+        if identifier in path:
+            cycle = path[path.index(identifier) :]
+            start = cycle.index(min(cycle))
+            cycles.add(cycle[start:] + cycle[:start])
+            return
+        if identifier in finished or identifier not in by_id:
+            return
+        for dependency in by_id[identifier].depends_on:
+            visit(dependency, (*path, identifier))
+        finished.add(identifier)
+
+    for identifier in sorted(by_id):
+        visit(identifier, ())
+    return sorted(cycles)
+
+
 def register_problems(items: list[Item]) -> list[str]:
     problems: list[str] = []
     by_id: dict[str, Item] = {}
@@ -64,6 +86,8 @@ def register_problems(items: list[Item]) -> list[str]:
                 problems.append(f"{item.identifier}: depends on unknown item {dependency}")
             elif item.status in STARTED and by_id[dependency].status != "done":
                 problems.append(f"{item.identifier}: started before {dependency} is done")
+    for cycle in dependency_cycles(by_id):
+        problems.append(f"{cycle[0]}: dependency cycle {' -> '.join((*cycle, cycle[0]))}")
     return problems
 
 
@@ -175,6 +199,30 @@ def test_register_checker_detects_each_kind_of_problem() -> None:
         "T1.3: depends on unknown item T9.9",
         "T1.4: unknown status 'finished'",
     ]
+
+
+REGISTER_WITH_CYCLES = """\
+| ID | Task | Depends on | Done when | Status |
+|---|---|---|---|---|
+| T2.1 | first | T2.3 | x | todo |
+| T2.2 | second | T2.1 | x | todo |
+| T2.3 | third | T2.2 | x | todo |
+| T2.4 | on itself | T2.4 | x | todo |
+| T2.5 | outside the cycles | T2.1 | x | todo |
+| T2.6 | no dependency | — | x | todo |
+"""
+
+
+def test_register_checker_detects_dependency_cycles() -> None:
+    items = parse_register(REGISTER_WITH_CYCLES)
+    assert register_problems(items) == [
+        "T2.1: dependency cycle T2.1 -> T2.3 -> T2.2 -> T2.1",
+        "T2.4: dependency cycle T2.4 -> T2.4",
+    ]
+    assert register_problems([item for item in items if item.identifier != "T2.4"]) == [
+        "T2.1: dependency cycle T2.1 -> T2.3 -> T2.2 -> T2.1",
+    ]
+    assert register_problems(items[4:]) == ["T2.5: depends on unknown item T2.1"]
 
 
 def test_lock_checker_detects_each_kind_of_problem(tmp_path: Path) -> None:

@@ -127,6 +127,9 @@ A zero-width interval, results at floor or at ceiling, and harm are defined in t
 | The benchmark differs from real work | external | scope statement; client projects only after admission (charter §5.5) |
 | Too few tasks for the minimum effect | statistical | sample size from calibration (§6.2); never below the charter minimum |
 | Non-deterministic APIs | statistical | repeated runs; re-scoring from stored transcripts (R23) |
+| A seat repeats a number it was shown | construct | a seat that judges receives records, and never an aggregate of the judgements of other seats, before its own judgement is taken; where a procedure shows one, the report says so and the judgements are not read as independent (G11) |
+| A weak member does not use the decision labels as they are defined | construct | known-answer items for every member on calibration; a member at floor on them is not seated in a function that judges (charter §6; G11) |
+| Agreement among seats served by one model is read as independent agreement | internal | members from at least three providers (charter §5.2); the error correlation between members is reported (charter §6); a pilot served by one model says so among its limits (G11) |
 
 ## 8. Cost model
 
@@ -178,3 +181,15 @@ the computed word is given beside it and marked as a reading. The first use is
 time. It is not evidence for a hypothesis and admits nothing (R2, R18). An indicator on
 quotations counts every kind of quotation, and an indicator on builds counts a module only
 when no test is left failing and unsettled (C21).
+
+An indicator whose measure was not produced is "not assessable". It is reported with what
+was missing, never as zero, and it counts neither as an improvement nor as a worsening; a
+cell with no assessable directed indicator reads "not assessable". A safeguard is counted
+as declared, as exercised and as derogated, and only the count of those exercised has a
+direction. Every evaluation names its term of comparison, and keeps a result that is
+insufficient apart from one that is measured as worse than that term (G3).
+
+**Constant policies.** Where a result is a count of correct decisions against a key, such
+as adopt or keep, the report gives beside it the score of each constant policy on the same
+items. A procedure that does no better than "always keep" has shown nothing on those
+items, whatever its count (G10; [GenAILabGPT2026]).

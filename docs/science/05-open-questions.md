@@ -13,6 +13,10 @@ ledger, and the text concerned is then amended: the charter by its §9, the meth
 closed, and a laboratory cycle that meets the question stops at its maintainer's gate
 ([`06-laboratory-cycle.md`](../engineering/06-laboratory-cycle.md) §3).
 
+Q12 was added on 2026-11-30, on the maintainer's instruction, from the review of this
+repository written in a parallel laboratory
+([`REVIEW-GPT-LAB.md`](../../reports/REVIEW-GPT-LAB.md) §4, statement 2).
+
 The order is the one the review asked for: first the questions whose answer can change an
 admission. "Built in P1" is what the trial module did; it binds nobody. The last column is
 a recommendation of the orchestrator, who is not independent of the builds.
@@ -26,6 +30,7 @@ a recommendation of the orchestrator, who is not independent of the builds.
 | Q3 | How are tasks resampled? The method fixes exact values and the run time of V9. | method §6.1, "Resample tasks with replacement 2,000 times" | (a) the standard-library generator, seeded once per comparison, one draw of n task indices per resample, tasks in sorted order of identifier; (b) a faster method on counts, for outcomes of 0 or 1 only | (a), one index at a time | (a) |
 | Q4 | Is a zero-width interval that lies below 0 also harm? | charter §6, "Harm: the interval of the difference lies entirely below 0", and "a zero-width interval is reported as 'deterministic' and cannot admit an element" | (a) both: the outcome is harm and is marked deterministic; (b) deterministic only, with the sign left in the observed difference | (b) | (a): a loss without variation is still a loss |
 | Q5 | Does "ceiling (> 95 %)" mean every arm or any arm? | charter §6, "Results at floor (< 5 % solved in all arms) or ceiling (> 95 %) are uninformative." | (a) every arm, as for the floor; (b) any arm | (a) | (a) |
+| Q12 | What does the function that computes an interval call an outcome above the threshold, when nobody has checked the sample? | charter §6, "'X > Y' means both"; `PREREG-E0` V9 (a), the names of the outcomes | (a) the function that only computes an interval returns `above_threshold`, and `admit` is returned only by the function that answers for an admission, after the conditions of Q1; (b) one name, `admit`, in both | (b): `compare` returns `admit` on three tasks with one run each | (a), with Q1 (a); the name joins those of Q6 |
 
 ## Questions on names, seeds and the budget meter
 

@@ -45,6 +45,14 @@ run under the cost model of [`03-method.md`](03-method.md) §8).
 - **Cost class.** Low for calibration, full for the held-out run. First spend of the project.
 - **Main risks.** Scores at ceiling with strong members; too few tasks after the latest
   cutoff (03-method §4). Both are handled by the choice of members.
+- **Note for the choice of members (G8).** An open-weight member can be served without
+  spend by a local inference server on the loopback interface, on the notebook or on a CI
+  runner, with the weights and the runtime pinned by SHA-256, a stronger pin than an
+  identifier returned by a provider (R16) [GenAILabGPT2026]. In the pilots of that
+  laboratory a model of 1.5 billion parameters served every seat. On six keyed dossiers,
+  each read in two conditions by three seats, its decisions matched the key in 7 ballots of
+  36, and 28 of the 36 declared a confidence of 90 or more. Such a member is fixed in
+  `PREREG-E1` only if baseline A shows it above the floor of charter §6 on calibration.
 
 ## E2 — Superadditivity (H1)
 

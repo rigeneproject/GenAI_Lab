@@ -97,3 +97,16 @@ repository come from these sources and keep the scope the source gives them.
   of Large Language Models for Code", ICLR 2025, arXiv:2403.07974.
   <https://arxiv.org/abs/2403.07974> · <https://github.com/LiveCodeBench/LiveCodeBench>
   Used for: programming tasks tagged with release dates, the candidate admission suite.
+
+## A parallel laboratory
+
+- **[GenAILabGPT2026]** GenAI Lab_GPT, a laboratory with the same purpose as this one, built
+  for the maintainer by a builder of another provider (2026).
+  <https://github.com/rigeneproject/GenAi_Lab_GPT>, commit `894740e`; read on 2026-11-30.
+  Used for: the requirements on a member adapter; an open-weight member pinned by hash and
+  served locally; a closed grammar for a rule that may change; and three observations of its
+  exploratory pilots E01 to E03: unanimous votes for a candidate with no measured gain, fact
+  sheets that a model could not fill faithfully, and constant policies as a term of
+  comparison. One replica each and one small model in every seat: these are observations,
+  not evidence for a hypothesis. Read and checked in
+  [`REVIEW-GPT-LAB.md`](../../reports/REVIEW-GPT-LAB.md).

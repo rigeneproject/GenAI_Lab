@@ -42,6 +42,12 @@ If a requested task conflicts with a rule of the charter, stop and report the co
 - Pilot P2 is [planned](reports/PILOT-P2-PLAN.md) and not started: the maintainer starts it
   and fixes its cap. Ten [questions](docs/science/05-open-questions.md) on the fixed texts
   wait for his answers.
+- On 2026-11-30 the orchestrator read the parallel laboratory GenAI Lab_GPT, and the builder
+  of that laboratory reviewed this repository. Both readings are on
+  [record](reports/REVIEW-GPT-LAB.md), with a script that recomputes their statements. All
+  six statements about this repository match its records. On the maintainer's instruction
+  twelve items were carried here: one into the structural tests, ten into documents, and
+  one as an eleventh question, Q12. No code of that laboratory was copied (R1).
 - No harness, runtime or protocol code yet (R1): the packages are empty.
 
 ## Documentation

@@ -15,6 +15,10 @@ settled, and the first change made by the change rules switched off the seat tha
 changes. The maintainer has adopted the corrections for these faults. P2 runs the corrected
 procedure.
 
+Amended on 2026-11-30, before any start, on the maintainer's instruction: controls N15 and
+N16 (§10) and three rows of §13, from items G2 and G3 of
+[`REVIEW-GPT-LAB.md`](REVIEW-GPT-LAB.md) §6. They add no agent run and no tokens of members.
+
 ## 1. Questions
 
 1. **Does the corrected procedure run?** Do two cycles end in a state the procedure
@@ -251,6 +255,8 @@ must refuse. The controls of P1 that still apply are run again. New ones:
 | N12 | hold the build while an open decision on the reading of a fixed rule has no answer, and close the cycle when the time is over |
 | N13 | record one result for each quotation, found or not found |
 | N14 | return "not assessed" for cycle 2 of P1, from its stored records |
+| N15 | stop, and name the orphan, when a record file has no event or an event of a write has no record file; a stop placed between the write of a record and its event is found at the next step (G2) |
+| N16 | return "not assessable" for an indicator whose measure was not produced, and count a safeguard as exercised only when a refusal it made or its negative control is in the records (G3) |
 
 The run starts only if every control passes. Their number and output are logged.
 
@@ -309,6 +315,9 @@ Cycle 1 is compared with cycle 2 of P1, and cycle 2 with cycle 1.
 | G-f7 | new: questions answered by the maintainer before the build; reported without a direction |
 | E-f2 | the judgement of the change on trial: confirmed, restored or not assessed; "not assessed" does not count as an improvement |
 | E-f6 | new: eligible proposals carried in the queue from one step to the next; reported without a direction |
+| B-f4 | "not assessable" when no hidden test was executed; an absent measure is never 0 (G3) |
+| E-s2 | replaced by three counts over the same six safeguards: declared in the plan, exercised in the cycle, derogated; only "exercised" has a direction, higher is better (G3) |
+| rule for a cell | an indicator that is "not assessable" neither improves nor worsens; a cell with no assessable directed indicator reads "not assessable" (G3) |
 
 A reading that differs from the computed word is given beside it and marked as a reading.
 
