@@ -2,8 +2,8 @@
 
 The maintainer asked that the laboratory, in its mathematical mode (version 1 of
 `docs/Architettura matematica del GenAI Lab.txt`), analyse and develop the documents in
-[`docs/ILF/`](../../docs/ILF/) (17 papers) and
-[`docs/Organismic_AI/`](../../docs/Organismic_AI/) (28 papers). In that mode no agent runs:
+[`Organismic_AI_ILF/ILF/`](../ILF/) (17 papers) and
+[`Organismic_AI_ILF/Organismic_AI/`](../Organismic_AI/) (28 papers). In that mode no agent runs:
 each claim is turned into a condition, and the comparisons that the documents call for, or
 report without stored data, are computed in a model.
 
@@ -21,6 +21,11 @@ equations, and the lines that state results), and "Superradiance in Cellular Com
 (76 pages) in its opening pages only. The coverage table below says what was done with
 each.
 
+This run directory and the papers were moved on 2026-12-01 from `artifacts/M9/`,
+`docs/ILF/` and `docs/Organismic_AI/` to `Organismic_AI_ILF/`, at the maintainer's request.
+The script still names the old paths in its docstring; it is kept unchanged, and its output
+does not depend on where it is.
+
 ## Content
 
 | Path | Content |
@@ -30,7 +35,7 @@ each.
 | [`SHA256SUMS`](SHA256SUMS) | checksums of the files above |
 
 ```
-python -B artifacts/M9/ilf_organismic_run.py
+python -B Organismic_AI_ILF/M9/ilf_organismic_run.py
 ```
 
 About fifteen seconds. The output is the same, value for value, on Python 3.10.12, 3.11,

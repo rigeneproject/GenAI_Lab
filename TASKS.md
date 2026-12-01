@@ -87,7 +87,7 @@ stored with its output in a run directory; nothing under `lab/`, `evals/`, `core
 [`artifacts/M6/README.md`](artifacts/M6/README.md),
 [`artifacts/M7/README.md`](artifacts/M7/README.md),
 [`artifacts/M8/README.md`](artifacts/M8/README.md),
-[`artifacts/M9/README.md`](artifacts/M9/README.md).
+[`Organismic_AI_ILF/M9/README.md`](Organismic_AI_ILF/M9/README.md).
 
 | ID | Task | Depends on | Done when | Status |
 |---|---|---|---|---|
@@ -104,7 +104,7 @@ stored with its output in a run directory; nothing under `lab/`, `evals/`, `core
 | T0.32 | Write version 6 of the model (the choice of an observation inside the cycle: reviews as readings, the verifier as a reference) and run it as M6 against M4 on the same tasks | T0.30, T0.31 | the expectations are written before the first run; the arms of M4 inside M6 reproduce its stored result value for value; the script, its output, a README and its `SHA256SUMS` are stored; the ledger has a line | done |
 | T0.33 | Write version 7 of the model (the value of a record learned from its use) and run it as M7 against M6 on the same tasks | T0.32 | the expectations are written before the first run; the arms of M6 inside M7 reproduce its stored result value for value; the script, its output, a README and its `SHA256SUMS` are stored; the ledger has a line | done |
 | T0.34 | Put the documents of `docs/industrypqb_paradigm6/` (Industry P–Q–B, Paradigm 6.0) to the mathematical mode and compute, as M8, the comparisons they call for | — | the expectations are written before the first run; the script, its output, a README and its `SHA256SUMS` are stored; the result is the same on two versions of Python; the ledger has a line | done |
-| T0.35 | Put the documents of `docs/ILF/` and `docs/Organismic_AI/` to the mathematical mode and compute, as M9, the comparisons they call for | — | the expectations are written before the first run; the script, its output, a README and its `SHA256SUMS` are stored; the result is the same on two versions of Python; the ledger has a line | done |
+| T0.35 | Put the documents of `Organismic_AI_ILF/ILF/` and `Organismic_AI_ILF/Organismic_AI/` (until 2026-12-01 in `docs/`) to the mathematical mode and compute, as M9, the comparisons they call for | — | the expectations are written before the first run; the script, its output, a README and its `SHA256SUMS` are stored; the result is the same on two versions of Python; the ledger has a line | done |
 | T0.36 | Write the mathematical form of the laboratory (version 1 of `docs/Architettura matematica del GenAI Lab.txt`) as a tested package, `genai_lab/`, with its specification and the history of the formulas | T0.22 | every worked example of the document is recomputed by a test; the apparatus reproduces the figures of M5; ruff, black, mypy and pytest pass; the ledger has a line | done |
 
 ## Phase 1 — E0, harness soundness
