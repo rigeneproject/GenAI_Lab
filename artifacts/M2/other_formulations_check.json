@@ -1,0 +1,301 @@
+{
+ "meta": {
+  "run": "checks on two other formulations of the specification, for the review in M2",
+  "script_sha256": "19af4ee753c712300a583f6fbab9bba45f135c11aff3b9aaa87af00a15f257ed",
+  "source": "Architettura matematica del GenAI Lab.txt",
+  "source_sha256": "509cd87896f3da799fb030ddf22766c68170fb1f1622ebc5bd10ad071cb255ff",
+  "extracted_sha256": {
+   "third": "2578309c75fcd75b5b3299953ac11c4a7f2118e7d67122c9067983608ffbe845",
+   "fourth": "9c093ae94ef16bfe7329208132d7d3a780b938463da9744ea68a31fe80723913"
+  },
+  "extracted_lines": {
+   "third": 374,
+   "fourth": 1425
+  },
+  "python": "3.10.12",
+  "numpy": "2.2.6"
+ },
+ "third_formulation": {
+  "announced_before_any_code": {
+   "index_psi": [
+    1.0,
+    3.42
+   ],
+   "algebraic_connectivity": [
+    0.42,
+    0.79
+   ],
+   "new_operators": [
+    0,
+    14
+   ],
+   "margin_of_the_error_threshold": [
+    1.15,
+    0.78
+   ],
+   "economic_efficiency": [
+    1.0,
+    1.89
+   ],
+   "validation_index": [
+    0.31,
+    0.74
+   ]
+  },
+  "as_given": {
+   "index_psi": 4.077,
+   "algebraic_connectivity": [
+    0.42,
+    0.2357
+   ],
+   "new_operators": 14,
+   "scaling_exponent": 1.336,
+   "margin_of_the_error_threshold": 0.6336,
+   "economic_efficiency": 0.9161,
+   "validation_index": 0.0704,
+   "largest_difference_between_two_members_rule_activations": 0.0,
+   "verdicts": {
+    "laboratory": "Positivo (+)",
+    "seat_network": "Altamente Positivo (+)",
+    "rule_module": "Altamente Positivo (+)",
+    "model_of_change": "Positivo (+)"
+   }
+  },
+  "no_problem_submitted": {
+   "index_psi": 4.077,
+   "algebraic_connectivity": [
+    0.42,
+    0.2357
+   ],
+   "new_operators": 14,
+   "scaling_exponent": 1.336,
+   "margin_of_the_error_threshold": 0.6336,
+   "economic_efficiency": 0.9161,
+   "validation_index": 0.0704,
+   "largest_difference_between_two_members_rule_activations": 0.0,
+   "verdicts": {
+    "laboratory": "Positivo (+)",
+    "seat_network": "Altamente Positivo (+)",
+    "rule_module": "Altamente Positivo (+)",
+    "model_of_change": "Positivo (+)"
+   }
+  },
+  "no_links_and_no_learning": {
+   "index_psi": 1.6263,
+   "algebraic_connectivity": [
+    0.42,
+    0.0
+   ],
+   "new_operators": 14,
+   "scaling_exponent": 1.336,
+   "margin_of_the_error_threshold": 0.6336,
+   "economic_efficiency": 2.5973,
+   "validation_index": 0.0,
+   "largest_difference_between_two_members_rule_activations": 0.0,
+   "verdicts": {
+    "laboratory": "Altamente Positivo (+)",
+    "seat_network": "Altamente Positivo (+)",
+    "rule_module": "Altamente Positivo (+)",
+    "model_of_change": "Positivo (+)"
+   }
+  },
+  "learning_rate_zero": {
+   "index_psi": 4.077,
+   "algebraic_connectivity": [
+    0.42,
+    0.2357
+   ],
+   "new_operators": 14,
+   "scaling_exponent": 1.336,
+   "margin_of_the_error_threshold": 0.6336,
+   "economic_efficiency": 0.9161,
+   "validation_index": 0.0704,
+   "largest_difference_between_two_members_rule_activations": 0.0,
+   "verdicts": {
+    "laboratory": "Positivo (+)",
+    "seat_network": "Altamente Positivo (+)",
+    "rule_module": "Altamente Positivo (+)",
+    "model_of_change": "Positivo (+)"
+   }
+  },
+  "learning_rate_times_ten": {
+   "index_psi": 4.077,
+   "algebraic_connectivity": [
+    0.42,
+    0.2358
+   ],
+   "new_operators": 14,
+   "scaling_exponent": 1.336,
+   "margin_of_the_error_threshold": 0.6336,
+   "economic_efficiency": 0.9161,
+   "validation_index": 0.0704,
+   "largest_difference_between_two_members_rule_activations": 0.0,
+   "verdicts": {
+    "laboratory": "Positivo (+)",
+    "seat_network": "Altamente Positivo (+)",
+    "rule_module": "Altamente Positivo (+)",
+    "model_of_change": "Positivo (+)"
+   }
+  },
+  "reset_at_a_change_of_problem_off": {
+   "index_psi": 4.077,
+   "algebraic_connectivity": [
+    0.42,
+    0.2357
+   ],
+   "new_operators": 14,
+   "scaling_exponent": 1.336,
+   "margin_of_the_error_threshold": 0.6336,
+   "economic_efficiency": 0.9161,
+   "validation_index": 0.0704,
+   "largest_difference_between_two_members_rule_activations": 0.0,
+   "verdicts": {
+    "laboratory": "Positivo (+)",
+    "seat_network": "Altamente Positivo (+)",
+    "rule_module": "Altamente Positivo (+)",
+    "model_of_change": "Positivo (+)"
+   }
+  },
+  "rule_activation_dynamics_off": {
+   "index_psi": 4.077,
+   "algebraic_connectivity": [
+    0.42,
+    0.2357
+   ],
+   "new_operators": 14,
+   "scaling_exponent": 1.336,
+   "margin_of_the_error_threshold": 0.6336,
+   "economic_efficiency": 0.9161,
+   "validation_index": 0.0704,
+   "largest_difference_between_two_members_rule_activations": 0.0,
+   "verdicts": {
+    "laboratory": "Positivo (+)",
+    "seat_network": "Altamente Positivo (+)",
+    "rule_module": "Altamente Positivo (+)",
+    "model_of_change": "Positivo (+)"
+   }
+  }
+ },
+ "fourth_formulation": {
+  "as_given": {
+   "total_evaluation": [
+    -0.1619,
+    0.3056
+   ],
+   "index_phi": [
+    0.1889,
+    0.6322
+   ],
+   "evaluations": {
+    "laboratory": 0.3623,
+    "seat_network": 0.422,
+    "rule_module": 0.6347,
+    "model_of_change": -0.3661
+   },
+   "gain_of_index_phi_per_project": {
+    "P1": 0.2061,
+    "P2": 0.1023,
+    "P3": 0.0544,
+    "P4": 0.0429,
+    "P5": 0.0422,
+    "P6": 0.0342
+   }
+  },
+  "rules_of_change_frozen": {
+   "total_evaluation": [
+    -0.1619,
+    0.3556
+   ],
+   "index_phi": [
+    0.1889,
+    0.6635
+   ],
+   "evaluations": {
+    "laboratory": 0.3623,
+    "seat_network": 0.5614,
+    "rule_module": 0.6392,
+    "model_of_change": -0.366
+   },
+   "gain_of_index_phi_per_project": {
+    "P1": 0.2064,
+    "P2": 0.1068,
+    "P3": 0.0613,
+    "P4": 0.0503,
+    "P5": 0.0493,
+    "P6": 0.0392
+   }
+  },
+  "projects_in_reverse_order": {
+   "total_evaluation": [
+    -0.1434,
+    0.2374
+   ],
+   "index_phi": [
+    0.1893,
+    0.6097
+   ],
+   "evaluations": {
+    "laboratory": 0.211,
+    "seat_network": 0.3332,
+    "rule_module": 0.6097,
+    "model_of_change": -0.3695
+   },
+   "gain_of_index_phi_per_project": {
+    "P6": 0.2462,
+    "P5": 0.1033,
+    "P4": 0.0515,
+    "P3": 0.0348,
+    "P2": 0.0176,
+    "P1": 0.0063
+   }
+  },
+  "no_work_at_all": {
+   "total_evaluation": [
+    -0.2683,
+    -0.4701
+   ],
+   "index_phi": [
+    0.1868,
+    0.3922
+   ],
+   "evaluations": {
+    "laboratory": -0.8,
+    "seat_network": -0.6113,
+    "rule_module": -0.1743,
+    "model_of_change": -0.2627
+   },
+   "gain_of_index_phi_per_project": {
+    "P1": 0.1712,
+    "P2": 0.0512,
+    "P3": 0.0109,
+    "P4": 0.0044,
+    "P5": 0.0026,
+    "P6": 0.0018
+   }
+  },
+  "no_work_at_all_rules_frozen": {
+   "total_evaluation": [
+    -0.2683,
+    -0.4661
+   ],
+   "index_phi": [
+    0.1868,
+    0.3922
+   ],
+   "evaluations": {
+    "laboratory": -0.8,
+    "seat_network": -0.6102,
+    "rule_module": -0.1607,
+    "model_of_change": -0.2619
+   },
+   "gain_of_index_phi_per_project": {
+    "P1": 0.1712,
+    "P2": 0.0512,
+    "P3": 0.0109,
+    "P4": 0.0044,
+    "P5": 0.0026,
+    "P6": 0.0018
+   }
+  }
+ }
+}

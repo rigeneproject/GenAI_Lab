@@ -1,0 +1,53 @@
+{
+ "meta": {
+  "run": "post-hoc check for M6 (R8): the belief of version 6 by size of task",
+  "script_sha256": "4eae21da24df43284c59f6a1972f44836126ead8716baac7f2d7db66c7ab3a59",
+  "model_run_sha256": "51f6b29aaed92f4c6ebf75cfc3ded87d6fa5667f7846083341b5c609fe6d0e87",
+  "python": "3.10.12"
+ },
+ "version_6_same_as_stored_long_run": {
+  "stored_script_sha256": "51f6b29aaed92f4c6ebf75cfc3ded87d6fa5667f7846083341b5c609fe6d0e87",
+  "arms": [
+   "v6_full"
+  ],
+  "replications": [
+   100,
+   100
+  ],
+  "values_compared": 687,
+  "values_different": 0,
+  "identical": true
+ },
+ "by_required_disciplines": {
+  "1": {
+   "assembled_answers_per_run": 64.1,
+   "mean_belief": 0.7225,
+   "share_right": 0.691,
+   "delivered_unverified": 0.683,
+   "verified": 0.3168,
+   "withheld_unverified": 0.0002,
+   "right_among_withheld_unverified": 1.0,
+   "right_answers_withheld_per_run": 0.01
+  },
+  "2": {
+   "assembled_answers_per_run": 120.2,
+   "mean_belief": 0.5103,
+   "share_right": 0.5367,
+   "delivered_unverified": 0.2495,
+   "verified": 0.7376,
+   "withheld_unverified": 0.0129,
+   "right_among_withheld_unverified": 0.2839,
+   "right_answers_withheld_per_run": 0.44
+  },
+  "4": {
+   "assembled_answers_per_run": 154.4,
+   "mean_belief": 0.2378,
+   "share_right": 0.2747,
+   "delivered_unverified": 0.0051,
+   "verified": 0.5419,
+   "withheld_unverified": 0.453,
+   "right_among_withheld_unverified": 0.2254,
+   "right_answers_withheld_per_run": 15.76
+  }
+ }
+}

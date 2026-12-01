@@ -1,0 +1,69 @@
+{
+ "cases": 200000,
+ "python": "3.10.12",
+ "one_step_budget_12": {
+  "correct": {
+   "simulated": 0.5447,
+   "exact": 0.5457,
+   "standard_errors_away": -0.91
+  },
+  "wrong": {
+   "simulated": 0.0969,
+   "exact": 0.096,
+   "standard_errors_away": 1.31
+  },
+  "suspended": {
+   "simulated": 0.3585,
+   "exact": 0.3583,
+   "standard_errors_away": 0.14
+  },
+  "cost": {
+   "simulated": 5.925,
+   "exact": 5.9313
+  }
+ },
+ "optimal_budget_12": {
+  "correct": {
+   "simulated": 0.8744,
+   "exact": 0.8742,
+   "standard_errors_away": 0.24
+  },
+  "wrong": {
+   "simulated": 0.1226,
+   "exact": 0.1227,
+   "standard_errors_away": -0.16
+  },
+  "suspended": {
+   "simulated": 0.003,
+   "exact": 0.0031,
+   "standard_errors_away": -0.48
+  },
+  "cost": {
+   "simulated": 9.544,
+   "exact": 9.5477
+  }
+ },
+ "two_steps_budget_16": {
+  "correct": {
+   "simulated": 0.9161,
+   "exact": 0.916,
+   "standard_errors_away": 0.21
+  },
+  "wrong": {
+   "simulated": 0.0733,
+   "exact": 0.0736,
+   "standard_errors_away": -0.48
+  },
+  "suspended": {
+   "simulated": 0.0106,
+   "exact": 0.0104,
+   "standard_errors_away": 0.66
+  },
+  "cost": {
+   "simulated": 12.951,
+   "exact": 12.9509
+  }
+ },
+ "largest_distance_in_standard_errors": 1.31,
+ "passed": true
+}

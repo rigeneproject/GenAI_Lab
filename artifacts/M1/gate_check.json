@@ -1,0 +1,32 @@
+{
+ "meta": {
+  "check": "post-hoc (R8): written after the first run of M1",
+  "model_run_sha256": "eaf8c8c7129a0da964105892cb74b68d3cc753e5ae7eb7dc8ea799848f9c9797",
+  "python": "3.10.12",
+  "replications": 300,
+  "cycles": 600
+ },
+ "trials_of_the_gate": {
+  "trials": 2608,
+  "accepted": 401,
+  "accepted_with_no_replayed_task_different": 67,
+  "removals_proposed": 1006,
+  "removals_accepted": 106,
+  "removals_alone": 52,
+  "removals_alone_with_no_replayed_task_different": 30,
+  "removals_with_another_flag": 54,
+  "removals_with_the_extra_step_removed_too": 47,
+  "removals_with_another_flag_and_no_replayed_task_different": 3,
+  "restorations_accepted": 19
+ },
+ "owner_first_on_against_off_without_search": {
+  "solved_flag_on": 0.6806,
+  "solved_flag_off": 0.6262,
+  "solved_on_minus_off": 0.0544,
+  "solved_on_minus_off_se": 0.003,
+  "yield_per_cost_flag_on": 0.3396,
+  "yield_per_cost_flag_off": 0.2761,
+  "yield_per_cost_on_minus_off": 0.0635,
+  "yield_per_cost_on_minus_off_se": 0.003
+ }
+}

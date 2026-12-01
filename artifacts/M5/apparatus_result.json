@@ -1,0 +1,2038 @@
+{
+ "meta": {
+  "run": "M5, a first apparatus in closed form: fixed against chosen measurements",
+  "status": "admits nothing (R2); a model of the builder (R13); no model called",
+  "script_sha256": "808ee59372c69a5959cee6f84c7bccb486775d1b0ae2b8a73da7902e7f3681d0",
+  "python": "3.10.12"
+ },
+ "parameters": {
+  "prior": [
+   0.3,
+   0.2,
+   0.3
+  ],
+  "first_reading_error": 0.15,
+  "error_price": 1.0,
+  "cost_price": 0.02,
+  "confident": 0.9,
+  "measurements": {
+   "dark_reading": {
+    "cost": 1.0,
+    "error": 0.15,
+    "low_if": [
+     1,
+     2
+    ]
+   },
+   "step_reading": {
+    "cost": 2.0,
+    "error": 0.15,
+    "low_if": [
+     0,
+     1
+    ]
+   },
+   "source_monitor": {
+    "cost": 4.0,
+    "error": 0.03,
+    "low_if": [
+     0
+    ]
+   },
+   "ambient_reference": {
+    "cost": 4.0,
+    "error": 0.03,
+    "low_if": [
+     2
+    ]
+   },
+   "sensor_calibration": {
+    "cost": 6.0,
+    "error": 0.03,
+    "low_if": [
+     1
+    ]
+   }
+  }
+ },
+ "states": [
+  [],
+  [
+   "ambient"
+  ],
+  [
+   "sensor"
+  ],
+  [
+   "sensor",
+   "ambient"
+  ],
+  [
+   "source"
+  ],
+  [
+   "source",
+   "ambient"
+  ],
+  [
+   "source",
+   "sensor"
+  ],
+  [
+   "source",
+   "sensor",
+   "ambient"
+  ]
+ ],
+ "belief_after_the_first_reading": [
+  0.1022,
+  0.2481,
+  0.1447,
+  0.062,
+  0.2481,
+  0.1063,
+  0.062,
+  0.0266
+ ],
+ "base": {
+  "0": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2481,
+    "suspended_and_ambiguous": 0.4017,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2481,
+    "suspended_and_ambiguous": 0.4017,
+    "cost": 0.0,
+    "value": 0.0,
+    "design": {
+     "dark_reading": 0,
+     "step_reading": 0,
+     "source_monitor": 0,
+     "ambient_reference": 0,
+     "sensor_calibration": 0
+    }
+   },
+   "one_step": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2481,
+    "suspended_and_ambiguous": 0.4017,
+    "cost": 0.0,
+    "value": 0.0,
+    "first_measurement": null
+   },
+   "two_steps": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2481,
+    "suspended_and_ambiguous": 0.4017,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "optimal": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2481,
+    "suspended_and_ambiguous": 0.4017,
+    "cost": 0.0,
+    "value": 0.0,
+    "first_measurement": null
+   }
+  },
+  "2": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2481,
+    "suspended_and_ambiguous": 0.4017,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.1792,
+    "wrong": 0.0884,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.7323,
+    "suspended_would_be_right": 0.2425,
+    "suspended_and_ambiguous": 0.3926,
+    "cost": 2.0,
+    "value": 0.0508,
+    "design": {
+     "dark_reading": 2,
+     "step_reading": 0,
+     "source_monitor": 0,
+     "ambient_reference": 0,
+     "sensor_calibration": 0
+    }
+   },
+   "one_step": {
+    "correct": 0.1792,
+    "wrong": 0.0884,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.7323,
+    "suspended_would_be_right": 0.2425,
+    "suspended_and_ambiguous": 0.3926,
+    "cost": 1.3952,
+    "value": 0.0629,
+    "first_measurement": "dark_reading"
+   },
+   "two_steps": {
+    "correct": 0.1792,
+    "wrong": 0.0884,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.7323,
+    "suspended_would_be_right": 0.2425,
+    "suspended_and_ambiguous": 0.3926,
+    "cost": 1.3952,
+    "value": 0.0629
+   },
+   "optimal": {
+    "correct": 0.1792,
+    "wrong": 0.0884,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.7323,
+    "suspended_would_be_right": 0.2425,
+    "suspended_and_ambiguous": 0.3926,
+    "cost": 1.3952,
+    "value": 0.0629,
+    "first_measurement": "dark_reading"
+   }
+  },
+  "4": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2481,
+    "suspended_and_ambiguous": 0.4017,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.4212,
+    "wrong": 0.1459,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.4329,
+    "suspended_would_be_right": 0.1426,
+    "suspended_and_ambiguous": 0.3337,
+    "cost": 4.0,
+    "value": 0.1953,
+    "design": {
+     "dark_reading": 2,
+     "step_reading": 1,
+     "source_monitor": 0,
+     "ambient_reference": 0,
+     "sensor_calibration": 0
+    }
+   },
+   "one_step": {
+    "correct": 0.4212,
+    "wrong": 0.1459,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.4329,
+    "suspended_would_be_right": 0.1314,
+    "suspended_and_ambiguous": 0.3337,
+    "cost": 3.3952,
+    "value": 0.2074,
+    "first_measurement": "dark_reading"
+   },
+   "two_steps": {
+    "correct": 0.4172,
+    "wrong": 0.1337,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.4491,
+    "suspended_would_be_right": 0.1355,
+    "suspended_and_ambiguous": 0.3403,
+    "cost": 3.3181,
+    "value": 0.2172
+   },
+   "optimal": {
+    "correct": 0.4172,
+    "wrong": 0.1337,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.4491,
+    "suspended_would_be_right": 0.1355,
+    "suspended_and_ambiguous": 0.3403,
+    "cost": 3.3181,
+    "value": 0.2172,
+    "first_measurement": "dark_reading"
+   }
+  },
+  "6": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2481,
+    "suspended_and_ambiguous": 0.4017,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.4735,
+    "wrong": 0.1277,
+    "wrong_and_confident": 0.0082,
+    "suspended": 0.3989,
+    "suspended_would_be_right": 0.1301,
+    "suspended_and_ambiguous": 0.3373,
+    "cost": 6.0,
+    "value": 0.2258,
+    "design": {
+     "dark_reading": 4,
+     "step_reading": 1,
+     "source_monitor": 0,
+     "ambient_reference": 0,
+     "sensor_calibration": 0
+    }
+   },
+   "one_step": {
+    "correct": 0.4285,
+    "wrong": 0.068,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.5035,
+    "suspended_would_be_right": 0.1621,
+    "suspended_and_ambiguous": 0.3601,
+    "cost": 4.4461,
+    "value": 0.2715,
+    "first_measurement": "dark_reading"
+   },
+   "two_steps": {
+    "correct": 0.4704,
+    "wrong": 0.0613,
+    "wrong_and_confident": 0.0068,
+    "suspended": 0.4682,
+    "suspended_would_be_right": 0.1498,
+    "suspended_and_ambiguous": 0.3761,
+    "cost": 5.0613,
+    "value": 0.3079
+   },
+   "optimal": {
+    "correct": 0.4813,
+    "wrong": 0.0646,
+    "wrong_and_confident": 0.0151,
+    "suspended": 0.454,
+    "suspended_would_be_right": 0.1463,
+    "suspended_and_ambiguous": 0.3704,
+    "cost": 5.2688,
+    "value": 0.3114,
+    "first_measurement": "dark_reading"
+   }
+  },
+  "8": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2481,
+    "suspended_and_ambiguous": 0.4017,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.7031,
+    "wrong": 0.2969,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.0,
+    "suspended_would_be_right": 0.0,
+    "suspended_and_ambiguous": 0.0,
+    "cost": 8.0,
+    "value": 0.2461,
+    "design": {
+     "dark_reading": 0,
+     "step_reading": 0,
+     "source_monitor": 1,
+     "ambient_reference": 1,
+     "sensor_calibration": 0
+    }
+   },
+   "one_step": {
+    "correct": 0.5173,
+    "wrong": 0.127,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.3558,
+    "suspended_would_be_right": 0.1046,
+    "suspended_and_ambiguous": 0.2902,
+    "cost": 5.1351,
+    "value": 0.2876,
+    "first_measurement": "dark_reading"
+   },
+   "two_steps": {
+    "correct": 0.72,
+    "wrong": 0.271,
+    "wrong_and_confident": 0.0061,
+    "suspended": 0.009,
+    "suspended_would_be_right": 0.0039,
+    "suspended_and_ambiguous": 0.0034,
+    "cost": 7.5371,
+    "value": 0.2983
+   },
+   "optimal": {
+    "correct": 0.6046,
+    "wrong": 0.0906,
+    "wrong_and_confident": 0.0217,
+    "suspended": 0.3048,
+    "suspended_would_be_right": 0.1142,
+    "suspended_and_ambiguous": 0.2514,
+    "cost": 7.3095,
+    "value": 0.3678,
+    "first_measurement": "dark_reading"
+   }
+  },
+  "12": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2481,
+    "suspended_and_ambiguous": 0.4017,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.8429,
+    "wrong": 0.1571,
+    "wrong_and_confident": 0.0184,
+    "suspended": 0.0,
+    "suspended_would_be_right": 0.0,
+    "suspended_and_ambiguous": 0.0,
+    "cost": 12.0,
+    "value": 0.4457,
+    "design": {
+     "dark_reading": 4,
+     "step_reading": 0,
+     "source_monitor": 1,
+     "ambient_reference": 1,
+     "sensor_calibration": 0
+    }
+   },
+   "one_step": {
+    "correct": 0.5457,
+    "wrong": 0.096,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.3583,
+    "suspended_would_be_right": 0.1057,
+    "suspended_and_ambiguous": 0.2915,
+    "cost": 5.9313,
+    "value": 0.3311,
+    "first_measurement": "dark_reading"
+   },
+   "two_steps": {
+    "correct": 0.8726,
+    "wrong": 0.1274,
+    "wrong_and_confident": 0.0369,
+    "suspended": 0.0,
+    "suspended_would_be_right": 0.0,
+    "suspended_and_ambiguous": 0.0,
+    "cost": 10.0976,
+    "value": 0.5432
+   },
+   "optimal": {
+    "correct": 0.8742,
+    "wrong": 0.1227,
+    "wrong_and_confident": 0.0321,
+    "suspended": 0.0031,
+    "suspended_would_be_right": 0.0015,
+    "suspended_and_ambiguous": 0.0029,
+    "cost": 9.5477,
+    "value": 0.5605,
+    "first_measurement": "source_monitor"
+   }
+  },
+  "16": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2481,
+    "suspended_and_ambiguous": 0.4017,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.9127,
+    "wrong": 0.0873,
+    "wrong_and_confident": 0.0229,
+    "suspended": 0.0,
+    "suspended_would_be_right": 0.0,
+    "suspended_and_ambiguous": 0.0,
+    "cost": 14.0,
+    "value": 0.5453,
+    "design": {
+     "dark_reading": 0,
+     "step_reading": 0,
+     "source_monitor": 1,
+     "ambient_reference": 1,
+     "sensor_calibration": 1
+    }
+   },
+   "one_step": {
+    "correct": 0.5556,
+    "wrong": 0.0886,
+    "wrong_and_confident": 0.011,
+    "suspended": 0.3558,
+    "suspended_would_be_right": 0.1046,
+    "suspended_and_ambiguous": 0.2902,
+    "cost": 6.7278,
+    "value": 0.3324,
+    "first_measurement": "dark_reading"
+   },
+   "two_steps": {
+    "correct": 0.916,
+    "wrong": 0.0736,
+    "wrong_and_confident": 0.0511,
+    "suspended": 0.0104,
+    "suspended_would_be_right": 0.0051,
+    "suspended_and_ambiguous": 0.0031,
+    "cost": 12.9509,
+    "value": 0.5834
+   },
+   "optimal": {
+    "correct": 0.925,
+    "wrong": 0.0741,
+    "wrong_and_confident": 0.0441,
+    "suspended": 0.001,
+    "suspended_would_be_right": 0.0005,
+    "suspended_and_ambiguous": 0.0003,
+    "cost": 11.5425,
+    "value": 0.6201,
+    "first_measurement": "source_monitor"
+   }
+  },
+  "24": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2481,
+    "suspended_and_ambiguous": 0.4017,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.9127,
+    "wrong": 0.0873,
+    "wrong_and_confident": 0.0229,
+    "suspended": 0.0,
+    "suspended_would_be_right": 0.0,
+    "suspended_and_ambiguous": 0.0,
+    "cost": 14.0,
+    "value": 0.5453,
+    "design": {
+     "dark_reading": 0,
+     "step_reading": 0,
+     "source_monitor": 1,
+     "ambient_reference": 1,
+     "sensor_calibration": 1
+    }
+   },
+   "one_step": {
+    "correct": 0.5685,
+    "wrong": 0.0757,
+    "wrong_and_confident": 0.0145,
+    "suspended": 0.3558,
+    "suspended_would_be_right": 0.1046,
+    "suspended_and_ambiguous": 0.2902,
+    "cost": 7.1387,
+    "value": 0.3501,
+    "first_measurement": "dark_reading"
+   },
+   "two_steps": {
+    "correct": 0.9539,
+    "wrong": 0.0461,
+    "wrong_and_confident": 0.0384,
+    "suspended": 0.0,
+    "suspended_would_be_right": 0.0,
+    "suspended_and_ambiguous": 0.0,
+    "cost": 14.782,
+    "value": 0.6122
+   },
+   "optimal": {
+    "correct": 0.96,
+    "wrong": 0.0399,
+    "wrong_and_confident": 0.0309,
+    "suspended": 0.0001,
+    "suspended_would_be_right": 0.0,
+    "suspended_and_ambiguous": 0.0,
+    "cost": 13.1985,
+    "value": 0.6561,
+    "first_measurement": "dark_reading"
+   }
+  }
+ },
+ "no_references": {
+  "ceiling": {
+   "correct_at_most": 0.5983321751216123,
+   "mass_of_the_ambiguous_signature": 0.4016678248783878,
+   "largest_state_in_it": 0.3602941176470588
+  },
+  "0": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2481,
+    "suspended_and_ambiguous": 0.4017,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2481,
+    "suspended_and_ambiguous": 0.4017,
+    "cost": 0.0,
+    "value": 0.0,
+    "design": {
+     "dark_reading": 0,
+     "step_reading": 0
+    }
+   },
+   "one_step": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2481,
+    "suspended_and_ambiguous": 0.4017,
+    "cost": 0.0,
+    "value": 0.0,
+    "first_measurement": null
+   },
+   "two_steps": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2481,
+    "suspended_and_ambiguous": 0.4017,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "optimal": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2481,
+    "suspended_and_ambiguous": 0.4017,
+    "cost": 0.0,
+    "value": 0.0,
+    "first_measurement": null
+   }
+  },
+  "2": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2481,
+    "suspended_and_ambiguous": 0.4017,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.1792,
+    "wrong": 0.0884,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.7323,
+    "suspended_would_be_right": 0.2425,
+    "suspended_and_ambiguous": 0.3926,
+    "cost": 2.0,
+    "value": 0.0508,
+    "design": {
+     "dark_reading": 2,
+     "step_reading": 0
+    }
+   },
+   "one_step": {
+    "correct": 0.1792,
+    "wrong": 0.0884,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.7323,
+    "suspended_would_be_right": 0.2425,
+    "suspended_and_ambiguous": 0.3926,
+    "cost": 1.3952,
+    "value": 0.0629,
+    "first_measurement": "dark_reading"
+   },
+   "two_steps": {
+    "correct": 0.1792,
+    "wrong": 0.0884,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.7323,
+    "suspended_would_be_right": 0.2425,
+    "suspended_and_ambiguous": 0.3926,
+    "cost": 1.3952,
+    "value": 0.0629
+   },
+   "optimal": {
+    "correct": 0.1792,
+    "wrong": 0.0884,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.7323,
+    "suspended_would_be_right": 0.2425,
+    "suspended_and_ambiguous": 0.3926,
+    "cost": 1.3952,
+    "value": 0.0629,
+    "first_measurement": "dark_reading"
+   }
+  },
+  "4": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2481,
+    "suspended_and_ambiguous": 0.4017,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.4212,
+    "wrong": 0.1459,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.4329,
+    "suspended_would_be_right": 0.1426,
+    "suspended_and_ambiguous": 0.3337,
+    "cost": 4.0,
+    "value": 0.1953,
+    "design": {
+     "dark_reading": 2,
+     "step_reading": 1
+    }
+   },
+   "one_step": {
+    "correct": 0.4212,
+    "wrong": 0.1459,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.4329,
+    "suspended_would_be_right": 0.1314,
+    "suspended_and_ambiguous": 0.3337,
+    "cost": 3.3952,
+    "value": 0.2074,
+    "first_measurement": "dark_reading"
+   },
+   "two_steps": {
+    "correct": 0.4172,
+    "wrong": 0.1337,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.4491,
+    "suspended_would_be_right": 0.1355,
+    "suspended_and_ambiguous": 0.3403,
+    "cost": 3.3181,
+    "value": 0.2172
+   },
+   "optimal": {
+    "correct": 0.4172,
+    "wrong": 0.1337,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.4491,
+    "suspended_would_be_right": 0.1355,
+    "suspended_and_ambiguous": 0.3403,
+    "cost": 3.3181,
+    "value": 0.2172,
+    "first_measurement": "dark_reading"
+   }
+  },
+  "6": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2481,
+    "suspended_and_ambiguous": 0.4017,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.4735,
+    "wrong": 0.1277,
+    "wrong_and_confident": 0.0082,
+    "suspended": 0.3989,
+    "suspended_would_be_right": 0.1301,
+    "suspended_and_ambiguous": 0.3373,
+    "cost": 6.0,
+    "value": 0.2258,
+    "design": {
+     "dark_reading": 4,
+     "step_reading": 1
+    }
+   },
+   "one_step": {
+    "correct": 0.4346,
+    "wrong": 0.0773,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.4881,
+    "suspended_would_be_right": 0.1482,
+    "suspended_and_ambiguous": 0.3763,
+    "cost": 4.2626,
+    "value": 0.272,
+    "first_measurement": "dark_reading"
+   },
+   "two_steps": {
+    "correct": 0.4535,
+    "wrong": 0.0783,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.4682,
+    "suspended_would_be_right": 0.1498,
+    "suspended_and_ambiguous": 0.3761,
+    "cost": 4.7174,
+    "value": 0.2809
+   },
+   "optimal": {
+    "correct": 0.4644,
+    "wrong": 0.0815,
+    "wrong_and_confident": 0.0083,
+    "suspended": 0.454,
+    "suspended_would_be_right": 0.1463,
+    "suspended_and_ambiguous": 0.3704,
+    "cost": 4.9249,
+    "value": 0.2844,
+    "first_measurement": "dark_reading"
+   }
+  },
+  "8": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2481,
+    "suspended_and_ambiguous": 0.4017,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.4588,
+    "wrong": 0.0556,
+    "wrong_and_confident": 0.0176,
+    "suspended": 0.4856,
+    "suspended_would_be_right": 0.1731,
+    "suspended_and_ambiguous": 0.3879,
+    "cost": 8.0,
+    "value": 0.2431,
+    "design": {
+     "dark_reading": 4,
+     "step_reading": 2
+    }
+   },
+   "one_step": {
+    "correct": 0.4637,
+    "wrong": 0.0729,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.4634,
+    "suspended_would_be_right": 0.1368,
+    "suspended_and_ambiguous": 0.3752,
+    "cost": 4.5957,
+    "value": 0.2989,
+    "first_measurement": "dark_reading"
+   },
+   "two_steps": {
+    "correct": 0.5031,
+    "wrong": 0.0636,
+    "wrong_and_confident": 0.0207,
+    "suspended": 0.4333,
+    "suspended_would_be_right": 0.1369,
+    "suspended_and_ambiguous": 0.3739,
+    "cost": 5.8957,
+    "value": 0.3216
+   },
+   "optimal": {
+    "correct": 0.5067,
+    "wrong": 0.0633,
+    "wrong_and_confident": 0.0228,
+    "suspended": 0.43,
+    "suspended_would_be_right": 0.1375,
+    "suspended_and_ambiguous": 0.3726,
+    "cost": 6.0106,
+    "value": 0.3232,
+    "first_measurement": "dark_reading"
+   }
+  },
+  "12": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2481,
+    "suspended_and_ambiguous": 0.4017,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.547,
+    "wrong": 0.0647,
+    "wrong_and_confident": 0.0101,
+    "suspended": 0.3883,
+    "suspended_would_be_right": 0.1323,
+    "suspended_and_ambiguous": 0.3672,
+    "cost": 11.0,
+    "value": 0.2623,
+    "design": {
+     "dark_reading": 5,
+     "step_reading": 3
+    }
+   },
+   "one_step": {
+    "correct": 0.4695,
+    "wrong": 0.0637,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.4668,
+    "suspended_would_be_right": 0.1373,
+    "suspended_and_ambiguous": 0.3804,
+    "cost": 4.7711,
+    "value": 0.3104,
+    "first_measurement": "dark_reading"
+   },
+   "two_steps": {
+    "correct": 0.5285,
+    "wrong": 0.042,
+    "wrong_and_confident": 0.0299,
+    "suspended": 0.4295,
+    "suspended_would_be_right": 0.1368,
+    "suspended_and_ambiguous": 0.3788,
+    "cost": 6.763,
+    "value": 0.3513
+   },
+   "optimal": {
+    "correct": 0.5522,
+    "wrong": 0.0373,
+    "wrong_and_confident": 0.0249,
+    "suspended": 0.4105,
+    "suspended_would_be_right": 0.139,
+    "suspended_and_ambiguous": 0.3831,
+    "cost": 7.9864,
+    "value": 0.3552,
+    "first_measurement": "dark_reading"
+   }
+  },
+  "16": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2481,
+    "suspended_and_ambiguous": 0.4017,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.547,
+    "wrong": 0.0647,
+    "wrong_and_confident": 0.0101,
+    "suspended": 0.3883,
+    "suspended_would_be_right": 0.1323,
+    "suspended_and_ambiguous": 0.3672,
+    "cost": 11.0,
+    "value": 0.2623,
+    "design": {
+     "dark_reading": 5,
+     "step_reading": 3
+    }
+   },
+   "one_step": {
+    "correct": 0.4702,
+    "wrong": 0.0625,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.4673,
+    "suspended_would_be_right": 0.1373,
+    "suspended_and_ambiguous": 0.3811,
+    "cost": 4.7938,
+    "value": 0.3118,
+    "first_measurement": "dark_reading"
+   },
+   "two_steps": {
+    "correct": 0.5364,
+    "wrong": 0.0348,
+    "wrong_and_confident": 0.0312,
+    "suspended": 0.4288,
+    "suspended_would_be_right": 0.1367,
+    "suspended_and_ambiguous": 0.3794,
+    "cost": 7.0571,
+    "value": 0.3605
+   },
+   "optimal": {
+    "correct": 0.5676,
+    "wrong": 0.0278,
+    "wrong_and_confident": 0.0239,
+    "suspended": 0.4046,
+    "suspended_would_be_right": 0.1394,
+    "suspended_and_ambiguous": 0.3863,
+    "cost": 8.6767,
+    "value": 0.3662,
+    "first_measurement": "dark_reading"
+   }
+  },
+  "24": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2481,
+    "suspended_and_ambiguous": 0.4017,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.547,
+    "wrong": 0.0647,
+    "wrong_and_confident": 0.0101,
+    "suspended": 0.3883,
+    "suspended_would_be_right": 0.1323,
+    "suspended_and_ambiguous": 0.3672,
+    "cost": 11.0,
+    "value": 0.2623,
+    "design": {
+     "dark_reading": 5,
+     "step_reading": 3
+    }
+   },
+   "one_step": {
+    "correct": 0.4703,
+    "wrong": 0.0623,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.4673,
+    "suspended_would_be_right": 0.1374,
+    "suspended_and_ambiguous": 0.3812,
+    "cost": 4.7971,
+    "value": 0.3121,
+    "first_measurement": "dark_reading"
+   },
+   "two_steps": {
+    "correct": 0.54,
+    "wrong": 0.0314,
+    "wrong_and_confident": 0.031,
+    "suspended": 0.4287,
+    "suspended_would_be_right": 0.1367,
+    "suspended_and_ambiguous": 0.3795,
+    "cost": 7.197,
+    "value": 0.3647
+   },
+   "optimal": {
+    "correct": 0.5737,
+    "wrong": 0.0237,
+    "wrong_and_confident": 0.0233,
+    "suspended": 0.4026,
+    "suspended_would_be_right": 0.1396,
+    "suspended_and_ambiguous": 0.3874,
+    "cost": 8.9396,
+    "value": 0.3712,
+    "first_measurement": "dark_reading"
+   }
+  }
+ },
+ "own_readings_twice_as_noisy_as_believed": {
+  "0": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0,
+    "design": {
+     "dark_reading": 0,
+     "step_reading": 0,
+     "source_monitor": 0,
+     "ambient_reference": 0,
+     "sensor_calibration": 0
+    }
+   },
+   "one_step": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0,
+    "first_measurement": null
+   },
+   "two_steps": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "optimal": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0,
+    "first_measurement": null
+   }
+  },
+  "2": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.1061,
+    "wrong": 0.1571,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.7368,
+    "suspended_would_be_right": 0.197,
+    "suspended_and_ambiguous": 0.319,
+    "cost": 2.0,
+    "value": -0.091,
+    "design": {
+     "dark_reading": 2,
+     "step_reading": 0,
+     "source_monitor": 0,
+     "ambient_reference": 0,
+     "sensor_calibration": 0
+    }
+   },
+   "one_step": {
+    "correct": 0.1061,
+    "wrong": 0.1571,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.7368,
+    "suspended_would_be_right": 0.197,
+    "suspended_and_ambiguous": 0.319,
+    "cost": 1.4732,
+    "value": -0.0805,
+    "first_measurement": "dark_reading"
+   },
+   "two_steps": {
+    "correct": 0.1061,
+    "wrong": 0.1571,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.7368,
+    "suspended_would_be_right": 0.197,
+    "suspended_and_ambiguous": 0.319,
+    "cost": 1.4732,
+    "value": -0.0805
+   },
+   "optimal": {
+    "correct": 0.1061,
+    "wrong": 0.1571,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.7368,
+    "suspended_would_be_right": 0.197,
+    "suspended_and_ambiguous": 0.319,
+    "cost": 1.4732,
+    "value": -0.0805,
+    "first_measurement": "dark_reading"
+   }
+  },
+  "4": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.2864,
+    "wrong": 0.3208,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.3928,
+    "suspended_would_be_right": 0.107,
+    "suspended_and_ambiguous": 0.2233,
+    "cost": 4.0,
+    "value": -0.1144,
+    "design": {
+     "dark_reading": 2,
+     "step_reading": 1,
+     "source_monitor": 0,
+     "ambient_reference": 0,
+     "sensor_calibration": 0
+    }
+   },
+   "one_step": {
+    "correct": 0.2864,
+    "wrong": 0.3208,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.3928,
+    "suspended_would_be_right": 0.0937,
+    "suspended_and_ambiguous": 0.2233,
+    "cost": 3.4732,
+    "value": -0.1038,
+    "first_measurement": "dark_reading"
+   },
+   "two_steps": {
+    "correct": 0.2769,
+    "wrong": 0.2862,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.4369,
+    "suspended_would_be_right": 0.1033,
+    "suspended_and_ambiguous": 0.2387,
+    "cost": 3.3626,
+    "value": -0.0766
+   },
+   "optimal": {
+    "correct": 0.2769,
+    "wrong": 0.2862,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.4369,
+    "suspended_would_be_right": 0.1033,
+    "suspended_and_ambiguous": 0.2387,
+    "cost": 3.3626,
+    "value": -0.0766,
+    "first_measurement": "dark_reading"
+   }
+  },
+  "6": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.3364,
+    "wrong": 0.3039,
+    "wrong_and_confident": 0.0181,
+    "suspended": 0.3597,
+    "suspended_would_be_right": 0.0977,
+    "suspended_and_ambiguous": 0.2248,
+    "cost": 6.0,
+    "value": -0.0875,
+    "design": {
+     "dark_reading": 4,
+     "step_reading": 1,
+     "source_monitor": 0,
+     "ambient_reference": 0,
+     "sensor_calibration": 0
+    }
+   },
+   "one_step": {
+    "correct": 0.3242,
+    "wrong": 0.1557,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.5202,
+    "suspended_would_be_right": 0.1378,
+    "suspended_and_ambiguous": 0.2611,
+    "cost": 4.7042,
+    "value": 0.0744,
+    "first_measurement": "dark_reading"
+   },
+   "two_steps": {
+    "correct": 0.3538,
+    "wrong": 0.1898,
+    "wrong_and_confident": 0.0191,
+    "suspended": 0.4564,
+    "suspended_would_be_right": 0.1165,
+    "suspended_and_ambiguous": 0.2688,
+    "cost": 5.2192,
+    "value": 0.0596
+   },
+   "optimal": {
+    "correct": 0.3741,
+    "wrong": 0.2044,
+    "wrong_and_confident": 0.0459,
+    "suspended": 0.4216,
+    "suspended_would_be_right": 0.109,
+    "suspended_and_ambiguous": 0.2566,
+    "cost": 5.3892,
+    "value": 0.0619,
+    "first_measurement": "dark_reading"
+   }
+  },
+  "8": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.6135,
+    "wrong": 0.3865,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.0,
+    "suspended_would_be_right": 0.0,
+    "suspended_and_ambiguous": 0.0,
+    "cost": 8.0,
+    "value": 0.067,
+    "design": {
+     "dark_reading": 0,
+     "step_reading": 0,
+     "source_monitor": 1,
+     "ambient_reference": 1,
+     "sensor_calibration": 0
+    }
+   },
+   "one_step": {
+    "correct": 0.4506,
+    "wrong": 0.2673,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.2822,
+    "suspended_would_be_right": 0.0619,
+    "suspended_and_ambiguous": 0.1718,
+    "cost": 5.5523,
+    "value": 0.0722,
+    "first_measurement": "dark_reading"
+   },
+   "two_steps": {
+    "correct": 0.5964,
+    "wrong": 0.3768,
+    "wrong_and_confident": 0.0128,
+    "suspended": 0.0268,
+    "suspended_would_be_right": 0.0093,
+    "suspended_and_ambiguous": 0.0079,
+    "cost": 7.5772,
+    "value": 0.0681
+   },
+   "optimal": {
+    "correct": 0.4662,
+    "wrong": 0.2116,
+    "wrong_and_confident": 0.0698,
+    "suspended": 0.3223,
+    "suspended_would_be_right": 0.0903,
+    "suspended_and_ambiguous": 0.202,
+    "cost": 7.3941,
+    "value": 0.1067,
+    "first_measurement": "dark_reading"
+   }
+  },
+  "12": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.7491,
+    "wrong": 0.2509,
+    "wrong_and_confident": 0.0363,
+    "suspended": 0.0,
+    "suspended_would_be_right": 0.0,
+    "suspended_and_ambiguous": 0.0,
+    "cost": 12.0,
+    "value": 0.2583,
+    "design": {
+     "dark_reading": 4,
+     "step_reading": 0,
+     "source_monitor": 1,
+     "ambient_reference": 1,
+     "sensor_calibration": 0
+    }
+   },
+   "one_step": {
+    "correct": 0.5114,
+    "wrong": 0.1963,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.2923,
+    "suspended_would_be_right": 0.0651,
+    "suspended_and_ambiguous": 0.1754,
+    "cost": 7.0129,
+    "value": 0.1748,
+    "first_measurement": "dark_reading"
+   },
+   "two_steps": {
+    "correct": 0.7592,
+    "wrong": 0.2408,
+    "wrong_and_confident": 0.0719,
+    "suspended": 0.0,
+    "suspended_would_be_right": 0.0,
+    "suspended_and_ambiguous": 0.0,
+    "cost": 10.3824,
+    "value": 0.3108
+   },
+   "optimal": {
+    "correct": 0.7523,
+    "wrong": 0.241,
+    "wrong_and_confident": 0.074,
+    "suspended": 0.0066,
+    "suspended_would_be_right": 0.0028,
+    "suspended_and_ambiguous": 0.0052,
+    "cost": 10.0228,
+    "value": 0.3108,
+    "first_measurement": "source_monitor"
+   }
+  },
+  "16": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.9127,
+    "wrong": 0.0873,
+    "wrong_and_confident": 0.0307,
+    "suspended": 0.0,
+    "suspended_would_be_right": 0.0,
+    "suspended_and_ambiguous": 0.0,
+    "cost": 14.0,
+    "value": 0.5453,
+    "design": {
+     "dark_reading": 0,
+     "step_reading": 0,
+     "source_monitor": 1,
+     "ambient_reference": 1,
+     "sensor_calibration": 1
+    }
+   },
+   "one_step": {
+    "correct": 0.56,
+    "wrong": 0.1578,
+    "wrong_and_confident": 0.0129,
+    "suspended": 0.2822,
+    "suspended_would_be_right": 0.0619,
+    "suspended_and_ambiguous": 0.1718,
+    "cost": 8.4246,
+    "value": 0.2337,
+    "first_measurement": "dark_reading"
+   },
+   "two_steps": {
+    "correct": 0.8781,
+    "wrong": 0.0988,
+    "wrong_and_confident": 0.0701,
+    "suspended": 0.0232,
+    "suspended_would_be_right": 0.003,
+    "suspended_and_ambiguous": 0.0018,
+    "cost": 13.5502,
+    "value": 0.5083
+   },
+   "optimal": {
+    "correct": 0.8288,
+    "wrong": 0.1679,
+    "wrong_and_confident": 0.0917,
+    "suspended": 0.0033,
+    "suspended_would_be_right": 0.0003,
+    "suspended_and_ambiguous": 0.0011,
+    "cost": 12.416,
+    "value": 0.4126,
+    "first_measurement": "source_monitor"
+   }
+  },
+  "24": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.9127,
+    "wrong": 0.0873,
+    "wrong_and_confident": 0.0307,
+    "suspended": 0.0,
+    "suspended_would_be_right": 0.0,
+    "suspended_and_ambiguous": 0.0,
+    "cost": 14.0,
+    "value": 0.5453,
+    "design": {
+     "dark_reading": 0,
+     "step_reading": 0,
+     "source_monitor": 1,
+     "ambient_reference": 1,
+     "sensor_calibration": 1
+    }
+   },
+   "one_step": {
+    "correct": 0.5966,
+    "wrong": 0.121,
+    "wrong_and_confident": 0.02,
+    "suspended": 0.2825,
+    "suspended_would_be_right": 0.062,
+    "suspended_and_ambiguous": 0.1719,
+    "cost": 9.1968,
+    "value": 0.2916,
+    "first_measurement": "dark_reading"
+   },
+   "two_steps": {
+    "correct": 0.9141,
+    "wrong": 0.0859,
+    "wrong_and_confident": 0.069,
+    "suspended": 0.0,
+    "suspended_would_be_right": 0.0,
+    "suspended_and_ambiguous": 0.0,
+    "cost": 16.0346,
+    "value": 0.5075
+   },
+   "optimal": {
+    "correct": 0.8687,
+    "wrong": 0.13,
+    "wrong_and_confident": 0.1083,
+    "suspended": 0.0013,
+    "suspended_would_be_right": 0.0002,
+    "suspended_and_ambiguous": 0.0004,
+    "cost": 15.0373,
+    "value": 0.4379,
+    "first_measurement": "dark_reading"
+   }
+  }
+ },
+ "own_readings_twice_as_noisy_and_known": {
+  "0": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0,
+    "design": {
+     "dark_reading": 0,
+     "step_reading": 0,
+     "source_monitor": 0,
+     "ambient_reference": 0,
+     "sensor_calibration": 0
+    }
+   },
+   "one_step": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0,
+    "first_measurement": null
+   },
+   "two_steps": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "optimal": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0,
+    "first_measurement": null
+   }
+  },
+  "2": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0,
+    "design": {
+     "dark_reading": 0,
+     "step_reading": 0,
+     "source_monitor": 0,
+     "ambient_reference": 0,
+     "sensor_calibration": 0
+    }
+   },
+   "one_step": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0,
+    "first_measurement": null
+   },
+   "two_steps": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "optimal": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0,
+    "first_measurement": null
+   }
+  },
+  "4": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0,
+    "design": {
+     "dark_reading": 0,
+     "step_reading": 0,
+     "source_monitor": 0,
+     "ambient_reference": 0,
+     "sensor_calibration": 0
+    }
+   },
+   "one_step": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0,
+    "first_measurement": null
+   },
+   "two_steps": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "optimal": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0,
+    "first_measurement": null
+   }
+  },
+  "6": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.294,
+    "wrong": 0.1344,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.5716,
+    "suspended_would_be_right": 0.2352,
+    "suspended_and_ambiguous": 0.2474,
+    "cost": 6.0,
+    "value": 0.0396,
+    "design": {
+     "dark_reading": 2,
+     "step_reading": 0,
+     "source_monitor": 1,
+     "ambient_reference": 0,
+     "sensor_calibration": 0
+    }
+   },
+   "one_step": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0,
+    "first_measurement": null
+   },
+   "two_steps": {
+    "correct": 0.2058,
+    "wrong": 0.0574,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.7368,
+    "suspended_would_be_right": 0.197,
+    "suspended_and_ambiguous": 0.319,
+    "cost": 2.526,
+    "value": 0.0979
+   },
+   "optimal": {
+    "correct": 0.2058,
+    "wrong": 0.0574,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.7368,
+    "suspended_would_be_right": 0.197,
+    "suspended_and_ambiguous": 0.319,
+    "cost": 2.526,
+    "value": 0.0979,
+    "first_measurement": "dark_reading"
+   }
+  },
+  "8": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.6984,
+    "wrong": 0.3016,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.0,
+    "suspended_would_be_right": 0.0,
+    "suspended_and_ambiguous": 0.0,
+    "cost": 8.0,
+    "value": 0.2368,
+    "design": {
+     "dark_reading": 0,
+     "step_reading": 0,
+     "source_monitor": 1,
+     "ambient_reference": 1,
+     "sensor_calibration": 0
+    }
+   },
+   "one_step": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0,
+    "first_measurement": null
+   },
+   "two_steps": {
+    "correct": 0.6984,
+    "wrong": 0.3016,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.0,
+    "suspended_would_be_right": 0.0,
+    "suspended_and_ambiguous": 0.0,
+    "cost": 8.0,
+    "value": 0.2368
+   },
+   "optimal": {
+    "correct": 0.6984,
+    "wrong": 0.3016,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.0,
+    "suspended_would_be_right": 0.0,
+    "suspended_and_ambiguous": 0.0,
+    "cost": 8.0,
+    "value": 0.2368,
+    "first_measurement": "source_monitor"
+   }
+  },
+  "12": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.7741,
+    "wrong": 0.2222,
+    "wrong_and_confident": 0.0115,
+    "suspended": 0.0037,
+    "suspended_would_be_right": 0.0016,
+    "suspended_and_ambiguous": 0.0005,
+    "cost": 12.0,
+    "value": 0.3118,
+    "design": {
+     "dark_reading": 4,
+     "step_reading": 0,
+     "source_monitor": 1,
+     "ambient_reference": 1,
+     "sensor_calibration": 0
+    }
+   },
+   "one_step": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0,
+    "first_measurement": null
+   },
+   "two_steps": {
+    "correct": 0.7735,
+    "wrong": 0.2265,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.0,
+    "suspended_would_be_right": 0.0,
+    "suspended_and_ambiguous": 0.0,
+    "cost": 9.5163,
+    "value": 0.3567
+   },
+   "optimal": {
+    "correct": 0.7735,
+    "wrong": 0.2265,
+    "wrong_and_confident": 0.0,
+    "suspended": 0.0,
+    "suspended_would_be_right": 0.0,
+    "suspended_and_ambiguous": 0.0,
+    "cost": 9.5163,
+    "value": 0.3567,
+    "first_measurement": "source_monitor"
+   }
+  },
+  "16": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.9127,
+    "wrong": 0.0873,
+    "wrong_and_confident": 0.0467,
+    "suspended": 0.0,
+    "suspended_would_be_right": 0.0,
+    "suspended_and_ambiguous": 0.0,
+    "cost": 14.0,
+    "value": 0.5453,
+    "design": {
+     "dark_reading": 0,
+     "step_reading": 0,
+     "source_monitor": 1,
+     "ambient_reference": 1,
+     "sensor_calibration": 1
+    }
+   },
+   "one_step": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0,
+    "first_measurement": null
+   },
+   "two_steps": {
+    "correct": 0.9127,
+    "wrong": 0.0873,
+    "wrong_and_confident": 0.0467,
+    "suspended": 0.0,
+    "suspended_would_be_right": 0.0,
+    "suspended_and_ambiguous": 0.0,
+    "cost": 14.0,
+    "value": 0.5453
+   },
+   "optimal": {
+    "correct": 0.9112,
+    "wrong": 0.0888,
+    "wrong_and_confident": 0.0516,
+    "suspended": 0.0,
+    "suspended_would_be_right": 0.0,
+    "suspended_and_ambiguous": 0.0,
+    "cost": 13.7838,
+    "value": 0.5468,
+    "first_measurement": "source_monitor"
+   }
+  },
+  "24": {
+   "none": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0
+   },
+   "best_fixed": {
+    "correct": 0.9127,
+    "wrong": 0.0873,
+    "wrong_and_confident": 0.0467,
+    "suspended": 0.0,
+    "suspended_would_be_right": 0.0,
+    "suspended_and_ambiguous": 0.0,
+    "cost": 14.0,
+    "value": 0.5453,
+    "design": {
+     "dark_reading": 0,
+     "step_reading": 0,
+     "source_monitor": 1,
+     "ambient_reference": 1,
+     "sensor_calibration": 1
+    }
+   },
+   "one_step": {
+    "correct": 0.0,
+    "wrong": 0.0,
+    "wrong_and_confident": 0.0,
+    "suspended": 1.0,
+    "suspended_would_be_right": 0.2165,
+    "suspended_and_ambiguous": 0.3505,
+    "cost": 0.0,
+    "value": 0.0,
+    "first_measurement": null
+   },
+   "two_steps": {
+    "correct": 0.939,
+    "wrong": 0.061,
+    "wrong_and_confident": 0.053,
+    "suspended": 0.0,
+    "suspended_would_be_right": 0.0,
+    "suspended_and_ambiguous": 0.0,
+    "cost": 15.9399,
+    "value": 0.5591
+   },
+   "optimal": {
+    "correct": 0.9399,
+    "wrong": 0.0601,
+    "wrong_and_confident": 0.055,
+    "suspended": 0.0,
+    "suspended_would_be_right": 0.0,
+    "suspended_and_ambiguous": 0.0,
+    "cost": 15.9547,
+    "value": 0.5608,
+    "first_measurement": "source_monitor"
+   }
+  }
+ }
+}

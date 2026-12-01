@@ -68,6 +68,44 @@ decision sheet: [`reports/REVIEW-GPT-LAB.md`](reports/REVIEW-GPT-LAB.md),
 | T0.20 | The maintainer decides on the items of the decision sheet | T0.19 | a ledger line records the decision | done |
 | T0.21 | Apply the items to the documents and to the structural tests | T0.20 | the documents named in the sheet carry the items; the check of this register refuses a dependency cycle and has a companion test; nothing under `lab/`, `evals/`, `core/` or `candidates/` changes; the checks pass | done |
 
+## Numerical runs of the mathematical model — outside the sequence of gates
+
+Requested by the maintainer on 2026-11-30: a numerical run of the mathematical model that he
+keeps in `docs/Architettura matematica del GenAI Lab.txt`, then a second version of that
+model with the corrections the first run suggests, run against the first on the same tasks,
+then a third against the second, with a review of the other formulations of the same
+specification that he added to that text.
+The runs call no model and spend nothing. They admit nothing and replace no gate (charter
+R2, R27), and their synthetic tasks are never admission evidence (R13). The code is a script
+stored with its output in a run directory; nothing under `lab/`, `evals/`, `core/` or
+`candidates/` changes (R1). Records: [`artifacts/M0/README.md`](artifacts/M0/README.md),
+[`artifacts/M1/README.md`](artifacts/M1/README.md),
+[`artifacts/M2/README.md`](artifacts/M2/README.md),
+[`artifacts/M3/README.md`](artifacts/M3/README.md),
+[`artifacts/M4/README.md`](artifacts/M4/README.md),
+[`artifacts/M5/README.md`](artifacts/M5/README.md),
+[`artifacts/M6/README.md`](artifacts/M6/README.md),
+[`artifacts/M7/README.md`](artifacts/M7/README.md),
+[`artifacts/M8/README.md`](artifacts/M8/README.md),
+[`artifacts/M9/README.md`](artifacts/M9/README.md).
+
+| ID | Task | Depends on | Done when | Status |
+|---|---|---|---|---|
+| T0.22 | Write and run M0, a numerical run of version 1 of the mathematical model | — | the script and its output are stored; a closed-form check passes; the result is the same on two versions of Python | done |
+| T0.23 | Write version 2 of the model and run it as M1 against M0 on the same tasks | T0.22 | the expectations are written before the first run; the arms of M0 inside M1 reproduce the stored result of M0 value for value; the script and its output are stored | done |
+| T0.24 | Record M0 and M1 in this register and in the ledger | T0.22, T0.23 | each run directory has a README and its `SHA256SUMS`; the ledger has a line for each run; the structural checks pass | done |
+| T0.25 | Write version 3 of the model and run it as M2 against M1 and M0 on the same tasks | T0.23 | the expectations are written before the first run; the arms of M0 and M1 inside M2 reproduce their stored results value for value; the script and its output are stored; the result is the same on two versions of Python | done |
+| T0.26 | Review the other formulations collected in `docs/` and check what their scripts compute | — | the two scripts are run as they are and with what they should respond to taken away; the script that does it and its output are stored | done |
+| T0.27 | Check the request table of M2 with requests bought for it (post-hoc, R8) | T0.25 | its expectations are written before its run; version 3 inside it reproduces the stored long run value for value | done |
+| T0.28 | Record M2 in this register and in the ledger | T0.25, T0.26, T0.27 | the run directory has a README and its `SHA256SUMS`; the ledger has a line; the structural checks pass | done |
+| T0.29 | Write version 4 of the model (an answer may be withheld) and run it as M3 against M2 on the same tasks | T0.25 | the expectations are written before the first run; the arms of M2 inside M3 reproduce its stored result value for value; the script, its output, a README and its `SHA256SUMS` are stored; the ledger has a line | done |
+| T0.30 | Write version 5 of the model (verify, deliver or withhold) and run it as M4 against M3 on the same tasks | T0.29 | the expectations are written before the first run; the arms of M3 inside M4 reproduce its stored result value for value; the script, its output, a README and its `SHA256SUMS` are stored; the ledger has a line | done |
+| T0.31 | Compute a first apparatus in closed form as M5: fixed against chosen measurements on the same hidden faults and at equal budget | — | the expectations are written before the first run; every figure is an exact sum; a simulation agrees with it; the script, its output, a README and its `SHA256SUMS` are stored; the ledger has a line | done |
+| T0.32 | Write version 6 of the model (the choice of an observation inside the cycle: reviews as readings, the verifier as a reference) and run it as M6 against M4 on the same tasks | T0.30, T0.31 | the expectations are written before the first run; the arms of M4 inside M6 reproduce its stored result value for value; the script, its output, a README and its `SHA256SUMS` are stored; the ledger has a line | done |
+| T0.33 | Write version 7 of the model (the value of a record learned from its use) and run it as M7 against M6 on the same tasks | T0.32 | the expectations are written before the first run; the arms of M6 inside M7 reproduce its stored result value for value; the script, its output, a README and its `SHA256SUMS` are stored; the ledger has a line | done |
+| T0.34 | Put the documents of `docs/industrypqb_paradigm6/` (Industry P–Q–B, Paradigm 6.0) to the mathematical mode and compute, as M8, the comparisons they call for | — | the expectations are written before the first run; the script, its output, a README and its `SHA256SUMS` are stored; the result is the same on two versions of Python; the ledger has a line | done |
+| T0.35 | Put the documents of `docs/ILF/` and `docs/Organismic_AI/` to the mathematical mode and compute, as M9, the comparisons they call for | — | the expectations are written before the first run; the script, its output, a README and its `SHA256SUMS` are stored; the result is the same on two versions of Python; the ledger has a line | done |
+
 ## Phase 1 — E0, harness soundness
 
 No model is called and nothing is spent in this phase. Check and probe numbers refer to

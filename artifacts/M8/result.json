@@ -1,0 +1,965 @@
+{
+ "A_ablation": {
+  "b_false_positives_0.20_believed_0.05": {
+   "P": {
+    "as_believed": 2.962963,
+    "good_stopped_unknown": 0.0,
+    "known": 2.962963,
+    "policy_known": {
+     "P=binds": {
+      "trial": [
+       "trust",
+       false,
+       false
+      ]
+     },
+     "P=does not bind": "skip"
+    },
+    "unknown": 2.962963
+   },
+   "P+B": {
+    "as_believed": 2.033918,
+    "good_stopped_unknown": 0.25,
+    "known": 2.18821,
+    "policy_known": {
+     "P=binds": {
+      "trial": [
+       "trust",
+       false,
+       true
+      ]
+     },
+     "P=does not bind": "skip"
+    },
+    "unknown": 2.302778
+   },
+   "P+Q": {
+    "as_believed": 1.816962,
+    "good_stopped_unknown": 0.0,
+    "known": 1.816962,
+    "policy_known": {
+     "P=binds": {
+      "buy Q": {
+       "Q=binds": {
+        "trial": [
+         "trust",
+         true,
+         false
+        ]
+       },
+       "Q=does not bind": "skip"
+      }
+     },
+     "P=does not bind": "skip"
+    },
+    "unknown": 1.816962
+   },
+   "P+Q+B": {
+    "as_believed": 1.490666,
+    "good_stopped_unknown": 0.133929,
+    "known": 1.563,
+    "policy_known": {
+     "P=binds": {
+      "buy Q": {
+       "Q=binds": {
+        "trial": [
+         "trust",
+         true,
+         true
+        ]
+       },
+       "Q=does not bind": "skip"
+      }
+     },
+     "P=does not bind": "skip"
+    },
+    "unknown": 1.563
+   }
+  },
+  "base": {
+   "P": {
+    "candidates_drawn": 7.407407,
+    "cost": 2.962963,
+    "good_candidates_stopped_on_a_false_flag": 0.0,
+    "physical_trials": 2.962963,
+    "policy": {
+     "P=binds": {
+      "trial": [
+       "trust",
+       false,
+       false
+      ]
+     },
+     "P=does not bind": "skip"
+    },
+    "quantum_estimates": 0.0,
+    "reference_confirmations": 0.0,
+    "trial_time": 2.962963,
+    "trials_stopped_early": 0.0
+   },
+   "P+B": {
+    "candidates_drawn": 7.797271,
+    "cost": 2.033918,
+    "good_candidates_stopped_on_a_false_flag": 0.052632,
+    "physical_trials": 3.118908,
+    "policy": {
+     "P=binds": {
+      "trial": [
+       "trust",
+       false,
+       false
+      ]
+     },
+     "P=does not bind": "skip"
+    },
+    "quantum_estimates": 0.0,
+    "reference_confirmations": 0.0,
+    "trial_time": 1.97154,
+    "trials_stopped_early": 1.912281
+   },
+   "P+Q": {
+    "candidates_drawn": 5.367687,
+    "cost": 1.816962,
+    "good_candidates_stopped_on_a_false_flag": 0.0,
+    "physical_trials": 1.709608,
+    "policy": {
+     "P=binds": {
+      "buy Q": {
+       "Q=binds": {
+        "trial": [
+         "trust",
+         true,
+         false
+        ]
+       },
+       "Q=does not bind": "skip"
+      }
+     },
+     "P=does not bind": "skip"
+    },
+    "quantum_estimates": 2.147075,
+    "reference_confirmations": 0.0,
+    "trial_time": 1.709608,
+    "trials_stopped_early": 0.0
+   },
+   "P+Q+B": {
+    "candidates_drawn": 5.402923,
+    "cost": 1.490666,
+    "good_candidates_stopped_on_a_false_flag": 0.032823,
+    "physical_trials": 1.753654,
+    "policy": {
+     "P=binds": {
+      "buy Q": {
+       "Q=binds": {
+        "trial": [
+         "trust",
+         true,
+         true
+        ]
+       },
+       "Q=does not bind": "skip"
+      }
+     },
+     "P=does not bind": "skip"
+    },
+    "quantum_estimates": 2.161169,
+    "reference_confirmations": 0.018818,
+    "trial_time": 1.344711,
+    "trials_stopped_early": 0.681571
+   },
+   "never_confirm_a_flag": {
+    "P+B": 2.033918,
+    "P+Q+B": 1.490666
+   },
+   "savings": {
+    "P+B": 0.929045,
+    "P+Q": 1.146001,
+    "P+Q+B": 1.472297,
+    "interaction": -0.602749,
+    "triad_against_best_partial": 0.326296
+   }
+  },
+  "early_stop_phi_0.2": {
+   "P": {
+    "candidates_drawn": 7.407407,
+    "cost": 2.962963,
+    "good_candidates_stopped_on_a_false_flag": 0.0,
+    "physical_trials": 2.962963,
+    "policy": {
+     "P=binds": {
+      "trial": [
+       "trust",
+       false,
+       false
+      ]
+     },
+     "P=does not bind": "skip"
+    },
+    "quantum_estimates": 0.0,
+    "reference_confirmations": 0.0,
+    "trial_time": 2.962963,
+    "trials_stopped_early": 0.0
+   },
+   "P+B": {
+    "candidates_drawn": 7.797271,
+    "cost": 1.651462,
+    "good_candidates_stopped_on_a_false_flag": 0.052632,
+    "physical_trials": 3.118908,
+    "policy": {
+     "P=binds": {
+      "trial": [
+       "trust",
+       false,
+       false
+      ]
+     },
+     "P=does not bind": "skip"
+    },
+    "quantum_estimates": 0.0,
+    "reference_confirmations": 0.0,
+    "trial_time": 1.589084,
+    "trials_stopped_early": 1.912281
+   },
+   "P+Q": {
+    "candidates_drawn": 5.367687,
+    "cost": 1.816962,
+    "good_candidates_stopped_on_a_false_flag": 0.0,
+    "physical_trials": 1.709608,
+    "policy": {
+     "P=binds": {
+      "buy Q": {
+       "Q=binds": {
+        "trial": [
+         "trust",
+         true,
+         false
+        ]
+       },
+       "Q=does not bind": "skip"
+      }
+     },
+     "P=does not bind": "skip"
+    },
+    "quantum_estimates": 2.147075,
+    "reference_confirmations": 0.0,
+    "trial_time": 1.709608,
+    "trials_stopped_early": 0.0
+   },
+   "P+Q+B": {
+    "candidates_drawn": 5.402923,
+    "cost": 1.354352,
+    "good_candidates_stopped_on_a_false_flag": 0.032823,
+    "physical_trials": 1.753654,
+    "policy": {
+     "P=binds": {
+      "buy Q": {
+       "Q=binds": {
+        "trial": [
+         "trust",
+         true,
+         true
+        ]
+       },
+       "Q=does not bind": "skip"
+      }
+     },
+     "P=does not bind": "skip"
+    },
+    "quantum_estimates": 2.161169,
+    "reference_confirmations": 0.018818,
+    "trial_time": 1.208397,
+    "trials_stopped_early": 0.681571
+   },
+   "savings": {
+    "P+B": 1.311501,
+    "P+Q": 1.146001,
+    "P+Q+B": 1.608611,
+    "interaction": -0.848891,
+    "triad_against_best_partial": 0.29711
+   }
+  },
+  "good_surrogate_e_p_0.10": {
+   "P": {
+    "candidates_drawn": 4.025765,
+    "cost": 2.085346,
+    "good_candidates_stopped_on_a_false_flag": 0.0,
+    "physical_trials": 2.085346,
+    "policy": {
+     "P=binds": {
+      "trial": [
+       "trust",
+       true,
+       false
+      ]
+     },
+     "P=does not bind": "skip"
+    },
+    "quantum_estimates": 0.0,
+    "reference_confirmations": 0.0,
+    "trial_time": 2.085346,
+    "trials_stopped_early": 0.0
+   },
+   "P+B": {
+    "candidates_drawn": 4.052192,
+    "cost": 1.564145,
+    "good_candidates_stopped_on_a_false_flag": 0.032823,
+    "physical_trials": 2.131858,
+    "policy": {
+     "P=binds": {
+      "trial": [
+       "trust",
+       true,
+       true
+      ]
+     },
+     "P=does not bind": "skip"
+    },
+    "quantum_estimates": 0.0,
+    "reference_confirmations": 0.018818,
+    "trial_time": 1.518685,
+    "trials_stopped_early": 1.021955
+   },
+   "P+Q": {
+    "candidates_drawn": 4.473072,
+    "cost": 1.660404,
+    "good_candidates_stopped_on_a_false_flag": 0.0,
+    "physical_trials": 1.584362,
+    "policy": {
+     "P=binds": {
+      "buy Q": {
+       "Q=binds": {
+        "trial": [
+         "trust",
+         true,
+         false
+        ]
+       },
+       "Q=does not bind": "skip"
+      }
+     },
+     "P=does not bind": "skip"
+    },
+    "quantum_estimates": 1.520845,
+    "reference_confirmations": 0.0,
+    "trial_time": 1.584362,
+    "trials_stopped_early": 0.0
+   },
+   "P+Q+B": {
+    "candidates_drawn": 4.502436,
+    "cost": 1.398636,
+    "good_candidates_stopped_on_a_false_flag": 0.032823,
+    "physical_trials": 1.627586,
+    "policy": {
+     "P=binds": {
+      "buy Q": {
+       "Q=binds": {
+        "trial": [
+         "trust",
+         true,
+         true
+        ]
+       },
+       "Q=does not bind": "skip"
+      }
+     },
+     "P=does not bind": "skip"
+    },
+    "quantum_estimates": 1.530828,
+    "reference_confirmations": 0.018818,
+    "trial_time": 1.28672,
+    "trials_stopped_early": 0.568109
+   },
+   "savings": {
+    "P+B": 0.521201,
+    "P+Q": 0.424942,
+    "P+Q+B": 0.68671,
+    "interaction": -0.259433,
+    "triad_against_best_partial": 0.165509
+   }
+  },
+  "no_early_stop_phi_1.0": {
+   "P": {
+    "candidates_drawn": 7.407407,
+    "cost": 2.962963,
+    "good_candidates_stopped_on_a_false_flag": 0.0,
+    "physical_trials": 2.962963,
+    "policy": {
+     "P=binds": {
+      "trial": [
+       "trust",
+       false,
+       false
+      ]
+     },
+     "P=does not bind": "skip"
+    },
+    "quantum_estimates": 0.0,
+    "reference_confirmations": 0.0,
+    "trial_time": 2.962963,
+    "trials_stopped_early": 0.0
+   },
+   "P+B": {
+    "candidates_drawn": 7.797271,
+    "cost": 3.181287,
+    "good_candidates_stopped_on_a_false_flag": 0.052632,
+    "physical_trials": 3.118908,
+    "policy": {
+     "P=binds": {
+      "trial": [
+       "trust",
+       false,
+       false
+      ]
+     },
+     "P=does not bind": "skip"
+    },
+    "quantum_estimates": 0.0,
+    "reference_confirmations": 0.0,
+    "trial_time": 3.118908,
+    "trials_stopped_early": 1.912281
+   },
+   "P+Q": {
+    "candidates_drawn": 5.367687,
+    "cost": 1.816962,
+    "good_candidates_stopped_on_a_false_flag": 0.0,
+    "physical_trials": 1.709608,
+    "policy": {
+     "P=binds": {
+      "buy Q": {
+       "Q=binds": {
+        "trial": [
+         "trust",
+         true,
+         false
+        ]
+       },
+       "Q=does not bind": "skip"
+      }
+     },
+     "P=does not bind": "skip"
+    },
+    "quantum_estimates": 2.147075,
+    "reference_confirmations": 0.0,
+    "trial_time": 1.709608,
+    "trials_stopped_early": 0.0
+   },
+   "P+Q+B": {
+    "candidates_drawn": 5.402923,
+    "cost": 1.899608,
+    "good_candidates_stopped_on_a_false_flag": 0.032823,
+    "physical_trials": 1.753654,
+    "policy": {
+     "P=binds": {
+      "buy Q": {
+       "Q=binds": {
+        "trial": [
+         "trust",
+         true,
+         true
+        ]
+       },
+       "Q=does not bind": "skip"
+      }
+     },
+     "P=does not bind": "skip"
+    },
+    "quantum_estimates": 2.161169,
+    "reference_confirmations": 0.018818,
+    "trial_time": 1.753654,
+    "trials_stopped_early": 0.681571
+   },
+   "savings": {
+    "P+B": -0.218324,
+    "P+Q": 1.146001,
+    "P+Q+B": 1.063355,
+    "interaction": 0.135678,
+    "triad_against_best_partial": -0.082646
+   }
+  },
+  "parameters": {
+   "c_b": 0.02,
+   "c_q": 0.05,
+   "c_ref": 0.15,
+   "e_p": 0.25,
+   "e_q": 0.1,
+   "fn": 0.1,
+   "fp": 0.05,
+   "p_a": 0.3,
+   "p_k": 0.6,
+   "phi": 0.4,
+   "rho_r": 0.8
+  },
+  "q_as_noisy_as_p_e_q_0.25": {
+   "P": {
+    "candidates_drawn": 7.407407,
+    "cost": 2.962963,
+    "good_candidates_stopped_on_a_false_flag": 0.0,
+    "physical_trials": 2.962963,
+    "policy": {
+     "P=binds": {
+      "trial": [
+       "trust",
+       false,
+       false
+      ]
+     },
+     "P=does not bind": "skip"
+    },
+    "quantum_estimates": 0.0,
+    "reference_confirmations": 0.0,
+    "trial_time": 2.962963,
+    "trials_stopped_early": 0.0
+   },
+   "P+B": {
+    "candidates_drawn": 7.797271,
+    "cost": 2.033918,
+    "good_candidates_stopped_on_a_false_flag": 0.052632,
+    "physical_trials": 3.118908,
+    "policy": {
+     "P=binds": {
+      "trial": [
+       "trust",
+       false,
+       false
+      ]
+     },
+     "P=does not bind": "skip"
+    },
+    "quantum_estimates": 0.0,
+    "reference_confirmations": 0.0,
+    "trial_time": 1.97154,
+    "trials_stopped_early": 1.912281
+   },
+   "P+Q": {
+    "candidates_drawn": 6.441224,
+    "cost": 2.214171,
+    "good_candidates_stopped_on_a_false_flag": 0.0,
+    "physical_trials": 2.085346,
+    "policy": {
+     "P=binds": {
+      "buy Q": {
+       "Q=binds": {
+        "trial": [
+         "trust",
+         true,
+         false
+        ]
+       },
+       "Q=does not bind": "skip"
+      }
+     },
+     "P=does not bind": "skip"
+    },
+    "quantum_estimates": 2.57649,
+    "reference_confirmations": 0.0,
+    "trial_time": 2.085346,
+    "trials_stopped_early": 0.0
+   },
+   "P+Q+B": {
+    "candidates_drawn": 6.483508,
+    "cost": 1.693816,
+    "good_candidates_stopped_on_a_false_flag": 0.032823,
+    "physical_trials": 2.131858,
+    "policy": {
+     "P=binds": {
+      "buy Q": {
+       "Q=binds": {
+        "trial": [
+         "trust",
+         true,
+         true
+        ]
+       },
+       "Q=does not bind": "skip"
+      }
+     },
+     "P=does not bind": "skip"
+    },
+    "quantum_estimates": 2.593403,
+    "reference_confirmations": 0.018818,
+    "trial_time": 1.518685,
+    "trials_stopped_early": 1.021955
+   },
+   "savings": {
+    "P+B": 0.929045,
+    "P+Q": 0.748792,
+    "P+Q+B": 1.269147,
+    "interaction": -0.40869,
+    "triad_against_best_partial": 0.340102
+   }
+  },
+  "q_break_even_price": {
+   "e_q=0.05": {
+    "bits_per_estimate": 0.713603,
+    "with_B": 0.341446,
+    "without_B": 0.664792
+   },
+   "e_q=0.1": {
+    "bits_per_estimate": 0.531004,
+    "with_B": 0.30137,
+    "without_B": 0.58375
+   },
+   "e_q=0.2": {
+    "bits_per_estimate": 0.278072,
+    "with_B": 0.221218,
+    "without_B": 0.421667
+   },
+   "e_q=0.3": {
+    "bits_per_estimate": 0.118709,
+    "with_B": 0.141065,
+    "without_B": 0.259583
+   },
+   "e_q=0.35": {
+    "bits_per_estimate": 0.065932,
+    "with_B": 0.100989,
+    "without_B": 0.178542
+   },
+   "e_q=0.4": {
+    "bits_per_estimate": 0.029049,
+    "with_B": 0.060913,
+    "without_B": 0.0975
+   }
+  },
+  "rich_pool_p_a_0.60": {
+   "P": {
+    "candidates_drawn": 2.415459,
+    "cost": 2.004831,
+    "good_candidates_stopped_on_a_false_flag": 0.0,
+    "physical_trials": 2.004831,
+    "policy": {
+     "P=binds": {
+      "trial": [
+       "trust",
+       true,
+       false
+      ]
+     },
+     "P=does not bind": "skip"
+    },
+    "quantum_estimates": 0.0,
+    "reference_confirmations": 0.0,
+    "trial_time": 2.004831,
+    "trials_stopped_early": 0.0
+   },
+   "P+B": {
+    "candidates_drawn": 2.431315,
+    "cost": 1.525244,
+    "good_candidates_stopped_on_a_false_flag": 0.032823,
+    "physical_trials": 2.050814,
+    "policy": {
+     "P=binds": {
+      "trial": [
+       "trust",
+       true,
+       true
+      ]
+     },
+     "P=does not bind": "skip"
+    },
+    "quantum_estimates": 0.0,
+    "reference_confirmations": 0.018818,
+    "trial_time": 1.481405,
+    "trials_stopped_early": 0.949015
+   },
+   "P+Q": {
+    "candidates_drawn": 2.683843,
+    "cost": 1.649222,
+    "good_candidates_stopped_on_a_false_flag": 0.0,
+    "physical_trials": 1.575416,
+    "policy": {
+     "P=binds": {
+      "buy Q": {
+       "Q=binds": {
+        "trial": [
+         "trust",
+         true,
+         false
+        ]
+       },
+       "Q=does not bind": "skip"
+      }
+     },
+     "P=does not bind": "skip"
+    },
+    "quantum_estimates": 1.476114,
+    "reference_confirmations": 0.0,
+    "trial_time": 1.575416,
+    "trials_stopped_early": 0.0
+   },
+   "P+Q+B": {
+    "candidates_drawn": 2.701461,
+    "cost": 1.392062,
+    "good_candidates_stopped_on_a_false_flag": 0.032823,
+    "physical_trials": 1.618581,
+    "policy": {
+     "P=binds": {
+      "buy Q": {
+       "Q=binds": {
+        "trial": [
+         "trust",
+         true,
+         true
+        ]
+       },
+       "Q=does not bind": "skip"
+      }
+     },
+     "P=does not bind": "skip"
+    },
+    "quantum_estimates": 1.485804,
+    "reference_confirmations": 0.018818,
+    "trial_time": 1.282578,
+    "trials_stopped_early": 0.560005
+   },
+   "savings": {
+    "P+B": 0.479587,
+    "P+Q": 0.355609,
+    "P+Q+B": 0.612769,
+    "interaction": -0.222427,
+    "triad_against_best_partial": 0.133182
+   }
+  }
+ },
+ "B_clause_5_1": {
+  "limits_assumed": {
+   "delta_sacrifice": 0.05,
+   "tau_axis": 0.4,
+   "tau_mean": 0.5
+  },
+  "mean_floor": {
+   "pillar_at_axis_floor_on_all_four": "BLOCKED_PILLAR_FLOOR mean (Infra)",
+   "same_with_tau_mean_equal_tau_axis": null
+  },
+  "recovery_from_below_the_floor": {
+   "all_other_axes": "unchanged",
+   "regeneration_from": 0.3,
+   "regeneration_to": 0.34,
+   "verdict": "BLOCKED_PILLAR_FLOOR axis (Earth)",
+   "verdict_of_doing_nothing": "BLOCKED_PILLAR_FLOOR axis (Earth)"
+  },
+  "sequence_of_small_sacrifices": {
+   "accepted_transitions": 8,
+   "ecology_from": 0.8,
+   "ecology_to": 0.4,
+   "first_rejection": "BLOCKED_PILLAR_FLOOR axis (Earth)",
+   "total_sacrifice_over_limit": 8.0
+  }
+ },
+ "C_clause_5_2": {
+  "assumed": {
+   "W": [
+    [
+     0.0,
+     0.01,
+     0.005,
+     0.005,
+     0.005
+    ],
+    [
+     0.05,
+     0.0,
+     0.04,
+     0.04,
+     0.05
+    ],
+    [
+     0.04,
+     0.08,
+     0.0,
+     0.05,
+     0.02
+    ],
+    [
+     0.04,
+     0.03,
+     0.04,
+     0.0,
+     0.015
+    ],
+    [
+     0.005,
+     0.03,
+     0.02,
+     0.01,
+     0.0
+    ]
+   ],
+   "delta_collateral": 0.05,
+   "gamma": [
+    0.05,
+    0.3,
+    0.25,
+    0.35,
+    0.5
+   ],
+   "s0": [
+    0.5,
+    0.6,
+    0.5,
+    0.3,
+    0.2
+   ],
+   "u": [
+    0.01,
+    -0.25,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "by_horizon": {
+   "1": {
+    "max_collateral_climatic": 0.01,
+    "rule_1": "accepted"
+   },
+   "12": {
+    "max_collateral_climatic": 0.069602,
+    "rule_1": "BLOCKED_RISK_TRANSFER"
+   },
+   "24": {
+    "max_collateral_climatic": 0.120638,
+    "rule_1": "BLOCKED_RISK_TRANSFER"
+   },
+   "3": {
+    "max_collateral_climatic": 0.021973,
+    "rule_1": "accepted"
+   },
+   "400": {
+    "max_collateral_climatic": 0.207168,
+    "rule_1": "BLOCKED_RISK_TRANSFER"
+   },
+   "48": {
+    "max_collateral_climatic": 0.174469,
+    "rule_1": "BLOCKED_RISK_TRANSFER"
+   },
+   "6": {
+    "max_collateral_climatic": 0.037802,
+    "rule_1": "accepted"
+   },
+   "96": {
+    "max_collateral_climatic": 0.202746,
+    "rule_1": "BLOCKED_RISK_TRANSFER"
+   }
+  },
+  "collateral_at_400_over_limit": 4.143369,
+  "economic_relief_at_6": -0.212295,
+  "first_horizon_that_rejects": 9,
+  "one_step_bound_u_over_gamma": 0.2,
+  "spectral_radius": 0.956074,
+  "steps_for_95_percent_of_the_slowest_mode": 66.69
+ },
+ "D_requirement_R4_and_resonance": {
+  "band_as_coupling_over_critical": {
+   "R_0.3": 1.0989,
+   "R_0.7": 1.9608
+  },
+  "lambda2": {
+   "127": {
+    "hexagonal_patch": 0.138969,
+    "largest_residual": 0.0,
+    "random_degree_6": 1.663141,
+    "star": 1.0,
+    "two_level_hub_and_spoke": 0.045549
+   },
+   "271": {
+    "hexagonal_patch": 0.065875,
+    "largest_residual": 2.8e-08,
+    "random_degree_6": 1.647757,
+    "star": 1.0,
+    "two_level_hub_and_spoke": 0.021749
+   },
+   "37": {
+    "hexagonal_patch": 0.458281,
+    "largest_residual": 0.0,
+    "random_degree_6": 2.074398,
+    "star": 1.0,
+    "two_level_hub_and_spoke": 0.145898
+   }
+  },
+  "order_parameter_of_independent_phases": {
+   "127": {
+    "mean_R": 0.0791,
+    "sqrt_pi_over_2_sqrt_n": 0.0786
+   },
+   "19": {
+    "mean_R": 0.2063,
+    "sqrt_pi_over_2_sqrt_n": 0.2033
+   },
+   "37": {
+    "mean_R": 0.1451,
+    "sqrt_pi_over_2_sqrt_n": 0.1457
+   },
+   "7": {
+    "mean_R": 0.3376,
+    "sqrt_pi_over_2_sqrt_n": 0.335
+   },
+   "9": {
+    "mean_R": 0.2989,
+    "sqrt_pi_over_2_sqrt_n": 0.2954
+   }
+  },
+  "removal_of_30_percent_n_127": {
+   "hexagonal_patch": {
+    "best_cut_of_1_rows": {
+     "cells_removed_share": 0.1024,
+     "largest_component_share_of_original": 0.4488
+    },
+    "best_cut_of_2_rows": {
+     "cells_removed_share": 0.1732,
+     "largest_component_share_of_original": 0.2913
+    },
+    "best_cut_of_3_rows": {
+     "cells_removed_share": 0.2598,
+     "largest_component_share_of_original": 0.189
+    },
+    "by_degree_largest_component_share_of_original": 0.7008,
+    "by_row_cut_largest_component_share_of_original": 0.189,
+    "edges": 342,
+    "random_share_of_survivors_in_largest_component": 0.9857,
+    "row_cut_cells_removed": 33,
+    "standard_error": 0.0008
+   },
+   "random_degree_6": {
+    "by_degree_largest_component_share_of_original": 0.6929,
+    "edges": 381,
+    "random_share_of_survivors_in_largest_component": 0.9994,
+    "standard_error": 0.0001
+   },
+   "star": {
+    "by_degree_largest_component_share_of_original": 0.0079,
+    "edges": 126,
+    "random_share_of_survivors_in_largest_component": 0.7103,
+    "standard_error": 0.0101
+   },
+   "two_level_hub_and_spoke": {
+    "by_degree_largest_component_share_of_original": 0.0079,
+    "edges": 126,
+    "random_share_of_survivors_in_largest_component": 0.5539,
+    "standard_error": 0.0063
+   }
+  },
+  "single_failure_absorbed_up_to_utilisation": 0.8571
+ },
+ "E_clause_5_3_and_pooling": {
+  "factor_needed_for_N+2_with_m_equal_units": {
+   "10": 1.25,
+   "12": 1.2,
+   "20": 1.1111,
+   "3": 3.0,
+   "4": 2.0,
+   "5": 1.6667,
+   "6": 1.5,
+   "8": 1.3333
+  },
+  "pooling_weights_sum_for_calibration_n_6": {
+   "rho=0.0": 6.0,
+   "rho=0.2": 3.0,
+   "rho=0.5": 1.7143,
+   "rho=0.8": 1.2,
+   "rho=1.0": 1.0
+  },
+  "units_from_which_1.25_covers_N+2": 10
+ },
+ "run": "M8",
+ "seed": 8
+}
